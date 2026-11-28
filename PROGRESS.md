@@ -72,4 +72,4 @@ GitHub Actions run 18: tests 120/120, validator 80 levels, debug APK checks, and
 App id `com.sidcool.unjam`. Release workflow built and verified a signed AAB (52 MB) from commit a49f0d6 using the owner's upload key. Not uploaded, not installed; real-device test still NOT RUN. Owner must keep the keystore + password backed up.
 
 ## Harder, longer campaign (2026-11-28)
-184 levels (was 80). Legal-move outline only on levels 1-10. Validator 184 levels / 0 errors; 121/121 tests. Not yet re-verified in CI/emulator/APK; not yet playtested beyond owner's first 15 levels. Daily puzzle pool unchanged (112 puzzles).
+184 levels (was 80). Legal-move outline only on levels 1-10. Validator 184 levels / 0 errors; 121/121 tests. Re-verified in CI (run 30: tests, APK, emulators API 29 + 34 green); not yet playtested beyond owner's first 15 levels. Daily puzzle pool unchanged (112 puzzles).
