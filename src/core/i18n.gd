@@ -111,6 +111,12 @@ const HI := {
 	"Veteran": "अनुभवी",
 	"Expert": "विशेषज्ञ",
 	"Grandmaster": "ग्रैंडमास्टर",
+	"Relentless": "अथक",
+	"Labyrinth": "भूलभुलैया",
+	"Gauntlet": "कठिन परीक्षा",
+	"Summit": "शिखर",
+	"Apex": "चरम",
+	"Legend": "किंवदंती",
 	# --- rule reasons
 	"This level is already finished.": "यह स्तर पहले ही पूरा हो चुका है।",
 	"No moves left.": "कोई चाल नहीं बची।",
