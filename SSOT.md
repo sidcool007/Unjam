@@ -14,9 +14,9 @@
 | Item | State |
 |------|-------|
 | Overall | **Release candidate, desktop-verified, API-36 build. Not device-verified. Not release-signed.** |
-| Gameplay | Complete: 80 levels in 10 stages, **daily puzzle** (112 pre-verified puzzles, weekday difficulty ramp, streak, no coins), tutorial, undo/restart/hints/coins/save, English + Hindi (Hindi machine-drafted, needs native review; Devanagari renders correctly in a desktop screenshot, Android rendering NOT verified) |
-| Automated tests | **120 / 120 pass** (exit 0): rules, daily puzzle, localisation, off-path hints, 31 200-action fuzz, UI fuzz, save/economy, hints, campaign, layout (4 phone aspect ratios)/safe-area maths, **contrast tokens**, release-config guard, ad gate |
-| Level validator | **80 levels, 0 errors, 0 warnings** (exit 0); every recorded solution proven shortest by exhaustive search (daily pool: structural + solution-replay validation in `test_daily`) |
+| Gameplay | Complete: 184 levels in 16 stages (levels 11-32 and 81-184 generated with a dead-end filter, tighter move limits; legal-move outline only on levels 1-10), **daily puzzle** (112 pre-verified puzzles, weekday difficulty ramp, streak, no coins), tutorial, undo/restart/hints/coins/save, English + Hindi (Hindi machine-drafted, needs native review; Devanagari renders correctly in a desktop screenshot, Android rendering NOT verified) |
+| Automated tests | **121 / 121 pass** (exit 0): rules, daily puzzle, localisation, off-path hints, 31 200-action fuzz, UI fuzz, save/economy, hints, campaign, layout (4 phone aspect ratios)/safe-area maths, **contrast tokens**, release-config guard, ad gate |
+| Level validator | **184 levels, 0 errors, 0 warnings** (exit 0); every recorded solution proven shortest by exhaustive search (daily pool: structural + solution-replay validation in `test_daily`) |
 | Debug APK | `build/unjam-debug.apk` (57 133 192 B, git-ignored): **targetSdkVersion 36**, compileSdk 36, min SDK 24, arm64-v8a + x86_64, portrait, **0 permissions**, v2+v3 signature OK (debug key). |
 | Google Play target-API rule | Official page (read 2026-10-16): new apps/updates from 31 Aug 2026 must target **API 36**. **Met by the APK** (was *not* met at target 35 — fixed by Godot 4.6 → 4.7.1). |
 | Real device / emulator run | **Emulators VERIFIED on GitHub Actions** (run 18, commit 4d546c3): Android 10 low-end (Nexus 5, 1.5 GB) and Android 14 (Pixel 6) install the debug APK, launch, play level 1 through real taps, pay the reward, restart and keep progress (autotest phase 1 + 2 PASS), no crash/ANR. **Physical phone never run** (`docs/DEVICE_TEST_PLAN.md` still NOT RUN) |
@@ -48,7 +48,7 @@
 | `src/services/audio.gd` | Autoload `Audio`: synthesised SFX + music loop |
 | `src/services/ad_service.gd`, `rewarded_ad_provider.gd` | Autoload `Ads` gate + provider interface (no provider ships) |
 | `src/ui/*` | Screens (built in code) and components (incl. `column_margin.gd`: responsive column + safe area); `scenes/main.tscn` is the only scene |
-| `levels/campaign.json` | **The level data** (80 levels) · `levels/daily.json` (112 daily puzzles) |
+| `levels/campaign.json` | **The level data** (184 levels) · `levels/daily.json` (112 daily puzzles) |
 | `ci/`, `.github/workflows/` | CI scripts and workflows (`docs/CI.md`); `src/services/autotest.gd` is the debug-only on-device self-test |
 | `tools/` | `generate_levels.gd`, `level_specs.gd`, `validate_levels.gd`, `make_icons.gd`, `make_store_assets.gd` (dev only) |
 | `store/` | Play listing assets + `PRIVACY_POLICY.md` (draft) + `PLAY_CONSOLE_PREP.md`; `.gdignore`d, never shipped in the APK |
@@ -62,7 +62,7 @@
 ```bash
 godot --headless --path . --import                                   # once / after file changes
 godot --headless --path . --script res://tests/test_runner.gd        # expect: 105 tests, 105 passed; exit 0
-godot --headless --path . --script res://tools/validate_levels.gd    # expect: 80 levels, 0 errors, 0 warnings; exit 0
+godot --headless --path . --script res://tools/validate_levels.gd    # expect: 184 levels, 0 errors, 0 warnings; exit 0
 godot --headless --path . --export-debug "Android Debug" build/unjam-debug.apk
 aapt dump badging build/unjam-debug.apk | grep -E "targetSdk|uses-permission"   # expect target 36, no permissions
 apksigner verify --verbose build/unjam-debug.apk
@@ -163,7 +163,7 @@ Legend: ✅ done & verified on desktop · 🟡 done, verification limited · ❌
 ### 8a. Status by category (VERIFIED / IMPLEMENTED, NOT VERIFIED / BLOCKED / NOT STARTED)
 | Area | Status |
 |------|--------|
-| Rules, 80 levels (proven solvable & shortest), hints, economy, save/restore, undo/restart | **VERIFIED** (91 tests, validator, 31 200-action fuzz) |
+| Rules, 184 levels (proven solvable & shortest), hints, economy, save/restore, undo/restart | **VERIFIED** (91 tests, validator, 31 200-action fuzz) |
 | UI/UX improvements (contrast, tags, pills, order, reward animation, layouts) | **VERIFIED** on desktop renders + tests |
 | API-36 debug APK, 0 permissions, signature | **VERIFIED** (`aapt`, `apksigner`) |
 | Android device/emulator behaviour (touch, cutout values, performance, audio, back button) | **PARTIALLY VERIFIED**: emulator launch/tap-through/save/restart on API 29 + 34 verified in CI; real-device touch feel, audio, performance, back button, cutouts on real hardware **NOT RUN** → `docs/DEVICE_TEST_PLAN.md` |
@@ -232,3 +232,4 @@ Known historical bug to keep in mind: packed arrays stored inside an `Array` ali
 | 2026-11-28 | **CI fixed and verified.** Run 14 emulator failures: smoke script started the non-exported `GodotApp`; now launches the exported alias `GodotAppLauncher` (run 15: API 29 green). API 34 first launch right after install died once (activity destroyed ~0.1 s after resume, engine then force-quit by design); script now waits 20 s after install, retries once on a dead first launch and prints focused diagnostics. **Run 18: all four jobs green, API 34 passed on the first launch (no warning).** Sample size is one run; cause of the earlier death not proven. | CI runs 46139522140, 46140204469, 46143571283, 46144575641, 46145527666 |
 | 2026-11-28 | **Owner decisions and first signed release build.** Application id fixed to `com.sidcool.unjam` (presets, CI scripts, docs; CI run 20 green with it). Owner created the upload keystore on their own machine and stored it as GitHub secrets. `Release AAB (manual)` run 1 succeeded: signed AAB artifact produced and verified (jarsigner verified, package id in manifest). Nothing published. | Actions run 46161339539 |
 | 2026-11-28 | **Tester feedback batch.** (1) Green legal-destination outline now only on levels 1-10 (teaching aid); off from level 11 and in the daily puzzle. (2) Difficulty: generator gained `max_trap` (reject layouts random tapping wins too often) and `limit_frac` (tighter move-limit slack); levels 11-32 regenerated harder except 13 and 15 (generator could not satisfy the filter; old versions kept). Validator 80 levels, 0 errors; 121/121 tests. (3) Specs for new levels 81-200 written (`tools/ext_specs.gd`); generation in progress, NOT merged. Decision: no per-move timer. | commits 098d3e6..9adabe4 |
+| 2026-11-28 | **Campaign 80 -> 184 levels, harder.** Stages 11-16 ("Relentless, Labyrinth, Gauntlet, Summit, Apex, Legend", 106 generated; ~14 planned big-board levels were not produced and two duplicates removed; renumbered, ordered by solution length inside each stage). Levels 13 and 15 kept their older, easier versions. `test_campaign` difficulty-trend test passes; layout test (smallest slot >= 76 px) passes on all boards incl. 6-slot trays. Final deep validator: 184 levels, 0 errors, 0 warnings; 121/121 tests. NOT yet re-run on GitHub Actions / emulators / APK with these levels; no human playtest of levels 11+ beyond the owner's first 15. | commits 0292670..30190f4 |
