@@ -111,10 +111,10 @@ func test_hint_charges_only_for_valid_hint_and_never_goes_negative() -> void:
 	for ch in _screen.get_children():
 		if ch is Modal:
 			ch.close()
-	Progress.coins = 20
+	Progress.coins = Progress.HINT_COST + 20
 	var hint := HintService.get_hint(_screen.session)
 	_screen._apply_hint(hint)
-	eq(Progress.coins, 20 - Progress.HINT_COST)
+	eq(Progress.coins, 20)
 	Progress.coins = 3
 	_screen._apply_hint(hint)
 	eq(Progress.coins, 3, "cannot overspend")

@@ -7,10 +7,10 @@ signal progress_changed
 signal settings_changed
 
 const SAVE_VERSION := 1
-const STARTING_COINS := 30
-const HINT_COST := 15
-const REWARD_BASE := 15
-const REWARD_PER_STAR := 5
+const STARTING_COINS := 50
+const HINT_COST := 50
+const REWARD_BASE := 5
+const REWARD_PER_STAR := 2
 const MAX_COINS := 1000000
 
 var save_path := "user://unjam_save.json"

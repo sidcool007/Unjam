@@ -244,8 +244,8 @@ The coach disappears after level 1 is cleared. Later mechanics get a one-time **
 | Restart confirm | `15_…` | only when ≥ 1 move has been made |
 
 ### 7.10 Hint flow — `16`, `17`, `18`
-Tap **Hint** → the game computes a real winning move silently → dialog *Need a hint?* "Show a good next move for 15 coins? You have 85." (*Show hint (15)* / *Not now*) → source object pulses and both trays get a yellow outline until the next tap; coins −15.
-If coins < 15: *Not enough coins* — "A hint costs 15 coins and you have N. Complete levels to earn more." (*OK*).
+Tap **Hint** → the game computes a real winning move silently → dialog *Need a hint?* "Show a good next move for 50 coins? You have 85." (*Show hint (50)* / *Not now*) → source object pulses and both trays get a yellow outline until the next tap; coins −15.
+If coins < 50: *Not enough coins* — "A hint costs 50 coins and you have N. Complete levels to earn more." (*OK*).
 If the position can never be finished: *This can't be finished* + explanation (free) with *Undo last move* / *Restart level* / *Close*. If no hint exists: *No hint right now* (free).
 
 ### 7.11 Mechanic levels — `20_level15_padlocks`, `21_level21_reserved_trays`, `22_level24_one_way_tray`, `23_level29_ice_frozen_objects`, `24_level40_dense_mastery`

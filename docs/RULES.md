@@ -94,8 +94,8 @@ the final free position before space is made for the rest.
 
 ## Economy
 
-* Start balance 30 coins. A level's **first** completion pays
-  `15 + 5 × stars` coins; **replays pay nothing** (they may only improve stars).
+* Start balance 50 coins. A level's **first** completion pays
+  `5 + 2 × stars` coins; **replays pay nothing** (they may only improve stars).
 * Stars: ≤ 125 % of par → 3, ≤ 175 % → 2, otherwise 1 (par = length of the
   validated shortest solution).
-* A hint costs 15 coins and is charged only when a legal hint is produced.
+* A hint costs 50 coins and is charged only when a legal hint is produced.

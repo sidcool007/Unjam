@@ -27,7 +27,7 @@ Columns: ID · Test · Expected · Device · Actual · Pass/Fail · Defect ref.
 | ID | Test | Expected | Device | Actual | Result | Defect |
 |----|------|----------|--------|--------|--------|--------|
 | I1 | Fresh install, first launch | Splash → menu, no crash, no permission prompt | – | – | NOT RUN | – |
-| I2 | Tutorial on level 1 | Coach text guides lift+drop; level 1 completes; +30 coins once | – | – | NOT RUN | – |
+| I2 | Tutorial on level 1 | Coach text guides lift+drop; level 1 completes; +11 coins once (3 stars) | – | – | NOT RUN | – |
 | I3 | Level select & unlocks | Only level 2 unlocks after level 1; locked tiles show padlock + toast | – | – | NOT RUN | – |
 | I4 | System back button | Closes dialogs → game opens pause → select → menu → exits from menu; non-dismissible result dialogs ignore back | – | – | NOT RUN | – |
 | I5 | Pause/resume, Home and return | Same board, move count, undo history; no duplicate dialog | – | – | NOT RUN | – |
@@ -36,7 +36,7 @@ Columns: ID · Test · Expected · Device · Actual · Pass/Fail · Defect ref.
 | G3 | Level 15 padlock, 27 ice, 21 reserved, 24 one-way | Each behaves per intro card; toasts explain refusals | – | – | NOT RUN | – |
 | G4 | Win / fail (level 11 move limit) | Win dialog with stars; fail dialog offers Undo/Restart; single reward | – | – | NOT RUN | – |
 | G5 | Undo / restart | Exact previous state; restart asks confirmation after ≥1 move | – | – | NOT RUN | – |
-| G6 | Hint & coins | Hint highlights legal move, −15 coins; refused with <15; dead-end hint free | – | – | NOT RUN | – |
+| G6 | Hint & coins | Hint highlights legal move, −50 coins; refused with <50; dead-end hint free | – | – | NOT RUN | – |
 | G7 | Rapid repeated touches during animation | Exactly one move; no stuck state | – | – | NOT RUN | – |
 | G8 | Complete levels 1–4 | Each reward paid once; replay pays 0 | – | – | NOT RUN | – |
 | P1 | Save/load | Progress, coins, settings survive relaunch | – | – | NOT RUN | – |
