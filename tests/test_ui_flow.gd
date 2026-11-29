@@ -546,3 +546,50 @@ func test_extra_undos_cost_stars_but_not_on_teaching_levels() -> void:
 	await _open(11)
 	eq(_screen.session.undo_grace, GameSession.UNDO_GRACE, "level 11: 2 free undos")
 	await _close()
+
+
+func test_free_hint_after_repeated_trouble_and_it_is_used_once() -> void:
+	await _open(11)
+	Progress.coins = 3  # cannot afford a paid hint
+	for i in Progress.FREE_HINT_AFTER:
+		Progress.note_struggle(11)
+	check(Progress.has_free_hint(11))
+	_screen._on_hint()
+	await tree.process_frame
+	var modal: Modal = null
+	for ch in _screen.get_children():
+		if ch is Modal and not ch.is_queued_for_deletion():
+			modal = ch
+	check(modal != null, "free-hint dialog shown even with no coins")
+	var btn: Button = modal._buttons.get_child(0)
+	btn.pressed.emit()
+	btn.pressed.emit()  # double press must not matter
+	eq(Progress.coins, 3, "a free hint charges nothing")
+	check(not Progress.has_free_hint(11), "the free hint is used up")
+	check(_hint_flags(_screen.board_view) >= 1, "the hint is shown")
+	await _close()
+
+
+func test_struggle_counts_persist_and_other_levels_are_unaffected() -> void:
+	var p = load("res://src/services/progress.gd").new()
+	p.save_path = "user://test_struggle.json"
+	p.level_count = 20
+	p._set_defaults()
+	for i in 3:
+		p.note_struggle(7)
+	check(p.has_free_hint(7))
+	check(not p.has_free_hint(8))
+	var q = load("res://src/services/progress.gd").new()
+	q.save_path = "user://test_struggle2.json"
+	q.level_count = 20
+	check(q.apply_dict(JSON.parse_string(JSON.stringify(p.to_dict()))))
+	check(q.has_free_hint(7), "persists")
+	var bad: Dictionary = p.to_dict()
+	bad["struggle"] = {"7": "x", "999": 5, "-1": 2, "abc": 1}
+	var r = load("res://src/services/progress.gd").new()
+	r.save_path = "user://test_struggle3.json"
+	r.level_count = 20
+	check(r.apply_dict(bad))
+	check(r.struggle.is_empty(), "bad entries ignored")
+	p.consume_free_hint(7)
+	check(not p.has_free_hint(7))

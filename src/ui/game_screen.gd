@@ -295,6 +295,9 @@ func _handle_win() -> void:
 		res["coins_awarded"] = 0
 	else:
 		res = Progress.complete_level(level_id, session.effort(), par)
+		if res["first_time"] and Progress.stage_complete(level_id):
+			Progress.add_coins(Progress.STAGE_BONUS)
+			res["stage_bonus"] = Progress.STAGE_BONUS
 	if _tutorial:
 		Progress.set_tutorial_done()
 	Audio.play("win")
@@ -323,6 +326,8 @@ func _handle_win() -> void:
 				star_t[kk] = v
 				stars.queue_redraw(), 0.0, 1.0, 0.28).set_delay(0.15 + 0.2 * k).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	m.add_text(tr("Solved in %d moves (par %d)") % [session.board.moves, par], UI.INK_SOFT, UI.FONT_BODY)
+	if int(res.get("stage_bonus", 0)) > 0:
+		m.add_text(tr("Stage complete! +%d bonus coins") % int(res["stage_bonus"]), UI.GOOD_DARK, UI.FONT_BODY)
 	if session.extra_for_undos() > 0:
 		m.add_text(tr("%d extra undos added to your star count.") % session.extra_for_undos(), UI.INK_SOFT, UI.FONT_SMALL)
 	if res["coins_awarded"] > 0:
@@ -339,7 +344,11 @@ func _handle_win() -> void:
 		m.add_text("Replay: no new coins", UI.INK_SOFT, UI.FONT_SMALL)
 	var has_next := (not is_daily()) and level_id < Levels.count()
 	if is_daily():
+		var share_text := daily_share_text(int(res["stars"]), session.board.moves, par, int(res.get("streak", 0)))
 		m.add_button("Back to menu", "primary", func(): main.open_menu())
+		m.add_button("Copy result", "secondary", func():
+			DisplayServer.clipboard_set(share_text)
+			_show_toast("Result copied"), false)
 		m.add_button("Play again", "secondary", func(): main.open_daily(true))
 	elif has_next:
 		m.add_button("Next level", "primary", func(): main.open_game(level_id + 1))
@@ -351,8 +360,18 @@ func _handle_win() -> void:
 	_open_modal(m)
 
 
+## One line a player can paste into a chat. No permission needed (plain clipboard).
+func daily_share_text(stars: int, moves: int, par: int, streak: int) -> String:
+	var star_str := ""
+	for i in 3:
+		star_str += "\u2605" if i < stars else "\u2606"
+	return "Unjam daily %s %s | %d moves (par %d) | streak %d" % [daily_date, star_str, moves, par, streak]
+
+
 func _handle_fail() -> void:
 	Audio.play("fail")
+	if not is_daily():
+		Progress.note_struggle(level_id)
 	var out_of_moves := session.board.max_moves > 0 and session.board.moves >= session.board.max_moves
 	var m := Modal.make("Out of moves" if out_of_moves else "No moves left", false)
 	m.add_text("Every slot is blocked or the move limit is reached. Undo to try a different plan." if not out_of_moves else "You ran out of moves. Undo to try a different plan, or restart the level.", UI.INK_SOFT)
@@ -409,6 +428,8 @@ func _on_restart() -> void:
 
 
 func _do_restart() -> void:
+	if (not is_daily()) and session.has_progress() and session.status == GameSession.Status.PLAYING:
+		Progress.note_struggle(level_id)  # restarting a level you were in the middle of counts as trouble
 	session.restart()
 	_terminal_handled = false
 	board_view.clear_hint()
@@ -425,6 +446,13 @@ func _on_hint() -> void:
 	var hint := HintService.get_hint(session)
 	match hint["kind"]:
 		HintService.Kind.MOVE:
+			if (not is_daily()) and Progress.has_free_hint(level_id):
+				var mf := Modal.make("Free hint")
+				mf.add_text("You have had a tough time with this one. This hint is on us.", UI.INK_SOFT)
+				mf.add_button("Show free hint", "primary", func(): _apply_hint(hint, true))
+				mf.add_button("Not now", "secondary")
+				_open_modal(mf)
+				return
 			if not Progress.can_afford(Progress.HINT_COST):
 				var m := Modal.make("Not enough coins")
 				m.add_text(tr("A hint costs %d coins and you have %d. Complete levels to earn more.") % [Progress.HINT_COST, Progress.coins], UI.INK_SOFT)
@@ -451,12 +479,16 @@ func _on_hint() -> void:
 			_open_modal(m4)
 
 
-func _apply_hint(hint: Dictionary) -> void:
+func _apply_hint(hint: Dictionary, free: bool = false) -> void:
 	# Re-validate with the real rules and charge only for a legal move.
 	if session.board.check_move(hint["from"], hint["to"]) != BoardState.Reason.OK:
 		_show_toast("That hint is no longer valid. You weren't charged.")
 		return
-	if not Progress.spend_coins(Progress.HINT_COST):
+	if free:
+		if is_daily() or not Progress.has_free_hint(level_id):
+			return
+		Progress.consume_free_hint(level_id)
+	elif not Progress.spend_coins(Progress.HINT_COST):
 		_show_toast("Not enough coins.")
 		return
 	Audio.play("coin")

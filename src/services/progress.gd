@@ -12,6 +12,8 @@ const HINT_COST := 50
 const REWARD_BASE := 5
 const REWARD_PER_STAR := 2
 const MAX_COINS := 1000000
+## Paid once, the first time every level of a stage has been cleared.
+const STAGE_BONUS := 25
 
 var save_path := "user://unjam_save.json"
 var level_count := 40  # set from the campaign by Main
@@ -23,6 +25,9 @@ var completed := {}  # level id (int) -> best stars (1..3)
 var tutorial_done := false
 var seen_intros := {}  # level id (int) -> true
 var settings := {"sound": true, "music": true, "reduce_motion": false, "colorblind": false}
+## Trouble counter per campaign level (fails + restarts with progress). At FREE_HINT_AFTER the next hint on that level is free.
+const FREE_HINT_AFTER := 3
+var struggle := {}  # level id (int) -> count
 var daily_last := ""  # date key of the last completed daily puzzle
 var daily_streak := 0
 var daily_best := 0
@@ -116,6 +121,17 @@ func daily_streak_now() -> int:
 	return daily_streak if gap <= 1 else 0
 
 
+## True when every campaign level of the stage that `id` belongs to has been cleared.
+func stage_complete(id: int) -> bool:
+	if not Levels.has_level(id):
+		return false
+	var st := int(Levels.get_level(id)["stage"])
+	for l in Levels.levels:
+		if int(l["stage"]) == st and not completed.has(int(l["id"])):
+			return false
+	return true
+
+
 func can_afford(amount: int) -> bool:
 	return amount > 0 and coins >= amount
 
@@ -194,6 +210,22 @@ func _sync_ui_flags() -> void:
 	I18n.apply(language)
 
 
+func note_struggle(id: int) -> void:
+	if id < 1 or id > level_count:
+		return
+	struggle[id] = mini(int(struggle.get(id, 0)) + 1, 99)
+	save()
+
+
+func has_free_hint(id: int) -> bool:
+	return int(struggle.get(id, 0)) >= FREE_HINT_AFTER
+
+
+func consume_free_hint(id: int) -> void:
+	struggle.erase(id)
+	save()
+
+
 func set_language(lang: String) -> void:
 	if lang in I18n.LANGUAGES:
 		language = lang
@@ -236,8 +268,16 @@ func _set_defaults() -> void:
 	daily_streak = 0
 	daily_best = 0
 	daily_stars = 0
+	struggle = {}
 	session = null
 	_sync_ui_flags()
+
+
+func _struggle_for_save() -> Dictionary:
+	var out := {}
+	for k in struggle:
+		out[str(k)] = struggle[k]
+	return out
 
 
 func to_dict() -> Dictionary:
@@ -257,6 +297,7 @@ func to_dict() -> Dictionary:
 		"seen_intros": intros,
 		"settings": settings.duplicate(),
 		"language": language,
+		"struggle": _struggle_for_save(),
 		"daily": {"last": daily_last, "streak": daily_streak, "best": daily_best, "stars": daily_stars},
 		"session": session,
 	}
@@ -303,6 +344,13 @@ func apply_dict(d: Variant) -> bool:
 			if st.get(k) is bool:
 				settings[k] = st[k]
 	language = str(d["language"]) if d.get("language") is String and d["language"] in I18n.LANGUAGES else "auto"
+	struggle = {}
+	var sg = d.get("struggle")
+	if sg is Dictionary:
+		for k in sg:
+			var kid := int(str(k)) if str(k).is_valid_int() else -1
+			if kid >= 1 and kid <= level_count and (sg[k] is float or sg[k] is int):
+				struggle[kid] = clampi(int(sg[k]), 1, 99)
 	var dd = d.get("daily")
 	if dd is Dictionary and dd.get("last") is String and DailyLibrary.day_number(dd["last"]) >= 0 \
 			and (dd.get("streak") is float or dd.get("streak") is int) and (dd.get("best") is float or dd.get("best") is int):

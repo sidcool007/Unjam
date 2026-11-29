@@ -41,11 +41,11 @@ static func specs() -> Array:
 
 # ---- Second extension (levels 201-315 in the spec table; renumbered on merge): different board shapes than stages 11-16.
 const STAGES2 := [
-	{"stage": 17, "name": "Switchyard", "counts": [3, 3, 3, 3, 3], "caps": [3, 3, 3, 3, 3, 3, 3], "empties": 2, "lock": 2, "ice": 2, "accepts": 1, "source_only": 1, "lo": 22, "hi": 34, "max_trap": 35},
-	{"stage": 18, "name": "Permafrost", "counts": [4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4], "empties": 1, "lock": 2, "ice": 2, "lo": 24, "hi": 36, "max_trap": 30},
-	{"stage": 19, "name": "Citadel", "counts": [6, 6, 6], "caps": [6, 6, 6, 6, 6], "empties": 2, "lock": 1, "ice": 1, "lo": 20, "hi": 32, "max_trap": 35},
-	{"stage": 20, "name": "Zenith", "counts": [5, 5, 5, 5], "caps": [5, 5, 5, 5, 5, 5], "empties": 2, "lock": 3, "ice": 2, "accepts": 1, "lo": 30, "hi": 44, "max_trap": 30, "budget": 400000, "time_limit_s": 240},
-	{"stage": 21, "name": "Eternity", "counts": [4, 4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4, 4], "empties": 1, "lock": 2, "ice": 1, "lo": 28, "hi": 42, "max_trap": 30, "budget": 400000, "time_limit_s": 240},
+	{"stage": 17, "name": "Switchyard", "counts": [3, 3, 3, 3, 3], "caps": [3, 3, 3, 3, 3, 3, 3], "empties": 2, "lock": 2, "ice": 2, "accepts": 1, "source_only": 1, "lo": 22, "hi": 34, "max_bot": 20, "max_trap": 35},
+	{"stage": 18, "name": "Permafrost", "counts": [4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4], "empties": 1, "lock": 2, "ice": 2, "lo": 24, "hi": 36, "max_bot": 20, "max_trap": 30},
+	{"stage": 19, "name": "Citadel", "counts": [6, 6, 6], "caps": [6, 6, 6, 6, 6], "empties": 2, "lock": 1, "ice": 1, "lo": 20, "hi": 32, "max_bot": 20, "max_trap": 35},
+	{"stage": 20, "name": "Zenith", "counts": [5, 5, 5, 5], "caps": [5, 5, 5, 5, 5, 5], "empties": 2, "lock": 3, "ice": 2, "accepts": 1, "lo": 30, "hi": 44, "max_bot": 20, "max_trap": 30, "budget": 400000, "time_limit_s": 240},
+	{"stage": 21, "name": "Eternity", "counts": [4, 4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4, 4], "empties": 1, "lock": 2, "ice": 1, "lo": 28, "hi": 42, "max_bot": 20, "max_trap": 30, "budget": 400000, "time_limit_s": 240},
 ]
 const PER_STAGE2 := 23
 
