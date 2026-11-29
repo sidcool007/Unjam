@@ -124,6 +124,11 @@ const HI := {
 	"Summit": "शिखर",
 	"Apex": "चरम",
 	"Legend": "किंवदंती",
+	"Switchyard": "स्विचयार्ड",
+	"Permafrost": "हिमभूमि",
+	"Citadel": "दुर्ग",
+	"Zenith": "शिखर",
+	"Eternity": "अनंत",
 	# --- rule reasons
 	"This level is already finished.": "यह स्तर पहले ही पूरा हो चुका है।",
 	"No moves left.": "कोई चाल नहीं बची।",

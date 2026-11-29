@@ -7,6 +7,11 @@ const STAGES := {
 	5: "Special Trays", 6: "Ice", 7: "Mastery",
 	8: "Veteran", 9: "Expert", 10: "Grandmaster",
 	11: "Relentless", 12: "Labyrinth", 13: "Gauntlet", 14: "Summit", 15: "Apex", 16: "Legend",
+	17: "Switchyard",
+	18: "Permafrost",
+	19: "Citadel",
+	20: "Zenith",
+	21: "Eternity",
 }
 
 const REASONS := {
