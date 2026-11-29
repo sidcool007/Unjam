@@ -48,7 +48,7 @@ func test_stage_bonus_is_paid_once_with_the_clear() -> void:
 		await tree.process_frame
 	await tree.process_frame
 	eq(screen.session.status, GameSession.Status.WON)
-	var stars := Progress.completed[4]
+	var stars: int = int(Progress.completed[4])
 	eq(Progress.coins - coins0, Progress.REWARD_BASE + stars * Progress.REWARD_PER_STAR + Progress.STAGE_BONUS, "level reward + stage bonus once")
 	screen._handle_win()
 	await tree.process_frame
