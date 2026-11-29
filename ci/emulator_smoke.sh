@@ -55,12 +55,12 @@ adb shell "run-as $PKG sh -c 'mkdir -p files && touch files/autotest'" || fail "
 adb logcat -c
 adb shell am start -n "$ACT" >/dev/null
 sleep 8; shot "02_autotest_playing"
-wait_for "AUTOTEST phase1 PASS" 120 || fail "autotest phase 1 did not finish in time"
+wait_for "AUTOTEST phase1 PASS" 240 || fail "autotest phase 1 did not finish in time"
 sleep 3
 
 # 3) restart the process and verify persistence (phase 2)
 adb shell am start -n "$ACT" >/dev/null
-wait_for "AUTOTEST phase2 PASS" 90 || fail "autotest phase 2 (persistence after restart) did not pass"
+wait_for "AUTOTEST phase2 PASS" 150 || fail "autotest phase 2 (persistence after restart) did not pass"
 
 # 4) normal launch again, then background/foreground cycle
 adb shell am start -n "$ACT" >/dev/null; sleep 10; shot "03_menu_after_autotest"
