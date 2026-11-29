@@ -37,3 +37,41 @@ static func specs() -> Array:
 				d["lo"] = int(d["lo"]) + 2
 			out.append(d)
 	return out
+
+
+# ---- Second extension (levels 201-315 in the spec table; renumbered on merge): different board shapes than stages 11-16.
+const STAGES2 := [
+	{"stage": 17, "name": "Switchyard", "counts": [3, 3, 3, 3, 3], "caps": [3, 3, 3, 3, 3, 3, 3], "empties": 2, "lock": 2, "ice": 2, "accepts": 1, "source_only": 1, "lo": 22, "hi": 34, "max_trap": 35},
+	{"stage": 18, "name": "Permafrost", "counts": [4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4], "empties": 1, "lock": 2, "ice": 2, "lo": 24, "hi": 36, "max_trap": 30},
+	{"stage": 19, "name": "Citadel", "counts": [6, 6, 6], "caps": [6, 6, 6, 6, 6], "empties": 2, "lock": 1, "ice": 1, "lo": 20, "hi": 32, "max_trap": 35},
+	{"stage": 20, "name": "Zenith", "counts": [5, 5, 5, 5], "caps": [5, 5, 5, 5, 5, 5], "empties": 2, "lock": 3, "ice": 2, "accepts": 1, "lo": 30, "hi": 44, "max_trap": 30, "budget": 400000, "time_limit_s": 240},
+	{"stage": 21, "name": "Eternity", "counts": [4, 4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4, 4], "empties": 1, "lock": 2, "ice": 1, "lo": 28, "hi": 42, "max_trap": 30, "budget": 400000, "time_limit_s": 240},
+]
+const PER_STAGE2 := 23
+
+
+## Spec table positions 201..315 (spec index = id - 1). Seeds are spaced 10 000 apart so two levels never share a seed.
+static func specs2() -> Array:
+	var out: Array = []
+	var pad := 200 - 80 - STAGES.size() * PER_STAGE  # 80 base specs + 120 ext specs = ids 1..200
+	for s in STAGES2:
+		for k in PER_STAGE2:
+			var d: Dictionary = (s as Dictionary).duplicate(true)
+			d["name"] = "%s %d" % [s["name"], k + 1]
+			d["ice_min"] = 3
+			d["ice_max"] = 8
+			d["limit"] = 3
+			d["limit_frac"] = 0.2
+			if not d.has("budget"):
+				d["budget"] = 250000
+			if not d.has("time_limit_s"):
+				d["time_limit_s"] = 150
+			d["seed0"] = (200 + out.size() + 1) * 10000
+			if k % 4 == 1 and d.has("lock"):
+				d["lock"] = maxi(1, int(d["lock"]) - 1)
+			if k % 4 == 2 and d.has("ice"):
+				d["ice"] = int(d["ice"]) + 1
+			if k % 5 == 3:
+				d["lo"] = int(d["lo"]) + 2
+			out.append(d)
+	return out

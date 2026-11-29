@@ -19,7 +19,7 @@ func _init() -> void:
 	var daily := args.size() > 0 and args[0] == "daily"
 	if daily:
 		args = args.slice(1)  # daily mode: -- daily first last out.json  (ids = position in the daily pool)
-	var specs: Array = DailySpecs.specs() if daily else (Specs.SPECS + ExtSpecs.specs())
+	var specs: Array = DailySpecs.specs() if daily else (Specs.SPECS + ExtSpecs.specs() + ExtSpecs.specs2())
 	var first := 1
 	var last := specs.size()
 	if args.size() >= 2:
