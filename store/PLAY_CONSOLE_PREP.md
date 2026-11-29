@@ -19,7 +19,7 @@ Proposed first release: **versionName `1.0.0`, versionCode `1`**. Every later up
 * **Full description (≤4000):**
   Sort shapes into trays — but space is limited, and only the top object can move. Unjam is a relaxing-to-tricky puzzle
   built around one question: who gets the last slot?
-  • 184 levels across 16 stages, every one solved by a computer check to guarantee a solution exists
+  • 273 levels across 21 stages, every one solved by a computer check to guarantee a solution exists
   • A fresh daily puzzle every day, with a streak counter
   • Available in English and Hindi
   • Easy to learn: tap a tray to lift, tap another to drop
@@ -75,7 +75,7 @@ Status: **not started** (needs a signed AAB, owner's account, and testers).
 * **Short description (≤80):** "आख़िरी खाली जगह किसे मिलेगी — एक शांत और दिमाग़ी पज़ल।"
 * **Full description:**
   आकृतियों को ट्रे में सजाइए — पर जगह सीमित है और हर ट्रे की सिर्फ़ ऊपरी वस्तु ही हिल सकती है। Unjam एक ही सवाल के इर्द-गिर्द बना है: आख़िरी जगह किसे मिलेगी?
-  • 184 स्तर, हर एक कंप्यूटर से जाँचा हुआ — हल हमेशा मौजूद है
+  • 273 स्तर, हर एक कंप्यूटर से जाँचा हुआ — हल हमेशा मौजूद है
   • हर दिन एक नई पहेली और लगातार दिनों की गिनती
   • सीखना आसान: ट्रे छूकर वस्तु उठाइए, दूसरी ट्रे छूकर रखिए
   • नई चीज़ें एक-एक करके: तंग ट्रे, चाल की सीमा, ताले, आरक्षित और एकतरफ़ा ट्रे, बर्फ़

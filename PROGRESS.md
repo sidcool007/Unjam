@@ -79,3 +79,6 @@ Strategy-bot audit found 73 of 174 levels too easy for a simple rule; 33 replace
 
 ## Retention features (2026-11-29)
 Free hint after repeated trouble; stage-completion bonus (+25); daily "Copy result". Tests 127/127. Rejected: timer, skip, haptics, pacing re-order, audio, stats screen (for now). Level 15 stays a gentle tutorial. Generating more levels (towards ~300) under the strategy filter.
+
+## 2026-11-29 — Campaign extended to 273 levels
+Stages 17-21 added (89 levels after dropping 7 exploitable ones); real total is 273, not the 300 target. Eternity (stage 21) has 7 of 23 planned levels because the strict bot filter rejects most layouts. Validator 273/0/0, 127/127 tests. Hindi stage names machine-drafted. Not yet human-playtested; CI not yet checked for these commits.
