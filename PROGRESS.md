@@ -76,3 +76,6 @@ App id `com.sidcool.unjam`. Release workflow built and verified a signed AAB (52
 
 ## Loophole audit (2026-11-29)
 Strategy-bot audit found 73 of 174 levels too easy for a simple rule; 33 replaced, 6 remain marginal (15, 21, 22, 24, 43, 96). Undo costs stars after 2 free (levels 1-10 free). Economy: start 50 / hint 50 / clear 5+2/star. Validator 184/0, tests 122/122; CI green (run 41: tests, APK, emulators API 29 + 34); human playtest of these changes pending.
+
+## Retention features (2026-11-29)
+Free hint after repeated trouble; stage-completion bonus (+25); daily "Copy result". Tests 127/127. Rejected: timer, skip, haptics, pacing re-order, audio, stats screen (for now). Level 15 stays a gentle tutorial. Generating more levels (towards ~300) under the strategy filter.
