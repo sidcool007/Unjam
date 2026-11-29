@@ -61,7 +61,7 @@ func test_streak_counts_consecutive_days_and_resets_after_a_gap() -> void:
 	eq(Progress.complete_daily("2025-03-05", 4, 4)["streak"], 3)
 	eq(Progress.complete_daily("2025-03-08", 4, 4)["streak"], 1, "a missed day resets the streak")
 	eq(Progress.daily_best, 3, "best streak is remembered")
-	eq(Progress.coins, 30, "daily puzzles never award coins")
+	eq(Progress.coins, Progress.STARTING_COINS, "daily puzzles never award coins")
 
 
 func test_daily_state_persists_and_bad_data_is_ignored() -> void:

@@ -343,7 +343,7 @@ func test_hint_highlight_persists_until_the_next_interaction() -> void:
 
 func test_undo_and_restart_leave_no_stale_hint() -> void:
 	await _open(2)
-	Progress.coins = 90
+	Progress.coins = 4 * Progress.HINT_COST  # enough for the two hints this test buys
 	var mv: Array = Levels.get_level(2)["solution"][0]
 	_screen._on_tray_tapped(mv[0])
 	_screen._on_tray_tapped(mv[1])
