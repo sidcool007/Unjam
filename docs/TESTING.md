@@ -10,7 +10,7 @@ godot --headless --path . --script res://tools/validate_levels.gd # exhaustive l
 frames. UI tests drive the real `GameScreen` with taps.
 
 ### Latest results (Godot 4.7.1.stable, 2026-11-27)
-* **121 tests, 121 passed, 0 failed** (exit code 0)
+* **122 tests, 122 passed, 0 failed** (exit code 0)
   * `test_daily` (7): date→weekday/pool-index mapping, streak rules (consecutive, gap reset, same day, persisted, bad data ignored, lapsed streak shown as 0), daily screen win gives no coins and leaves campaign/session untouched, the shipped 112-puzzle pool validates and ramps Monday→Sunday.
   * `test_i18n` (7): every campaign/UI string has Hindi, format specifiers preserved, no absurd length growth, locale switching, language setting persists and bad values fall back to auto.
   * `test_hints_campaign` also: after leaving the authored path every level yields a legal hint or a truthful rewind instruction (undoing that many moves really returns to the authored path); worst off-path hint ≈1.3 s.
