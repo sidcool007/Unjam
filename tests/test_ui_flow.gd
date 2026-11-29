@@ -516,3 +516,33 @@ func test_legal_move_outline_only_on_early_levels() -> void:
 	check(_screen.board_view.selected_tray == from2, "the tray is still selected/lifted")
 	check(not _any_valid_target_outline(), "level 11 shows no destination outline")
 	await _close()
+
+
+func test_extra_undos_cost_stars_but_not_on_teaching_levels() -> void:
+	# Level 11: the first 2 undos are free, every further undo adds one move to the star count.
+	var lv: Dictionary = Levels.get_level(11)
+	var s := GameSession.new(lv)
+	var mv: Array = s.board.legal_moves()[0]
+	for i in 5:
+		s.try_move(mv[0], mv[1])
+		s.undo()
+		if s.status != GameSession.Status.PLAYING:
+			break
+	eq(s.undo_count, 5)
+	eq(s.extra_for_undos(), 3, "5 undos - 2 free = 3 extra")
+	eq(s.effort(), s.board.moves + 3)
+	s.restart()
+	eq(s.undo_count, 0, "restart clears the undo count")
+	# the count survives a save/restore
+	s.try_move(mv[0], mv[1])
+	s.undo()
+	var s2 := GameSession.new(lv)
+	check(s2.restore_from(JSON.parse_string(JSON.stringify(s.to_dict()))))
+	eq(s2.undo_count, 1)
+	# teaching levels: grace is raised by the screen
+	await _open(5)
+	eq(_screen.session.undo_grace, 99999, "level 5: undo never costs stars")
+	await _close()
+	await _open(11)
+	eq(_screen.session.undo_grace, GameSession.UNDO_GRACE, "level 11: 2 free undos")
+	await _close()

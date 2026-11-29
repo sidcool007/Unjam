@@ -42,7 +42,7 @@ const INTROS := {
 		"From here on, levels mix locks, ice, reserved and one-way trays. Plan the last slot before you fill it."],
 }
 
-const RULES_TEXT := "Tap a tray to lift its top object, then tap another tray to place it.\n\n• Only the top object of a tray can move.\n• An object can land on the same shape, or in an empty tray.\n• Trays have limited slots. A full tray can't take more.\n• Fill a tray with one shape and it clears.\n• Clear every tray to win.\n\nSpecial rules:\n• Padlock: clear a tray of the shown shape to open it.\n• Ice: wait for the shown number of moves.\n• Shape tag on a tray: it takes only that shape.\n• Up-arrow tag on a tray: you can only take from it.\n• Move limit: finish before the counter reaches 0."
+const RULES_TEXT := "Tap a tray to lift its top object, then tap another tray to place it.\n\n• Only the top object of a tray can move.\n• An object can land on the same shape, or in an empty tray.\n• Trays have limited slots. A full tray can't take more.\n• Fill a tray with one shape and it clears.\n• Clear every tray to win.\n\nSpecial rules:\n• Padlock: clear a tray of the shown shape to open it.\n• Ice: wait for the shown number of moves.\n• Shape tag on a tray: it takes only that shape.\n• Up-arrow tag on a tray: you can only take from it.\n• Move limit: finish before the counter reaches 0.\n\nStars: fewer moves earn more stars. The first 2 undos in a level are free (and undo is always free on levels 1-10); each extra undo adds one move to your star count."
 
 
 static func reason_text(r: int) -> String:

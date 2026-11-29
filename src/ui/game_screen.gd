@@ -37,6 +37,8 @@ func _ready() -> void:
 	_build_ui(lv)
 	board_view.reduce_motion = bool(Progress.settings["reduce_motion"])
 	board_view.show_move_help = (not is_daily()) and level_id <= MOVE_HELP_MAX_LEVEL
+	if (not is_daily()) and level_id <= MOVE_HELP_MAX_LEVEL:
+		session.undo_grace = 99999  # teaching levels: undo never costs anything
 	board_view.setup(session)
 	board_view.tray_tapped.connect(_on_tray_tapped)
 	board_view.busy_changed.connect(_on_busy_changed)
@@ -289,10 +291,10 @@ func _handle_win() -> void:
 	var par := DailyLibrary.par_of(session.level) if is_daily() else Levels.par(level_id)
 	var res: Dictionary
 	if is_daily():
-		res = Progress.complete_daily(daily_date, session.board.moves, par)
+		res = Progress.complete_daily(daily_date, session.effort(), par)
 		res["coins_awarded"] = 0
 	else:
-		res = Progress.complete_level(level_id, session.board.moves, par)
+		res = Progress.complete_level(level_id, session.effort(), par)
 	if _tutorial:
 		Progress.set_tutorial_done()
 	Audio.play("win")
@@ -321,6 +323,8 @@ func _handle_win() -> void:
 				star_t[kk] = v
 				stars.queue_redraw(), 0.0, 1.0, 0.28).set_delay(0.15 + 0.2 * k).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	m.add_text(tr("Solved in %d moves (par %d)") % [session.board.moves, par], UI.INK_SOFT, UI.FONT_BODY)
+	if session.extra_for_undos() > 0:
+		m.add_text(tr("%d extra undos added to your star count.") % session.extra_for_undos(), UI.INK_SOFT, UI.FONT_SMALL)
 	if res["coins_awarded"] > 0:
 		var n: int = res["coins_awarded"]
 		var coin_lbl := UI.label(tr("+%d coins") % (n if reduce else 0), UI.FONT_H2)

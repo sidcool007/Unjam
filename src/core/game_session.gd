@@ -13,11 +13,16 @@ signal failed
 enum Status { PLAYING, WON, FAILED }
 
 const MAX_HISTORY := 400
+## Undo is free for fixing a mistake: this many undos per level cost nothing. Each further undo adds one move to the
+## count used for stars (the board and the move limit are unaffected), so trial-and-error is not a free way to 3 stars.
+const UNDO_GRACE := 2
 
 var level: Dictionary
 var board: BoardState
 var status: int = Status.PLAYING
 var history: Array = []  # snapshots taken BEFORE each applied move
+var undo_count := 0  # undos used in this attempt (reset by restart)
+var undo_grace := UNDO_GRACE  # free undos; the screen raises it for the teaching levels
 var _initial: Dictionary
 var _terminal_emitted := false
 
@@ -70,15 +75,26 @@ func undo() -> bool:
 	if not can_undo():
 		return false
 	board.restore(history.pop_back())
+	undo_count += 1
 	status = Status.PLAYING
 	_terminal_emitted = false
 	undone.emit()
 	return true
 
 
+## Moves counted for stars: net moves plus every undo beyond the free ones.
+func effort() -> int:
+	return board.moves + extra_for_undos()
+
+
+func extra_for_undos() -> int:
+	return maxi(0, undo_count - undo_grace)
+
+
 func restart() -> void:
 	board.restore(_initial)
 	history.clear()
+	undo_count = 0
 	status = Status.PLAYING
 	_terminal_emitted = false
 	restarted.emit()
@@ -87,7 +103,7 @@ func restart() -> void:
 # ------------------------------------------------------------- persistence
 
 func to_dict() -> Dictionary:
-	return {"level": int(level["id"]), "state": board.snapshot(), "history": history.duplicate(true)}
+	return {"level": int(level["id"]), "state": board.snapshot(), "history": history.duplicate(true), "undos": undo_count}
 
 
 ## Restores from a saved dict; returns false (leaving the session untouched)
@@ -108,6 +124,8 @@ func restore_from(d: Variant) -> bool:
 	for h in hist:
 		var s := {"stacks": h["stacks"], "moves": int(h["moves"]), "cleared": int(h["cleared"])}
 		history.append(s)
+	var u = d.get("undos", 0)
+	undo_count = clampi(int(u), 0, 100000) if (u is float or u is int) else 0
 	status = Status.PLAYING
 	_terminal_emitted = true  # restoring never re-fires win/fail signals
 	_update_status()
