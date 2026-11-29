@@ -175,8 +175,13 @@ func _make_level(id: int, spec: Dictionary) -> Dictionary:
 		if spec.has("max_trap") and _trap_win_pct(board, seed_v) > float(spec["max_trap"]):
 			continue
 		# Loophole filter: no simple human-style strategy may win the level often.
-		if spec.has("max_bot") and not Bots.passes(board, float(spec["max_bot"]), 20, seed_v):
-			continue
+		if spec.has("max_bot"):
+			var test_board := board.clone()
+			var slack_t: int = int(spec.get("limit", 0))
+			if slack_t > 0:
+				test_board.max_moves = par + maxi(slack_t, ceili(par * float(spec.get("limit_frac", 0.45))))
+			if not Bots.passes(test_board, float(spec["max_bot"]), 20, seed_v):
+				continue
 		lv["solution"] = moves
 		lv["par"] = par
 		var slack: int = int(spec.get("limit", 0))

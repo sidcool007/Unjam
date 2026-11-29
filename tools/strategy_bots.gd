@@ -5,6 +5,7 @@ extends RefCounted
 ##   match   : prefer stacking onto a matching top, then empty trays; never disturb a pure tray
 ##   min_h   : 1-ply greedy on "objects out of place", never undoing the previous move
 ##   look2   : 2-ply greedy on the same measure
+## The level's own move limit (if any) is applied, exactly as a player experiences it.
 
 const BOTS := ["match", "min_h", "look2"]
 
@@ -34,8 +35,7 @@ static func best(rates: Dictionary) -> float:
 static func _win_rate(board: BoardState, bot: String, rollouts: int, seed_v: int) -> float:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v * 31 + 7
-	var base := board.clone()
-	base.max_moves = 0
+	var base := board.clone()  # the level's real move limit applies: a human has to finish inside it too
 	var wins := 0
 	for k in rollouts:
 		var b := base.clone()
