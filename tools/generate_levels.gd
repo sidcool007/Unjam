@@ -12,10 +12,14 @@ extends SceneTree
 const Specs = preload("res://tools/level_specs.gd")
 const DailySpecs = preload("res://tools/daily_specs.gd")
 const ExtSpecs = preload("res://tools/ext_specs.gd")
+const Bots = preload("res://tools/strategy_bots.gd")
 
 
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
+	if args.size() >= 3 and args[0] == "ids":
+		_regenerate(args[1], args[2])  # -- ids 11,12,13 out.json : replacement levels that pass the loophole filter
+		return
 	var daily := args.size() > 0 and args[0] == "daily"
 	if daily:
 		args = args.slice(1)  # daily mode: -- daily first last out.json  (ids = position in the daily pool)
@@ -67,6 +71,69 @@ func _init() -> void:
 	quit(0)
 
 
+## Replacement mode: rebuild the given campaign level ids (same stage and mechanic mix) so that no strategy bot wins them.
+func _regenerate(id_list: String, out_path: String) -> void:
+	var f := FileAccess.open("res://levels/campaign.json", FileAccess.READ)
+	var data = JSON.parse_string(f.get_as_text())
+	var by_id := {}
+	for lv in data["levels"]:
+		by_id[int(lv["id"])] = lv
+	var base: Array = Specs.SPECS
+	var intro_ids := [11, 15, 21, 24, 27]
+	var done: Array = []
+	for tok in id_list.split(","):
+		var id := int(tok)
+		if not by_id.has(id):
+			continue
+		var old: Dictionary = by_id[id]
+		var spec: Dictionary
+		if id <= base.size():
+			spec = (base[id - 1] as Dictionary).duplicate(true)
+		else:
+			var st := int(old["stage"])
+			spec = (ExtSpecs.STAGES[st - 11] as Dictionary).duplicate(true)
+			spec["name"] = old["name"]
+			spec["ice_min"] = 3
+			spec["ice_max"] = 8
+			spec["limit"] = 3
+			spec["limit_frac"] = 0.2
+			if not spec.has("budget"):
+				spec["budget"] = 250000
+			if not spec.has("time_limit_s"):
+				spec["time_limit_s"] = 150
+		spec["max_bot"] = 55.0 if id in intro_ids else 20.0
+		spec["seed0"] = 700000 + id * 10000
+		spec["time_limit_s"] = maxi(int(spec.get("time_limit_s", 90)), 200)
+		spec["hi"] = int(spec["hi"]) + 4
+		var t0 := Time.get_ticks_msec()
+		var lv := _make_level(id, spec)
+		if lv.is_empty() and int(spec.get("empties", 1)) > 1:
+			var tight: Dictionary = spec.duplicate()  # fewer empty trays = real tension; try this before easing the filter
+			tight["empties"] = int(spec["empties"]) - 1
+			lv = _make_level(id, tight)
+		var widen := 0
+		while lv.is_empty() and widen < 2:
+			widen += 1
+			var relaxed: Dictionary = spec.duplicate()
+			relaxed["max_bot"] = float(spec["max_bot"]) + 15.0 * widen
+			relaxed["lo"] = maxi(4, int(spec["lo"]) - 2 * widen)
+			relaxed["hi"] = int(spec["hi"]) + 3 * widen
+			lv = _make_level(id, relaxed)
+		if lv.is_empty():
+			printerr("SKIPPED level %d (%s): no layout passed the loophole filter" % [id, spec["name"]])
+			continue
+		lv["name"] = old["name"]
+		lv["stage"] = old["stage"]
+		if old.has("intro"):
+			lv["intro"] = old["intro"]
+		print("regen %3d %-18s opt=%d moves_limit=%d  %dms" % [id, lv["name"], lv["par"], lv.get("max_moves", 0), Time.get_ticks_msec() - t0])
+		done.append(lv)
+		_write(done, out_path)
+	_write(done, out_path)
+	print("regenerated %d levels" % done.size())
+	quit(0)
+
+
 func _write(levels: Array, path: String) -> void:
 	var out := FileAccess.open(path, FileAccess.WRITE)
 	out.store_string(_pretty(levels))
@@ -106,6 +173,9 @@ func _make_level(id: int, spec: Dictionary) -> Dictionary:
 			continue
 		# Difficulty by dead ends: reject layouts that random tapping wins too often (no real puzzle).
 		if spec.has("max_trap") and _trap_win_pct(board, seed_v) > float(spec["max_trap"]):
+			continue
+		# Loophole filter: no simple human-style strategy may win the level often.
+		if spec.has("max_bot") and not Bots.passes(board, float(spec["max_bot"]), 20, seed_v):
 			continue
 		lv["solution"] = moves
 		lv["par"] = par

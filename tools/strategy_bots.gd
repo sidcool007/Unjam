@@ -16,6 +16,14 @@ static func win_rates(board: BoardState, rollouts: int, seed_v: int) -> Dictiona
 	return out
 
 
+## True when no strategy bot wins more than max_pct % of rollouts (cheap bots first, so weak layouts fail fast).
+static func passes(board: BoardState, max_pct: float, rollouts: int, seed_v: int) -> bool:
+	for bot in BOTS:
+		if _win_rate(board, bot, rollouts, seed_v) > max_pct:
+			return false
+	return true
+
+
 static func best(rates: Dictionary) -> float:
 	var m := 0.0
 	for k in rates:
