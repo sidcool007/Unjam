@@ -75,4 +75,4 @@ App id `com.sidcool.unjam`. Release workflow built and verified a signed AAB (52
 184 levels (was 80). Legal-move outline only on levels 1-10. Validator 184 levels / 0 errors; 121/121 tests. Re-verified in CI (run 30: tests, APK, emulators API 29 + 34 green); not yet playtested beyond owner's first 15 levels. Daily puzzle pool unchanged (112 puzzles).
 
 ## Loophole audit (2026-11-29)
-Strategy-bot audit found 73 of 174 levels too easy for a simple rule; 33 replaced, 6 remain marginal (15, 21, 22, 24, 43, 96). Undo costs stars after 2 free (levels 1-10 free). Economy: start 50 / hint 50 / clear 5+2/star. Validator 184/0, tests 122/122; CI and playtest of these changes pending.
+Strategy-bot audit found 73 of 174 levels too easy for a simple rule; 33 replaced, 6 remain marginal (15, 21, 22, 24, 43, 96). Undo costs stars after 2 free (levels 1-10 free). Economy: start 50 / hint 50 / clear 5+2/star. Validator 184/0, tests 122/122; CI green (run 41: tests, APK, emulators API 29 + 34); human playtest of these changes pending.
