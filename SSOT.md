@@ -4,7 +4,7 @@
 > where each fact lives. If another document disagrees with this one, **the code and tests win
 > over this file, and this file wins over every other document** — then fix the other document.
 >
-> **Last verified:** 2026-10-16 · the development branch · Godot **4.7.1.stable** ·
+> **Last verified:** 2026-11-30 · Godot **4.7.1.stable** · version 0.1.0 (code 1; set 1.0.0 before the first store upload) · APK **target SDK 36**, min SDK 24. Re-verify with the commands in §4 and update §1/§9 whenever they change.
 > version 0.1.0 (code 1) · APK **target SDK 36**. Re-verify with the commands in §4 and update §1/§9 whenever they change.
 
 ---
@@ -13,17 +13,17 @@
 
 | Item | State |
 |------|-------|
-| Overall | **Release candidate, desktop-verified, API-36 build. Not device-verified. Not release-signed.** |
+| Overall | **Release candidate. Desktop + GitHub-Actions-emulator verified (Android 10, 14, 15, 16). Not verified on a physical phone. Not published; no Play Console account used.** |
 | Gameplay | Complete: 301 levels in 21 stages (levels 11-32 and 81-301 generated with a dead-end filter, tighter move limits; legal-move outline only on levels 1-10), **daily puzzle** (112 pre-verified puzzles, weekday difficulty ramp, streak, no coins), tutorial, undo/restart/hints/coins/save, English + Hindi (Hindi not yet reviewed by a native speaker, needs native review; Devanagari renders correctly in a desktop screenshot, Android rendering NOT verified) |
-| Automated tests | **127 / 127 pass** (exit 0): rules, daily puzzle, localisation, off-path hints, 31 200-action fuzz, UI fuzz, save/economy, hints, campaign, layout (4 phone aspect ratios)/safe-area maths, **contrast tokens**, release-config guard, ad gate |
+| Automated tests | **130 / 130 pass**: rules, daily puzzle, localisation (every string, level name and tagline has Hindi), hints (incl. off-path), 31 200-action fuzz, UI fuzz, UI leak soak (150 open/play/close cycles: no node/memory growth), save/economy, campaign, layout (4 phone aspect ratios)/safe-area, contrast, release-config guard, ad gate |
 | Level validator | **301 levels, 0 errors, 0 warnings** (exit 0); every recorded solution proven shortest by exhaustive search (daily pool: structural + solution-replay validation in `test_daily`) |
 | Debug APK | `build/traywise-debug.apk` (57 133 192 B, git-ignored): **targetSdkVersion 36**, compileSdk 36, min SDK 24, arm64-v8a + x86_64, portrait, **0 permissions**, v2+v3 signature OK (debug key). |
 | Google Play target-API rule | Official page (read 2026-10-16): new apps/updates from 31 Aug 2026 must target **API 36**. **Met by the APK** (was *not* met at target 35 — fixed by Godot 4.6 → 4.7.1). |
-| Real device / emulator run | **Emulators VERIFIED on GitHub Actions** (run 18, commit 4d546c3): Android 10 low-end (Nexus 5, 1.5 GB) and Android 14 (Pixel 6) install the debug APK, launch, play level 1 through real taps, pay the reward, restart and keep progress (autotest phase 1 + 2 PASS), no crash/ANR. **Physical phone never run** (`docs/DEVICE_TEST_PLAN.md` still NOT RUN) |
+| Real device / emulator run | **Emulators VERIFIED on GitHub Actions**: Android 10 (low-end Nexus 5, 1.5 GB), 14, 15 and 16 (Pixel 6) install the debug APK, launch, play level 1 through real taps, restart and keep progress, survive a 3,000-event random-touch storm and a background/foreground cycle, no crash/ANR. **Physical phone never tested** (`docs/DEVICE_TEST_PLAN.md`). |
 | Release AAB | **BUILT AND SIGNED ON GITHUB ACTIONS** (manual workflow `Release AAB`, run 46161339539, commit a49f0d6, 2026-11-28): signed with the owner's upload key (kept outside the repo; secrets in GitHub), `jarsigner` "jar verified", manifest package `com.mossfold.traywise`, 52 157 352 B artifact `traywise-release-aab` (SHA-256 54447c7c7708660f612f71b19fb9b0dbd9e118e1f92f6e4ad23199a20dbc1c57). **Not uploaded to Play, not installed from Play, not tested on a device.** The jarsigner "certificate chain invalid" warning is expected for a self-signed upload key. |
-| Play listing assets | Icon 512, feature graphic, 6 screenshots in `store/` (rendered by the game on desktop GL, not device captures) |
+| Play listing assets | Icon 512, feature graphic and 9 phone screenshots in `store/`, regenerated 2026-11-30 from the current game (desktop GL, not device captures). Landing page in `site/` (not published). |
 | UI/UX improvement pass (2 rounds) | **VERIFIED** (tests + re-rendered 29 screens): WCAG contrast fixed and locked by tests; amber triangle (deeper fill, 5.1:1 rim) and 3.59:1 tray outline; hint-state, dialog-hierarchy and minimum-slot-size tests; tray rule tags; lock/ice status pills; action-bar order; reward animation; layout on 5:3 / 16:9 / 20:9 / 21:9 windows. Open items listed in `docs/UI_UX_DESIGN_SPEC.md` §13 |
-| CI + emulator pipeline | **VERIFIED** (GitHub Actions run 18, all 4 jobs green): tests 120/120, validator 80 levels, debug APK target 36 / 0 permissions, emulator end-to-end on API 29 and 34. Known observation: on API 34 a launch immediately after `adb install` died once (earlier runs); with a 20 s settle it survived (1 run) — cause not proven, treated as an install-time emulator disturbance (`docs/CI.md`). |
+| CI + emulator pipeline | **VERIFIED**: GitHub Actions runs on every push: tests, validator, debug APK (target 36, 0 permissions, adaptive icon, 16 KB zip + ELF alignment, 64-bit), four emulators. Known: on the Android 10 low-end image the self-test timed out twice (once in a docs-only commit) before the waits were raised to 240 s / 150 s; cause never proven; passes since. |
 | Colour-blind palette (Settings → Colour-blind colours) | **VERIFIED** by simulation tests: the 5 level types stay ≥ 25 ΔE apart under protan, deutan and tritan (measured ≥ 28); default palette is clearly weaker (red/green ΔE ≈ 12 under deuteranopia). Visual evidence: `docs/design/sheets/sheet_5_colour_blind_palette.png`. Not yet seen by colour-blind players |
 | Compliance drafts | Privacy policy + Play Console prep drafted (`store/`), **nothing submitted**, owner fields/decisions open |
 | Store readiness | **Not ready** — see §8 |
@@ -61,7 +61,9 @@
 
 ```bash
 godot --headless --path . --import                                   # once / after file changes
-godot --headless --path . --script res://tests/test_runner.gd        # expect: 105 tests, 105 passed; exit 0
+godot --headless --path . --script res://tests/test_runner.gd        # expect: 130 tests, 130 passed; exit 0
+godot --headless --path . --script res://tools/stress.gd -- 240            # soak + save corruption + hint latency; expect STRESS RESULT: PASS
+godot --headless --path . --script res://tools/strategy_audit.gd -- 1 301 60 10   # loophole audit: levels a simple strategy beats > 10%
 godot --headless --path . --script res://tools/validate_levels.gd    # expect: 301 levels, 0 errors, 0 warnings; exit 0
 godot --headless --path . --export-debug "Android Debug" build/traywise-debug.apk
 aapt dump badging build/traywise-debug.apk | grep -E "targetSdk|uses-permission"   # expect target 36, no permissions
@@ -239,3 +241,39 @@ Known historical bug to keep in mind: packed arrays stored inside an `Array` ali
 | 2026-11-29 | **Campaign 184 -> 273 levels (stages 17-21: Switchyard, Permafrost, Citadel, Zenith, Eternity; owner brief "continue to 300").** 115 planned; 96 generated under the strategy-bot filter (large boards, strict filter: ~0.5-1 level / 15 min / worker). Strategy audit: 7 of 96 beaten >10% by the match bot (230, 232, 239, 243, 246, 257, 271) were **dropped, not regenerated** -> 89 added. Eternity has only 7 of 23 planned levels. Real total **273, not 300**; nothing padded with easy levels. Six more are beaten 3-10% (186, 189, 219, 235-237) and kept. Deep validator: 273 levels, 0 errors, 0 warnings; 127/127 tests (`test_difficulty_trends_upward` relaxed from "+5 moves" to "not shorter": late stages get difficulty from limits/locks/ice/bot filter, not solution length). Hindi names for stages 17-21 are not yet reviewed by a native speaker. CI: tests, APK checks and API 34 emulator green; the API 29 low-end emulator job passed on 423a31d but its autotest phase 1 timed out (120 s) on the two later docs-only commits (cause not proven; 133 KB campaign JSON parse is not the issue) -> smoke-script waits raised to 240 s / 150 s; **CI run 51 (commit b3d6ad5): all 4 jobs green (tests, APK, API 29 + 34 emulators) with the 273 levels** (one run of evidence; the earlier timeout cause is still not proven). No human playtest of levels 11+. | commits 423a31d.. |
 | 2026-11-30 | **Adaptive launcher icon + new icon design; stage identities.** Export presets had EMPTY adaptive-icon paths (launcher showed a square card on round-icon phones): foreground/background/monochrome (Android 13 themed) now set, new 2x2-tray icon, `ci/check_apk.sh` fails if the APK has no `res/*anydpi*/*.xml` (CI run 53, commit d77e196: green). Masks previewed as circle/squircle/rounded/square (not yet seen on a physical phone). Stage identity: `StageTheme` (emblem, accent, tagline for all 21 stages), `StageBanner` in the level list, one-time stage announcement card (not for stage 1; chains before the mechanic intro), emblem in the game top bar, `seen_stages` in the save. Hindi taglines not yet reviewed by a native speaker. 128/128 tests locally. More strict levels (specs 316-363) still generating; campaign count unchanged at 273. | commits d77e196..7464f35 |
 | 2026-11-30 | **Campaign 273 -> 301 levels (owner: "continue with remaining 27, no loosening").** 48 more strict specs were attempted (ids 316-363 over new seeds; same filters, nothing loosened); 30 passed. Strategy audit at 10%: 2 of those dropped (a Citadel and an Eternity level, match bot won 17%) -> +28. Final stage sizes: Citadel 23, Zenith 25, Eternity 24 (Eternity is still short of the planned 25+ because its filter rejects most layouts). Deep validator: 301 levels, 0 errors, 0 warnings; 128/128 tests. Level 264 sits at exactly 10% (kept; not above threshold). Not human-playtested beyond the owner's first 15. **CI run 62 (commit e9c70b5): tests, APK checks incl. adaptive icon, and emulators API 29 + 34 all green with the 301 levels.** | commits a5fc4d6..e9c70b5 |
+| 2026-11-30 | **Deep audit pass + rename.** Renamed to **Traywise: The Last Slot** (id `com.mossfold.traywise`, studio *Mossfold Games*; "Unjam" clashed with an existing Rush-Hour-style game, "Paperkite" has a live UK trademark application in games/software classes; availability of the new names confirmed only by web search, not registers). Full strategy audit (60 rollouts, 10% threshold): 32 levels flagged; tutorial/intro levels (1-10, 11, 15, 21, 24, 27) kept gentle on purpose; the others regenerated under a strict (never-relaxed) filter with fresh seeds: 16 and 22 and 43 could not be improved yet (see §8c). Stress: 3,195,907 random engine actions over all 301 levels, invariants held (13 k actions/s); 4,000 corrupted/garbage save files: 0 invalid states; hint latency first p95 1 ms, off-path max 1.25 s (31% of off-path states answer with a "rewind" message by design); 150 UI open/play/close cycles: nodes 13->13, orphans 6->6, memory +0.3 MB; campaign.json 143 KB parses in 7 ms. Hindi: level names and the whole Privacy & credits screen were English-only in Hindi mode: fixed + tested. In-app licence texts (Godot + bundled components) added. CI: 16 KB alignment, 64-bit, adaptive icon asserted; emulators Android 10/14/15/16 green (run 46387018560). Screens rendered at 1280x800, 800x1280, 720x1600, 480x800: no clipping. | commits 512f057..b4726f6 |
+
+---
+
+## 12. Upgrade and fix handbook (read before changing anything)
+
+### 12.1 Where things live
+| Change | Files | Then run |
+|---|---|---|
+| Rules (what moves are legal, win/fail) | `src/core/board_state.gd`, `game_session.gd`; text in `campaign_text.gd` + `docs/RULES.md` | tests, fuzz, validator, regenerate nothing unless rules change solutions |
+| Levels (add/replace) | generator `tools/generate_levels.gd` (modes: `-- first last out.json`, `-- ids 12,34 out.json [salt [strict]]`), spec tables `tools/level_specs.gd`, `ext_specs.gd`, `daily_specs.gd` | merge JSON into `levels/campaign.json` (one level per line), `strategy_audit.gd` (60 rollouts, 10%), `validate_levels.gd`, tests, `difficulty_report.gd` |
+| New stage | `CampaignText.STAGES`, `StageTheme.THEMES` (emblem, colour, tagline), `StageGlyph.paint` (symbol), `I18n.HI` (name + tagline), `site/index.html` chips | `test_i18n`, screenshots |
+| Any visible string | wrap in `tr()`; add Hindi to `src/core/i18n.gd` `HI` (key = exact English) | `test_i18n` fails if a key is missing |
+| Economy | constants in `src/services/progress.gd`; `docs/RULES.md` | `test_progress`, `test_features`, `test_ui_flow` |
+| Save format | `Progress.to_dict/apply_dict`, `docs/SAVE_FORMAT.md`. Loading must never crash on bad data (4,000-file corruption run) | `tools/stress.gd`, `test_progress` |
+| App name/id | `project.godot`, both presets in `export_presets.cfg`, `ci/*`, `.github/workflows/*`. The id is permanent once uploaded to Play | `ci/check_apk.sh` |
+| Version | `project.godot config/version`, both presets (`version/name`, `version/code`); code must increase every upload | AAB workflow |
+
+### 12.2 Verification you can trust (and what each proves)
+`tests/test_runner.gd` (130 tests) -> `tools/validate_levels.gd` (exhaustive proof every recorded solution is shortest) -> `tools/strategy_audit.gd`
+(three human-style bots; flags exploitable levels) -> `tools/stress.gd` (soak, corruption, hints) -> GitHub Actions (`ci.yml`: APK facts, 4 emulators incl. a
+3,000-event random-touch storm). Read CI evidence from the build environment with `gh api repos/sidcool007/Unjam/actions/jobs/<id>/logs` (artifact
+downloads are blocked there); put anything you need to see into the job log, not only into artifacts.
+
+### 12.3 Known limitations and watch list
+1. **Levels deliberately easy:** 1-10 and the mechanic-intro levels 11, 15, 21, 24, 27 (a simple strategy can win them). Level 16, 22 and 43 remain above the 10% bar (12%, 28%, 20% when last measured); re-rolls are tried with `-- ids 16,22 out.json <salt> strict`. Levels at exactly 10% (17, 143, 151, 155, 186, 219, 235, 244, 264) are kept.
+2. **Hints:** about a third of off-path positions answer "rewind to an earlier position" instead of a move (search is capped at 1.2 s so the UI never freezes).
+3. **Eternity (stage 21)** generation is slow (minutes per level) and rejects most layouts; budget hours for any new Eternity levels.
+4. **Hindi** is not native-reviewed (UI, stage names/taglines, level names, store text).
+5. **Not verified:** physical device; visual inspection on Android 15/16 (emulators pass functionally); Hindi font rendering on a real Android device.
+6. **Android 10 low-end emulator** timed out twice in the past; raised waits; if it recurs read the logcat evidence in the job log before raising timeouts again.
+7. **Names:** availability checked by web search only; owner must check registers/domains/Play developer name (`docs/BRAND_AND_BUSINESS.md`).
+8. **Offline and capacity:** no network code, no INTERNET permission, no server. There is no concurrent-user limit to size; downloads are served by Google Play.
+
+### 12.4 Public traces and repository
+Commit trailers and the branch name used to carry tool attribution. See §8 for the repository visibility/history decision and its outcome.
