@@ -276,4 +276,4 @@ downloads are blocked there); put anything you need to see into the job log, not
 8. **Offline and capacity:** no network code, no INTERNET permission, no server. There is no concurrent-user limit to size; downloads are served by Google Play.
 
 ### 12.4 Public traces and repository
-Commit trailers and the branch name used to carry tool attribution. See §8 for the repository visibility/history decision and its outcome.
+Older commits (88) carry tool attribution trailers and a tool author name; the only branch has a tool-named branch name; the repository is **public**. New commits (from 2026-11-30) use the owner identity (`sidcool007`) and no trailers. Making the repo private, renaming the default branch and rewriting history need GitHub settings writes that the build environment cannot do (403): owner action, options A/B in `docs/BRAND_AND_BUSINESS.md` §5.

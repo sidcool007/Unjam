@@ -2,20 +2,20 @@
 
 Nothing here is published or registered. Every name below must be checked by the owner before use.
 
-## 1. Studio / publisher name
+## 1. Names (decided 2026-11-30, owner delegated the choice)
 
-A quick web search found **no exact match** for the first two names. That is weak evidence, not clearance: check the
-trademark registers for your country (and the USPTO / EUIPO if you will sell worldwide), the Play Console developer-name
-field, the domain, and social handles.
-
-| Option | Why it fits | Notes |
+| Item | Choice | Basis |
 |---|---|---|
-| **Paperkite Games** (recommended) | Matches the warm paper palette and the light, playful tone. Short, easy to spell and say. | No exact match found in a quick search. Similar names exist (Kite Games, Red Kite Games, Paperquest). |
-| **Quietmove Games** | Fits calm, think-before-you-move puzzles. | No exact match found. |
-| **Sidcool Games** | Already the app id (`com.sidcool.unjam`) and your handle; no new name to register. | Personal brand, harder to grow into a studio. |
-| Avoid: anything with "Slot" | Slot-machine / gambling associations; may attract the wrong filters and audience. | |
+| Game | **Traywise: The Last Slot** (title 23 chars) | Web searches found no app, game or company called Traywise. "Unjam" was dropped: an existing Rush-Hour-style game uses it. "Shapenest" (a browser puzzle game) and "Slotfold" (slot-machine association) were rejected |
+| Studio / publisher | **Mossfold Games** | No company, studio, game or trademark found by web search. "Paperkite" was rejected: a UK trademark application for PAPER KITE / PAPERKITE (filed 2025, classes 9, 41, 42 = software, games) is live |
+| Application id | `com.mossfold.traywise` | permanent after the first Play upload |
 
-Placeholders in `site/` are `{{STUDIO_NAME}}`, `{{CONTACT_EMAIL}}`, `{{SITE_URL}}`, `{{POLICY_DATE}}`; `site/fill.sh` replaces them.
+**Not confirmed.** I could not query domain registries, social handles, the Play developer-name field or the official trademark registers
+from the build environment. Before publishing, the owner must: (1) search the trademark register of the target countries (e.g. UK IPO, USPTO,
+EUIPO, India) for TRAYWISE and MOSSFOLD in classes 9, 41, 42; (2) check a domain (e.g. traywise.com/.app, mossfoldgames.com); (3) check the name is
+free in Play Console; (4) check social handles. If any check fails, rename before the first upload (strings, logo wordmark, `project.godot`, presets, `ci/`, `site/`, store text; the id too).
+
+Placeholders in `site/` are `{{STUDIO_NAME}}`, `{{CONTACT_EMAIL}}`, `{{SITE_URL}}`, `{{POLICY_DATE}}`; `site/fill.sh` replaces them. The owner creates the contact email.
 
 ## 2. Is a company needed?
 
@@ -25,14 +25,10 @@ a second person, or you want your legal name off the store page. Talk to an acco
 New personal Play accounts may have to run a closed test with a minimum number of testers for a minimum number of days
 before production access: **confirm the current numbers on Google's help page**, they change.
 
-## 3. Name conflict to resolve before publishing
+## 3. Earlier name conflicts (resolved by the rename)
 
-A search for "Unjam" finds an existing Rush-Hour-style sliding puzzle called Unjam (project page
-`batoucada.github.io/unjam`, which links to a Google Play listing), and an unrelated "Snake Unjam". The full title
-"Unjam: The Last Slot" is different, but players searching "Unjam" will see the other game, and the shared word invites
-confusion or a complaint. Options: (a) keep the name and accept the overlap, (b) lead the brand with "The Last Slot",
-(c) rename now while nothing is published (strings, logo wordmark, launcher label, store text; the app id can stay).
-This is an owner decision; I have not changed the name.
+The old title "Unjam" collided with an existing Rush-Hour-style sliding puzzle of the same name (project page `batoucada.github.io/unjam`, which
+links a Google Play listing) and an unrelated "Snake Unjam".
 
 ## 4. Earning plan (phased, nothing implemented)
 
@@ -56,6 +52,11 @@ communities, and answering every review.
 
 ## 5. Authorship and public traces
 
-The GitHub repository is currently **public**, so source, docs and the full commit history are visible. Commit messages
-before this change carry tooling attribution trailers. Making the repo private is the simplest protection; scrubbing the
-history requires a one-time rewrite and force-push (owner decision, see the report).
+The GitHub repository `sidcool007/Unjam` is currently **public**, its only branch carries a tool-named branch name, and its older commits carry tool
+attribution trailers and the author name of the tool. From 2026-11-30 new commits use the owner's identity and carry no trailers; the working
+files, docs, code and tests were scrubbed of tool references. Changing repository visibility, renaming the default branch and deleting the old
+branch are GitHub *settings* operations that the build environment cannot perform (HTTP 403 from the proxy), so they are owner actions:
+(A) Settings -> General -> change visibility to Private, and Settings -> Branches -> rename the default branch to `main`; then the history can be
+rewritten into one clean commit; or (B) create a new private repository, give the session access, and push a single clean commit there; then delete the old
+repository. Option (B) leaves no old objects behind. Note: private repositories have limited free CI minutes (four emulator jobs run on every push) and GitHub Pages
+for a private repo needs a paid plan (use Netlify or Cloudflare Pages for `site/`).
