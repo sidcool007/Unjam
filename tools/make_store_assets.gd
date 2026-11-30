@@ -68,6 +68,7 @@ func _shots() -> void:
 	P.tutorial_done = true
 	P.seen_stages = {}
 	P.seen_intros = {}
+	P.save()  # the main scene reloads progress from disk
 	var m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await create_timer(0.4).timeout
@@ -80,7 +81,8 @@ func _shots() -> void:
 	P.tutorial_done = false
 	m.open_game(1)
 	await create_timer(1.0).timeout
-	var g = m.get_child(0)
+	await _close_modals(m)
+	var g = _game(m)
 	var mv = L.get_level(1)["solution"][0]
 	g._on_tray_tapped(mv[0])
 	await create_timer(0.5).timeout
@@ -94,8 +96,8 @@ func _shots() -> void:
 		for i in range(1, L.count() + 1):
 			P.seen_intros[i] = true
 		m.open_game(spec[0])
-		await create_timer(1.0).timeout
-		g = m.get_child(0)
+		await create_timer(1.2).timeout
+		g = _game(m)
 		if spec[2]:
 			var mv2 = L.get_level(spec[0])["solution"][0]
 			g._on_tray_tapped(mv2[0])
@@ -109,6 +111,22 @@ func _shots() -> void:
 	m.open_game(208)
 	await create_timer(1.0).timeout
 	_save("09_stage_card")
+
+
+## The screen that currently hosts the board (the host may still hold the outgoing screen during a transition).
+func _game(m: Node) -> Node:
+	for host in m.get_children():
+		for c in host.get_children():
+			if c.has_method("_on_tray_tapped"):
+				return c
+	return m.get_child(0)
+
+
+func _close_modals(m: Node) -> void:
+	for c in _game(m).get_children():
+		if c.has_method("close") and c.has_method("add_content"):
+			c.close()
+	await create_timer(0.3).timeout
 
 
 func _save(name: String) -> void:
