@@ -1,4 +1,6 @@
-# Human playtest plan — levels 1–10
+# Human playtest plan
+
+Two parts: (A) observed first-session tests of levels 1–15 (below); (B) a few testers playing on their own for several days and sending the in-app **play report** (Settings → Copy play report). The tester instructions to forward are in `docs/TESTER_GUIDE.md`.
 
 **Status: NOT RUN. No playtest data exists.** Recruitment of testers is an outstanding **owner task**.
 

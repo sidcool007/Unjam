@@ -14,7 +14,7 @@ Nothing here is published or registered. Every name below must be checked by the
 
 **Not confirmed.** I could not query domain registries, social handles, the Play developer-name field or the official trademark registers
 from the build environment. Before publishing, the owner must: (1) search the trademark register of the target countries (e.g. UK IPO, USPTO,
-EUIPO, India) for TRAYBOUND and MOSSFOLD in classes 9, 41, 42; (2) check a domain (e.g. traybound.com/.app, mossfoldgames.com); (3) check the name is
+EUIPO, India) for TRAYBOUND and NERD FOX in classes 9, 41, 42; (2) check a domain (e.g. traybound.com/.app, thenerdfoxgames.com); (3) check the name is
 free in Play Console; (4) check social handles. If any check fails, rename before the first upload (strings, logo wordmark, `project.godot`, presets, `ci/`, `site/`, store text; the id too).
 
 Placeholders in `site/` are `{{STUDIO_NAME}}`, `{{CONTACT_EMAIL}}`, `{{SITE_URL}}`, `{{POLICY_DATE}}`; `site/fill.sh` replaces them. The owner creates the contact email.

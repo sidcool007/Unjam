@@ -11,37 +11,296 @@ id  name               par   limit optimal mechanics
 8   Squeeze            14    0     14     
 9   Odd One Out        15    0     15     
 10  Crowded            17    0     17     
-11  Deep Dive          11    16    11     
-12  Under Pressure     18    27    18     
-13  Careful Now        18    27    18     
-14  Last Chance        21    31    21     
+11  Deep Dive          14    19    14     
+12  Under Pressure     18    23    18     
+13  Careful Now        18    23    18     
+14  Last Chance        21    27    21     
 15  Padlock            8     0     8      1 locks
-16  Two Locks          11    0     11     2 locks
-17  Key Order          15    22    15     2 locks
-18  Triple Lock        16    24    16     3 locks
-19  Locked In          20    29    20     3 locks
-20  Vault              22    32    22     3 locks
-21  Reserved           10    0     10     reserved
-22  Two Reserved       14    0     14     reserved, reserved
-23  Assigned Seats     15    22    15     reserved, reserved
+16  Two Locks          12    0     12     2 locks
+17  Key Order          14    18    14     2 locks
+18  Triple Lock        17    22    17     3 locks
+19  Locked In          20    25    20     3 locks
+20  Vault              22    28    22     3 locks
+21  Reserved           11    0     11     reserved
+22  Two Reserved       12    0     12     reserved
+23  Assigned Seats     17    22    17     reserved, reserved
 24  One Way            11    0     11     one-way
-25  Drain and Fill     16    24    16     one-way, reserved
-26  Traffic Control    21    31    21     one-way, reserved, reserved
-27  Cold Snap          8     0     8      2 ice
-28  Slow Thaw          11    0     11     3 ice
-29  Frostbite          15    22    15     3 ice
-30  Deep Freeze        16    24    16     4 ice
-31  Glacier            22    32    22     4 ice
-32  Whiteout           22    32    22     4 ice
+25  Drain and Fill     16    20    16     one-way, reserved
+26  Traffic Control    20    25    20     reserved, one-way, reserved
+27  Cold Snap          9     0     9      2 ice
+28  Slow Thaw          10    0     10     3 ice
+29  Frostbite          18    23    18     3 ice
+30  Deep Freeze        20    25    20     4 ice
+31  Glacier            22    28    22     4 ice
+32  Whiteout           22    28    22     4 ice
 33  Thaw and Unlock    19    28    19     2 locks, 2 ice
 34  Triple Threat      18    27    18     reserved, 2 locks, 2 ice
-35  Rush Hour          22    32    22     reserved, 2 locks, 2 ice
+35  Gridlock           23    34    23     reserved, 2 locks, 2 ice
 36  Fortress           25    37    25     one-way, 2 locks, 2 ice
 37  Needle's Eye       25    37    25     3 locks, 3 ice
 38  Grand Puzzle       26    38    26     reserved, 3 locks, 2 ice
 39  Crosswinds         24    35    24     one-way, reserved, 3 locks, 2 ice
 40  The Last Slot      24    35    24     3 locks, 3 ice
+41  Second Wind        25    0     25     1 locks, 1 ice
+42  Narrow Path        26    0     26     1 locks, 2 ice
+43  Switchback         18    0     18     1 locks, 1 ice
+44  Pressure Point     19    28    19     1 locks, 2 ice
+45  Cold Storage       16    24    16     1 locks, 1 ice
+46  Lockstep           24    35    24     2 locks, 2 ice
+47  Double Bind        22    32    22     1 locks, 1 ice
+48  Quiet Room         22    32    22     1 locks, 2 ice
+49  Tight Squeeze      18    27    18     1 locks, 1 ice
+50  Ember Hall         17    25    17     1 locks, 2 ice
+51  Overflow           25    37    25     1 locks, 1 ice
+52  Standoff           26    38    26     2 locks, 2 ice
+53  Iron Gate          23    34    23     one-way, 1 locks, 2 ice
+54  Frozen Keys        23    34    23     reserved, 1 locks, 2 ice
+55  Long Corridor      18    27    18     1 locks, 2 ice
+56  Hairpin            24    35    24     reserved, 1 locks, 2 ice
+57  Brass Lock         29    43    29     one-way, 2 locks, 2 ice
+58  Deep Winter        23    34    23     reserved, 1 locks, 2 ice
+59  Half Measure       20    29    20     1 locks, 2 ice
+60  Cross Current      20    29    20     reserved, 1 locks, 2 ice
+61  Sealed Door        24    35    24     one-way, 2 locks, 2 ice
+62  Last Resort        30    44    30     reserved, 2 locks, 2 ice
+63  Thin Ice           20    29    20     2 locks, 2 ice
+64  Clockwork          26    38    26     reserved, 2 locks, 2 ice
+65  Weighted Down      21    31    21     one-way, 2 locks, 2 ice
+66  Open Sesame        26    38    26     reserved, 2 locks, 2 ice
+67  Needlepoint        28    41    28     one-way, reserved, 2 locks, 2 ice
+68  Glass House        27    40    27     reserved, one-way, 3 locks, 3 ice
+69  Blind Corner       26    38    26     one-way, reserved, 2 locks, 2 ice
+70  Zero Hour          21    31    21     one-way, reserved, 2 locks, 2 ice
+71  Cold Front         28    41    28     one-way, reserved, reserved, 2 locks, 2 ice
+72  Double Lock        29    43    29     reserved, one-way, 3 locks, 3 ice
+73  The Long Thaw      28    41    28     reserved, one-way, 2 locks, 2 ice
+74  Pinch Point        24    35    24     one-way, reserved, 3 locks, 3 ice
+75  Final Draft        21    31    21     one-way, reserved, 2 locks, 2 ice
+76  Slipstream         29    43    29     one-way, reserved, 3 locks, 3 ice
+77  Bottleneck         26    38    26     one-way, reserved, 2 locks, 2 ice
+78  Dead Reckoning     29    43    29     reserved, one-way, 3 locks, 3 ice
+79  Full Circle        28    41    28     one-way, reserved, 2 locks, 2 ice
+80  Endgame            30    44    30     one-way, reserved, 2 locks, 2 ice
+81  Relentless 1       21    26    21     2 locks, 2 ice
+82  Relentless 2       22    27    22     2 locks, 2 ice
+83  Relentless 3       21    26    21     2 locks, 2 ice
+84  Relentless 4       22    27    22     1 locks, 2 ice
+85  Relentless 5       26    32    26     2 locks, 2 ice
+86  Relentless 6       24    29    24     2 locks, 2 ice
+87  Relentless 7       22    27    22     2 locks, 3 ice
+88  Relentless 8       22    27    22     1 locks, 2 ice
+89  Relentless 9       22    27    22     2 locks, 2 ice
+90  Relentless 10      22    27    22     2 locks, 3 ice
+91  Relentless 11      22    27    22     2 locks, 3 ice
+92  Relentless 12      23    28    23     2 locks, 2 ice
+93  Relentless 13      23    28    23     2 locks, 2 ice
+94  Relentless 14      23    28    23     2 locks, 2 ice
+95  Relentless 15      23    28    23     1 locks, 2 ice
+96  Relentless 16      23    28    23     2 locks, 2 ice
+97  Relentless 17      24    29    24     1 locks, 2 ice
+98  Relentless 18      24    29    24     2 locks, 3 ice
+99  Relentless 19      24    29    24     2 locks, 2 ice
+100 Relentless 20      25    30    25     1 locks, 2 ice
+101 Labyrinth 1        24    29    24     reserved, 2 locks, 2 ice
+102 Labyrinth 2        27    33    27     reserved, 2 locks, 2 ice
+103 Labyrinth 3        24    29    24     reserved, 2 locks, 2 ice
+104 Labyrinth 4        25    30    25     reserved, 2 locks, 2 ice
+105 Labyrinth 5        25    30    25     reserved, 1 locks, 2 ice
+106 Labyrinth 6        26    32    26     reserved, 2 locks, 2 ice
+107 Labyrinth 7        26    32    26     reserved, 2 locks, 2 ice
+108 Labyrinth 8        26    32    26     reserved, 1 locks, 2 ice
+109 Labyrinth 9        26    32    26     reserved, 2 locks, 3 ice
+110 Labyrinth 10       26    32    26     reserved, 2 locks, 2 ice
+111 Labyrinth 11       26    32    26     reserved, 1 locks, 2 ice
+112 Labyrinth 12       30    36    30     reserved, 2 locks, 2 ice
+113 Labyrinth 13       26    32    26     reserved, 2 locks, 2 ice
+114 Labyrinth 14       27    33    27     reserved, 1 locks, 2 ice
+115 Labyrinth 15       27    33    27     reserved, 2 locks, 3 ice
+116 Labyrinth 16       27    33    27     reserved, 2 locks, 2 ice
+117 Labyrinth 17       28    34    28     reserved, 2 locks, 2 ice
+118 Labyrinth 18       29    35    29     reserved, 2 locks, 3 ice
+119 Labyrinth 19       30    36    30     reserved, 2 locks, 2 ice
+120 Labyrinth 20       34    41    34     reserved, 1 locks, 2 ice
+121 Gauntlet 1         26    32    26     reserved, one-way, 2 locks, 2 ice
+122 Gauntlet 2         26    32    26     one-way, reserved, 2 locks, 3 ice
+123 Gauntlet 3         26    32    26     reserved, one-way, 1 locks, 2 ice
+124 Gauntlet 4         26    32    26     reserved, one-way, 2 locks, 2 ice
+125 Gauntlet 5         26    32    26     reserved, one-way, 2 locks, 3 ice
+126 Gauntlet 6         26    32    26     reserved, one-way, 2 locks, 2 ice
+127 Gauntlet 7         26    32    26     one-way, reserved, 2 locks, 2 ice
+128 Gauntlet 8         26    32    26     one-way, reserved, 1 locks, 2 ice
+129 Gauntlet 9         26    32    26     one-way, reserved, 2 locks, 2 ice
+130 Gauntlet 10        27    33    27     reserved, one-way, 2 locks, 2 ice
+131 Gauntlet 11        27    33    27     one-way, reserved, 2 locks, 2 ice
+132 Gauntlet 12        27    33    27     reserved, one-way, 1 locks, 2 ice
+133 Gauntlet 13        27    33    27     one-way, reserved, 2 locks, 3 ice
+134 Gauntlet 14        28    34    28     one-way, reserved, 1 locks, 2 ice
+135 Gauntlet 15        28    34    28     one-way, reserved, 2 locks, 3 ice
+136 Gauntlet 16        26    32    26     one-way, reserved, 2 locks, 2 ice
+137 Gauntlet 17        28    34    28     one-way, reserved, 1 locks, 2 ice
+138 Gauntlet 18        28    34    28     one-way, reserved, 2 locks, 3 ice
+139 Gauntlet 19        28    34    28     one-way, reserved, 2 locks, 2 ice
+140 Gauntlet 20        29    35    29     one-way, reserved, 2 locks, 2 ice
+141 Summit 1           26    32    26     1 locks, 1 ice
+142 Summit 2           26    32    26     1 locks, 1 ice
+143 Summit 3           26    32    26     1 locks, 1 ice
+144 Summit 4           26    32    26     1 locks, 2 ice
+145 Summit 5           26    32    26     1 locks, 1 ice
+146 Summit 6           29    35    29     1 locks, 1 ice
+147 Summit 7           26    32    26     1 locks, 1 ice
+148 Summit 8           26    32    26     1 locks, 1 ice
+149 Summit 9           27    33    27     1 locks, 1 ice
+150 Summit 10          27    33    27     1 locks, 2 ice
+151 Summit 11          28    34    28     1 locks, 2 ice
+152 Summit 12          28    34    28     1 locks, 1 ice
+153 Summit 13          28    34    28     1 locks, 1 ice
+154 Summit 14          29    35    29     1 locks, 2 ice
+155 Summit 15          29    35    29     1 locks, 1 ice
+156 Summit 16          30    36    30     1 locks, 1 ice
+157 Apex 1             26    32    26     2 locks, 2 ice
+158 Apex 2             26    32    26     1 locks, 2 ice
+159 Apex 3             28    34    28     2 locks, 2 ice
+160 Apex 4             26    32    26     2 locks, 2 ice
+161 Apex 5             27    33    27     2 locks, 3 ice
+162 Apex 6             28    34    28     2 locks, 2 ice
+163 Apex 7             28    34    28     2 locks, 2 ice
+164 Apex 8             29    35    29     2 locks, 3 ice
+165 Apex 9             26    32    26     2 locks, 2 ice
+166 Apex 10            28    34    28     2 locks, 2 ice
+167 Legend 1           28    34    28     one-way, reserved, 3 locks, 3 ice
+168 Legend 2           29    35    29     one-way, reserved, 3 locks, 2 ice
+169 Legend 3           29    35    29     one-way, reserved, 3 locks, 3 ice
+170 Legend 4           30    36    30     one-way, reserved, 2 locks, 2 ice
+171 Legend 5           30    36    30     one-way, reserved, 3 locks, 3 ice
+172 Legend 6           30    36    30     reserved, one-way, 3 locks, 2 ice
+173 Legend 7           30    36    30     reserved, one-way, 2 locks, 2 ice
+174 Legend 8           30    36    30     one-way, reserved, 3 locks, 2 ice
+175 Legend 9           31    38    31     one-way, reserved, 3 locks, 2 ice
+176 Legend 10          30    36    30     one-way, reserved, 3 locks, 3 ice
+177 Legend 11          30    36    30     one-way, reserved, 3 locks, 2 ice
+178 Legend 12          31    38    31     one-way, reserved, 2 locks, 2 ice
+179 Legend 13          31    38    31     one-way, reserved, 3 locks, 2 ice
+180 Legend 14          31    38    31     reserved, one-way, 3 locks, 2 ice
+181 Legend 15          31    38    31     one-way, reserved, 3 locks, 2 ice
+182 Legend 16          32    39    32     reserved, one-way, 3 locks, 2 ice
+183 Legend 17          32    39    32     one-way, reserved, 3 locks, 2 ice
+184 Legend 18          35    42    35     one-way, reserved, 3 locks, 3 ice
+185 Switchyard 1       20    24    20     reserved, one-way, 1 locks, 2 ice
+186 Switchyard 2       20    24    20     reserved, one-way, 2 locks, 2 ice
+187 Switchyard 3       20    24    20     one-way, reserved, 2 locks, 3 ice
+188 Switchyard 4       20    24    20     one-way, reserved, 1 locks, 2 ice
+189 Switchyard 5       20    24    20     one-way, reserved, 2 locks, 3 ice
+190 Switchyard 6       20    24    20     one-way, reserved, 2 locks, 2 ice
+191 Switchyard 7       20    24    20     one-way, reserved, 2 locks, 2 ice
+192 Switchyard 8       20    24    20     one-way, reserved, 1 locks, 2 ice
+193 Switchyard 9       20    24    20     one-way, reserved, 2 locks, 3 ice
+194 Switchyard 10      21    26    21     one-way, reserved, 1 locks, 2 ice
+195 Switchyard 11      21    26    21     one-way, reserved, 2 locks, 2 ice
+196 Switchyard 12      21    26    21     one-way, reserved, 1 locks, 2 ice
+197 Switchyard 13      21    26    21     one-way, reserved, 2 locks, 2 ice
+198 Switchyard 14      22    27    22     one-way, reserved, 2 locks, 2 ice
+199 Switchyard 15      22    27    22     one-way, reserved, 2 locks, 3 ice
+200 Switchyard 16      22    27    22     one-way, reserved, 2 locks, 3 ice
+201 Switchyard 17      22    27    22     one-way, reserved, 2 locks, 2 ice
+202 Switchyard 18      22    27    22     reserved, one-way, 2 locks, 2 ice
+203 Switchyard 19      22    27    22     reserved, one-way, 2 locks, 2 ice
+204 Switchyard 20      22    27    22     reserved, one-way, 2 locks, 2 ice
+205 Switchyard 21      22    27    22     reserved, one-way, 1 locks, 2 ice
+206 Switchyard 22      23    28    23     one-way, reserved, 2 locks, 2 ice
+207 Switchyard 23      23    28    23     one-way, reserved, 2 locks, 3 ice
+208 Permafrost 1       18    22    18     2 locks, 2 ice
+209 Permafrost 2       18    22    18     1 locks, 2 ice
+210 Permafrost 3       19    23    19     2 locks, 2 ice
+211 Permafrost 4       20    24    20     1 locks, 2 ice
+212 Permafrost 5       20    24    20     2 locks, 2 ice
+213 Permafrost 6       20    24    20     2 locks, 2 ice
+214 Permafrost 7       20    24    20     1 locks, 2 ice
+215 Permafrost 8       20    24    20     1 locks, 2 ice
+216 Permafrost 9       20    24    20     2 locks, 3 ice
+217 Permafrost 10      20    24    20     2 locks, 2 ice
+218 Permafrost 11      20    24    20     2 locks, 2 ice
+219 Permafrost 12      20    24    20     2 locks, 2 ice
+220 Permafrost 13      20    24    20     2 locks, 3 ice
+221 Permafrost 14      20    24    20     2 locks, 2 ice
+222 Permafrost 15      20    24    20     1 locks, 2 ice
+223 Permafrost 16      20    24    20     2 locks, 3 ice
+224 Permafrost 17      21    26    21     2 locks, 3 ice
+225 Permafrost 18      21    26    21     1 locks, 2 ice
+226 Permafrost 19      21    26    21     2 locks, 2 ice
+227 Permafrost 20      22    27    22     2 locks, 2 ice
+228 Permafrost 21      24    29    24     2 locks, 3 ice
+229 Permafrost 22      26    32    26     2 locks, 3 ice
+230 Citadel 1          17    21    17     1 locks, 2 ice
+231 Citadel 2          18    22    18     1 locks, 2 ice
+232 Citadel 3          18    22    18     1 locks, 1 ice
+233 Citadel 4          18    22    18     1 locks, 1 ice
+234 Citadel 5          18    22    18     1 locks, 1 ice
+235 Citadel 6          17    21    17     1 locks, 1 ice
+236 Citadel 7          18    22    18     1 locks, 1 ice
+237 Citadel 8          19    23    19     1 locks, 1 ice
+238 Citadel 9          20    24    20     1 locks, 1 ice
+239 Citadel 10         20    24    20     1 locks, 1 ice
+240 Citadel 11         20    24    20     1 locks, 2 ice
+241 Citadel 12         20    24    20     1 locks, 1 ice
+242 Citadel 13         20    24    20     1 locks, 1 ice
+243 Citadel 14         21    26    21     1 locks, 2 ice
+244 Citadel 15         21    26    21     1 locks, 1 ice
+245 Citadel 16         22    27    22     1 locks, 1 ice
+246 Citadel 17         22    27    22     1 locks, 1 ice
+247 Citadel 18         22    27    22     1 locks, 1 ice
+248 Citadel 19         23    28    23     1 locks, 2 ice
+249 Citadel 20         23    28    23     1 locks, 2 ice
+250 Citadel 21         23    28    23     1 locks, 2 ice
+251 Citadel 22         23    28    23     1 locks, 1 ice
+252 Citadel 23         23    28    23     1 locks, 2 ice
+253 Zenith 1           26    32    26     reserved, 2 locks, 2 ice
+254 Zenith 2           26    32    26     reserved, 3 locks, 2 ice
+255 Zenith 3           27    33    27     reserved, 3 locks, 3 ice
+256 Zenith 4           27    33    27     reserved, 2 locks, 2 ice
+257 Zenith 5           27    33    27     reserved, 3 locks, 2 ice
+258 Zenith 6           28    34    28     reserved, 2 locks, 2 ice
+259 Zenith 7           28    34    28     reserved, 3 locks, 2 ice
+260 Zenith 8           28    34    28     reserved, 3 locks, 3 ice
+261 Zenith 9           28    34    28     reserved, 3 locks, 3 ice
+262 Zenith 10          28    34    28     reserved, 3 locks, 2 ice
+263 Zenith 11          28    34    28     reserved, 3 locks, 2 ice
+264 Zenith 12          28    34    28     reserved, 3 locks, 3 ice
+265 Zenith 13          28    34    28     reserved, 3 locks, 2 ice
+266 Zenith 14          28    34    28     reserved, 2 locks, 2 ice
+267 Zenith 15          28    34    28     reserved, 2 locks, 2 ice
+268 Zenith 16          29    35    29     reserved, 2 locks, 2 ice
+269 Zenith 17          30    36    30     reserved, 3 locks, 2 ice
+270 Zenith 18          30    36    30     reserved, 3 locks, 2 ice
+271 Zenith 19          30    36    30     reserved, 3 locks, 3 ice
+272 Zenith 20          30    36    30     reserved, 3 locks, 2 ice
+273 Zenith 21          31    38    31     reserved, 3 locks, 3 ice
+274 Zenith 22          31    38    31     reserved, 3 locks, 2 ice
+275 Zenith 23          32    39    32     reserved, 3 locks, 2 ice
+276 Zenith 24          32    39    32     reserved, 3 locks, 3 ice
+277 Zenith 25          33    40    33     reserved, 3 locks, 2 ice
+278 Eternity 1         22    27    22     2 locks, 1 ice
+279 Eternity 2         22    27    22     2 locks, 1 ice
+280 Eternity 3         22    27    22     1 locks, 1 ice
+281 Eternity 4         22    27    22     2 locks, 1 ice
+282 Eternity 5         22    27    22     2 locks, 1 ice
+283 Eternity 6         22    27    22     1 locks, 1 ice
+284 Eternity 7         23    28    23     2 locks, 2 ice
+285 Eternity 8         23    28    23     2 locks, 2 ice
+286 Eternity 9         23    28    23     2 locks, 1 ice
+287 Eternity 10        23    28    23     2 locks, 1 ice
+288 Eternity 11        23    28    23     2 locks, 2 ice
+289 Eternity 12        24    29    24     2 locks, 1 ice
+290 Eternity 13        24    29    24     2 locks, 2 ice
+291 Eternity 14        24    29    24     2 locks, 2 ice
+292 Eternity 15        24    29    24     2 locks, 1 ice
+293 Eternity 16        24    29    24     2 locks, 2 ice
+294 Eternity 17        24    29    24     2 locks, 2 ice
+295 Eternity 18        25    30    25     2 locks, 1 ice
+296 Eternity 19        25    30    25     2 locks, 1 ice
+297 Eternity 20        26    32    26     1 locks, 1 ice
+298 Eternity 21        26    32    26     2 locks, 2 ice
+299 Eternity 22        27    33    27     2 locks, 1 ice
+300 Eternity 23        27    33    27     2 locks, 2 ice
+301 Eternity 24        27    33    27     2 locks, 2 ice
 
-40 levels, 0 errors, 0 warnings, 44.6s
-WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
+301 levels, 0 errors, 0 warnings, 432.5s
