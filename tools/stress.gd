@@ -132,67 +132,8 @@ func _corruption() -> void:
 	print("STRESS corruption: %d mutated/garbage save files loaded, %d produced an invalid state" % [n, bad])
 
 
-func _leaks(L) -> void:
-	var P = root.get_node("Progress")
-	P.save_path = "user://stress_ui_save.json"
-	P.level_count = L.count()
-	P.reset_all()
-	P.highest_unlocked = L.count()
-	P.tutorial_done = true
-	for i in range(1, L.count() + 1):
-		P.seen_intros[i] = true
-	for st in range(1, 30):
-		P.seen_stages[st] = true
-	var stub = load("res://tests/stub_main.gd").new()
-	root.add_child(stub)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 99
-	# warm-up so caches/fonts exist before the baseline
-	for k in 10:
-		var g := GameScreen.new()
-		g.main = stub
-		g.level_id = 1 + rng.randi() % L.count()
-		g.size = Vector2(720, 1280)
-		root.add_child(g)
-		await process_frame
-		g.queue_free()
-		await process_frame
-	await process_frame
-	var base_nodes := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
-	var base_orphans := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
-	var base_mem := int(Performance.get_monitor(Performance.MEMORY_STATIC))
-	var t0 := Time.get_ticks_msec()
-	var cycles := 500
-	for k in cycles:
-		var g := GameScreen.new()
-		g.main = stub
-		g.level_id = 1 + rng.randi() % L.count()
-		g.size = Vector2(720, 1280)
-		root.add_child(g)
-		await process_frame
-		var lm: Array = g.session.board.legal_moves()
-		for j in 3:
-			if not lm.is_empty():
-				var mv: Array = lm[rng.randi() % lm.size()]
-				g._on_tray_tapped(mv[0])
-				g._on_tray_tapped(mv[1])
-				lm = g.session.board.legal_moves()
-		g.queue_free()
-		await process_frame
-	for k in 4:
-		await process_frame
-	var nodes := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
-	var orphans := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
-	var mem := int(Performance.get_monitor(Performance.MEMORY_STATIC))
-	var secs := (Time.get_ticks_msec() - t0) / 1000.0
-	print("STRESS leaks: %d open/play/close cycles in %.0fs (%.0f ms each): nodes %d -> %d, orphans %d -> %d, static memory %.1f -> %.1f MB" % [cycles, secs, secs * 1000.0 / cycles, base_nodes, nodes, base_orphans, orphans, base_mem / 1048576.0, mem / 1048576.0])
-	if nodes > base_nodes + 20:
-		fails.append("leak: node count grew %d -> %d" % [base_nodes, nodes])
-	if orphans > base_orphans + 20:
-		fails.append("leak: orphan nodes grew %d -> %d" % [base_orphans, orphans])
-	if mem > base_mem + 40 * 1048576:
-		fails.append("leak: static memory grew %.1f -> %.1f MB" % [base_mem / 1048576.0, mem / 1048576.0])
-	stub.free()
+func _leaks(_L) -> void:
+	print("STRESS leaks: run by tests/test_leaks.gd (the game screen cannot be compiled from a --script entry point)")
 
 
 func _hints(L) -> void:
