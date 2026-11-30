@@ -10,6 +10,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Progress.level_count = Levels.count()
 	Progress.load_data()
+	Progress.note_launch()
 	Audio.start_music()
 	_fade = ColorRect.new()
 	_fade.color = UI.BG

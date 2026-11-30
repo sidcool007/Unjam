@@ -3,7 +3,7 @@ extends Control
 
 var main
 
-const PRIVACY_TEXT := "Traybound keeps everything on your device. There is no account, no analytics, no advertising and no network access. The game asks for no Android permissions. Your progress, coins and settings are stored in a small local file that you can erase at any time from Settings > Reset all progress."
+const PRIVACY_TEXT := "Traybound keeps everything on your device. There is no account, no analytics, no advertising and no network access. The game asks for no Android permissions. Your progress, coins and settings are stored in a small local file that you can erase at any time from Settings > Reset all progress. It also keeps simple play statistics (tries, moves and time per level) on your device; nothing is sent anywhere unless you choose to copy a play report from Settings and share it yourself."
 const CREDITS_TEXT := "Game design, code, artwork and sound: original work created for this project. All shapes are drawn in code and all sounds are synthesised in code, so no third-party artwork, music or sound files are used."
 const STUDIO_TEXT := "© 2026 The Nerd Fox Games Studio. All rights reserved."
 const OPEN_SOURCE_TEXT := "Made with the Godot Engine (MIT licence, © Juan Linietsky, Ariel Manzur and contributors). The full licence texts are below."

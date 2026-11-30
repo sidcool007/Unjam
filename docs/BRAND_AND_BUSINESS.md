@@ -10,7 +10,7 @@ Nothing here is published or registered. Every name below must be checked by the
 | Studio / publisher | **The Nerd Fox Games Studio** | Owner's choice. No studio of that name found by web search (similar: Nerd Games, Nerd Ninjas, Nerdhaus Games, Kitsune/fox-named indie studios) |
 | Contact email | thenerdfoxgamesstudio@gmail.com | provided by the owner; used on `site/` and for Play Console |
 | Application id | `com.nerdfoxgames.traybound` | permanent after the first Play upload |
-| Earlier names, rejected | Unjam (an existing Rush-Hour-style game and a "Snake Unjam" use it); Paperkite (live UK trademark application PAPER KITE in classes 9/41/42); Shapenest (browser puzzle game); Slotfold (slot-machine association) | |
+| Earlier working names | dropped before release: one clashed with an existing Rush-Hour-style game, one has a live UK trademark application in classes 9/41/42, others had near-matches or gambling associations | |
 
 **Not confirmed.** I could not query domain registries, social handles, the Play developer-name field or the official trademark registers
 from the build environment. Before publishing, the owner must: (1) search the trademark register of the target countries (e.g. UK IPO, USPTO,
@@ -27,12 +27,7 @@ a second person, or you want your legal name off the store page. Talk to an acco
 New personal Play accounts may have to run a closed test with a minimum number of testers for a minimum number of days
 before production access: **confirm the current numbers on Google's help page**, they change.
 
-## 3. Earlier name conflicts (resolved by the rename)
-
-The old title "Unjam" collided with an existing Rush-Hour-style sliding puzzle of the same name (project page `batoucada.github.io/unjam`, which
-links a Google Play listing) and an unrelated "Snake Unjam".
-
-## 4. Earning plan (phased, nothing implemented)
+## 3. Earning plan (phased, nothing implemented)
 
 The game today has no ads, no purchases, no accounts, no network and no permissions. That is a real selling point, so the
 first goal is reviews and retention, not revenue.
@@ -52,9 +47,9 @@ Marketing that costs time, not money: a clear store page (new screenshots and sh
 drafted in `store/PLAY_CONSOLE_PREP.md`, needs native review), sharing the daily-puzzle result line, posting in puzzle
 communities, and answering every review.
 
-## 5. Authorship and public traces
+## 4. Authorship and public traces
 
-The GitHub repository `sidcool007/Unjam` is currently **public**, its only branch carries a tool-named branch name, and its older commits carry tool
+The GitHub repository (`sidcool007/Unjam`, whose *name* is also an earlier working title: rename it or use a new repository) is currently **public**, its only branch carries a tool-named branch name, and its older commits carry tool
 attribution trailers and the author name of the tool. From 2026-11-30 new commits use the owner's identity and carry no trailers; the working
 files, docs, code and tests were scrubbed of tool references. Changing repository visibility, renaming the default branch and deleting the old
 branch are GitHub *settings* operations that the build environment cannot perform (HTTP 403 from the proxy), so they are owner actions:

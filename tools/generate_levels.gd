@@ -125,7 +125,7 @@ func _regenerate(id_list: String, out_path: String, salt: int = 0, strict: bool 
 			printerr("SKIPPED level %d (%s): no layout passed the loophole filter" % [id, spec["name"]])
 			continue
 		lv["name"] = old["name"]
-		lv["stage"] = old["stage"]
+		lv["stage"] = int(old["stage"])
 		if old.has("intro"):
 			lv["intro"] = old["intro"]
 		print("regen %3d %-18s opt=%d moves_limit=%d  %dms" % [id, lv["name"], lv["par"], lv.get("max_moves", 0), Time.get_ticks_msec() - t0])

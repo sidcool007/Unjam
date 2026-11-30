@@ -15,6 +15,9 @@ identifier, location, contacts, photos or any other personal information. This f
 is not included in Android cloud backups. You can erase it at any time via *Settings → Reset all progress*, or by
 clearing the app's storage or uninstalling the app.
 
+## Play statistics and the play report
+The app keeps simple play statistics on your device (per level: tries, wins, fails, restarts, undos, hints, best moves, time played; plus launches and days played). They never leave your device by themselves. *Settings → Copy play report* puts them on your clipboard as plain text so you can paste them into a message to send feedback; nothing is sent unless you do that yourself. *Reset all progress* erases them.
+
 ## Permissions
 The app requests **no Android permissions** (no internet, storage, location, camera, microphone, contacts or notifications).
 

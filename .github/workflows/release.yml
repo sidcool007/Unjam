@@ -2,8 +2,8 @@ name: Release AAB (manual)
 
 # Builds a SIGNED release Android App Bundle with YOUR upload key and verifies it. It never publishes anything.
 # One-time setup (repository Settings -> Secrets and variables -> Actions -> New repository secret):
-#   ANDROID_UPLOAD_KEYSTORE_BASE64   base64 of your upload keystore  (base64 -w0 unjam-upload.keystore)
-#   ANDROID_UPLOAD_KEY_ALIAS         e.g. unjam-upload
+#   ANDROID_UPLOAD_KEYSTORE_BASE64   base64 of your upload keystore  (base64 -w0 upload-key.keystore)
+#   ANDROID_UPLOAD_KEY_ALIAS         e.g. upload-key
 #   ANDROID_UPLOAD_KEYSTORE_PASSWORD the keystore/key password (PKCS12: same for both)
 # See docs/SIGNING.md. The keystore never enters the repository.
 on:

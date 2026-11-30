@@ -12,7 +12,39 @@ static func make() -> SettingsPanel:
 		t.toggled.connect(func(on): Progress.set_setting(key, on))
 		p.add_child(t)
 	p.add_child(_language_row())
+	p.add_child(_report_button())
 	return p
+
+
+## Copies the local play statistics as plain text so the player can paste it into a message. Nothing is sent anywhere.
+static func _report_button() -> Control:
+	var b := UI.button("Copy play report", "secondary")
+	b.pressed.connect(func():
+		DisplayServer.clipboard_set(PlayReport.build(report_data()))
+		b.text = b.tr("Play report copied")
+		if b.is_inside_tree():
+			b.get_tree().create_timer(2.2).timeout.connect(func():
+				if is_instance_valid(b):
+					b.text = b.tr("Copy play report")))
+	return b
+
+
+static func report_data() -> Dictionary:
+	var cleared := 0
+	for id in Progress.completed:
+		cleared += 1
+	return {
+		"version": str(ProjectSettings.get_setting("application/config/version", "?")),
+		"date": Time.get_date_string_from_system(),
+		"level_count": Levels.count(),
+		"cleared": cleared,
+		"stars": Progress.total_stars(),
+		"coins": Progress.coins,
+		"highest": Progress.highest_unlocked,
+		"stats": Progress.stats,
+		"app": Progress.app_stats,
+		"stage_of": func(id: int) -> int: return int(Levels.get_level(id).get("stage", 0)),
+	}
 
 
 static func _language_row() -> Control:

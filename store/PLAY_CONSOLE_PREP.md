@@ -17,7 +17,7 @@ Proposed first release: **versionName `1.0.0`, versionCode `1`**. Every later up
 ## 3. Store listing (draft)
 * **Short description (≤80):** "A calm sorting puzzle about who gets the last free slot." (57)
 * **Full description (≤4000):**
-  Sort shapes into trays — but space is limited, and only the top object can move. Traybound is a relaxing-to-tricky puzzle
+  Sort shapes into trays — but space is limited, and only the top shape can move. Traybound is a relaxing-to-tricky puzzle
   built around one question: who gets the last slot?
   • 301 levels across 21 stages, every one solved by a computer check to guarantee a solution exists
   • A fresh daily puzzle every day, with a streak counter
@@ -26,7 +26,7 @@ Proposed first release: **versionName `1.0.0`, versionCode `1`**. Every later up
   • New ideas arrive one at a time: tight trays, move limits, padlocks, reserved and one-way trays, ice, and mixes
   • Undo any move for free, restart any time, and use hints when you're stuck
   • Plays completely offline • No ads • No account • No permissions • Your progress stays on your device
-  • Colour-blind friendly: every object has its own shape as well as its colour; reduce-motion option included
+  • Colour-blind friendly: every shape has its own outline as well as its colour; reduce-motion option included
 * **Category:** Games → Puzzle. **Tags:** puzzle, casual, offline.
 * **Graphics (ready, in `store/`):** `icon_512.png` (512×512), `feature_graphic_1024x500.png`,
   `screenshots/01…06_*.png` (1080×1920 portrait phone; rendered by the real game on a desktop GL context, **not** captured on a device — replace with device captures if preferred).

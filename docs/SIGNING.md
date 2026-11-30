@@ -10,17 +10,17 @@ Use Play App Signing; generate an **upload key** only.
 
 ## Create the upload keystore (owner, on a trusted machine, outside the repo)
 ```bash
-keytool -genkeypair -v -keystore ~/secure/unjam-upload.keystore -alias unjam-upload \
+keytool -genkeypair -v -keystore ~/secure/upload-key.keystore -alias upload-key \
   -keyalg RSA -keysize 4096 -validity 9125 -storetype PKCS12
 # choose a strong passphrase when prompted; note the alias and the passphrase in a password manager
-keytool -list -v -keystore ~/secure/unjam-upload.keystore -alias unjam-upload | grep -E "SHA-256|Valid"
+keytool -list -v -keystore ~/secure/upload-key.keystore -alias upload-key | grep -E "SHA-256|Valid"
 ```
 Back up the keystore file and passphrase in **two** separate secure places (password manager + encrypted offline copy).
 
 ## Use it for a build (never write secrets into tracked files)
 ```bash
-export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/secure/unjam-upload.keystore
-export GODOT_ANDROID_KEYSTORE_RELEASE_USER=unjam-upload
+export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/secure/upload-key.keystore
+export GODOT_ANDROID_KEYSTORE_RELEASE_USER=upload-key
 export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD='…'          # typed into the shell / CI secret store, not a file in git
 godot --headless --path . --export-release "Android Release (AAB)" build/traybound-release.aab
 ```

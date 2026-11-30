@@ -184,7 +184,7 @@ func test_tutorial_claims_match_the_levels_that_show_them() -> void:
 
 func test_rule_text_mentions_every_mechanic_and_the_real_numbers() -> void:
 	var t := CampaignText.RULES_TEXT.to_lower()
-	for word in ["top object", "same shape", "empty tray", "padlock", "ice", "arrow", "move limit", "clear"]:
+	for word in ["top shape", "same shape", "empty tray", "padlock", "ice", "arrow", "move limit", "clear"]:
 		check(t.contains(word), "rules text mentions '%s'" % word)
 	# every Reason a player can hit has player-facing text (except same-tray, which just deselects)
 	for r in BoardState.Reason.values():

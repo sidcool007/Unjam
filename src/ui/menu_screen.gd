@@ -135,5 +135,5 @@ func _confirm_reset() -> void:
 	m.add_button("Erase everything", "danger", func():
 		Progress.reset_all()
 		main.open_menu())
-	m.add_button("Cancel", "secondary")
+	m.add_button("Keep my progress", "secondary")
 	add_child(m)

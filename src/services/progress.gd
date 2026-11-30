@@ -26,6 +26,7 @@ var tutorial_done := false
 var seen_intros := {}  # level id (int) -> true
 var seen_stages := {}  # stage id (int) -> true (stage announcement shown)
 var settings := {"sound": true, "music": true, "reduce_motion": false, "colorblind": false}
+const STAT_MAX := 1000000
 ## Trouble counter per campaign level (fails + restarts with progress). At FREE_HINT_AFTER the next hint on that level is free.
 const FREE_HINT_AFTER := 3
 var struggle := {}  # level id (int) -> count
@@ -35,6 +36,10 @@ var daily_best := 0
 var daily_stars := 0  # stars earned on daily_last
 var language := "auto"  # auto | en | hi
 var session: Variant = null  # saved in-progress session dict or null
+## Local play statistics (never sent anywhere; the player can copy a text report from Settings). Key 0 = daily puzzle.
+## Per level: [starts, wins, fails, restarts, undos, hints, best_moves, seconds]
+var stats := {}
+var app_stats := {"launches": 0, "secs": 0.0, "days": []}
 var load_status := "new"  # new | ok | recovered_backup | reset_corrupt
 
 var _dirty := false
@@ -187,6 +192,63 @@ func set_current_level(id: int) -> void:
 		_dirty = true
 
 
+func _st(id: int) -> Dictionary:
+	if not stats.has(id):
+		stats[id] = {"s": 0, "w": 0, "f": 0, "r": 0, "u": 0, "h": 0, "m": 0, "t": 0.0}
+	return stats[id]
+
+
+func _bump(id: int, key: String) -> void:
+	var d := _st(id)
+	d[key] = mini(int(d[key]) + 1, STAT_MAX)
+	_dirty = true
+
+
+func note_start(id: int) -> void:
+	_bump(id, "s")
+
+
+func note_win(id: int, moves: int) -> void:
+	_bump(id, "w")
+	var d := _st(id)
+	if int(d["m"]) == 0 or moves < int(d["m"]):
+		d["m"] = clampi(moves, 1, 9999)
+
+
+func note_fail(id: int) -> void:
+	_bump(id, "f")
+
+
+func note_restart(id: int) -> void:
+	_bump(id, "r")
+
+
+func note_undo(id: int) -> void:
+	_bump(id, "u")
+
+
+func note_hint(id: int) -> void:
+	_bump(id, "h")
+
+
+## Time actually spent playing (called every frame by the game screen while it is in front and unpaused).
+func note_time(id: int, secs: float) -> void:
+	_st(id)["t"] = float(_st(id)["t"]) + secs
+	app_stats["secs"] = float(app_stats["secs"]) + secs
+	_dirty = true
+
+
+func note_launch() -> void:
+	app_stats["launches"] = mini(int(app_stats["launches"]) + 1, STAT_MAX)
+	var today := Time.get_date_string_from_system()
+	var days: Array = app_stats["days"]
+	if days.is_empty() or days[-1] != today:
+		days.append(today)
+		if days.size() > 120:
+			days.pop_front()
+	_dirty = true
+
+
 func mark_stage_seen(stage: int) -> void:
 	seen_stages[stage] = true
 	_dirty = true
@@ -269,6 +331,8 @@ func _set_defaults() -> void:
 	tutorial_done = false
 	seen_intros = {}
 	seen_stages = {}
+	stats = {}
+	app_stats = {"launches": 0, "secs": 0.0, "days": []}
 	settings = {"sound": true, "music": true, "reduce_motion": false, "colorblind": false}
 	language = "auto"
 	daily_last = ""
@@ -285,6 +349,49 @@ func _struggle_for_save() -> Dictionary:
 	for k in struggle:
 		out[str(k)] = struggle[k]
 	return out
+
+
+func _stats_for_save() -> Dictionary:
+	var out := {}
+	for id in stats:
+		var d: Dictionary = stats[id]
+		out[str(id)] = [int(d["s"]), int(d["w"]), int(d["f"]), int(d["r"]), int(d["u"]), int(d["h"]), int(d["m"]), int(float(d["t"]))]
+	return out
+
+
+func _apply_stats(raw: Variant, app: Variant) -> void:
+	if raw is Dictionary:
+		for k in raw:
+			var ks := str(k)
+			var arr = raw[k]
+			if not ks.is_valid_int() or not (arr is Array) or (arr as Array).size() != 8:
+				continue
+			var id := int(ks)
+			if id < 0 or id > level_count:
+				continue
+			var ok := true
+			for v in arr:
+				if not (v is float or v is int):
+					ok = false
+			if not ok:
+				continue
+			stats[id] = {"s": clampi(int(arr[0]), 0, STAT_MAX), "w": clampi(int(arr[1]), 0, STAT_MAX), "f": clampi(int(arr[2]), 0, STAT_MAX),
+				"r": clampi(int(arr[3]), 0, STAT_MAX), "u": clampi(int(arr[4]), 0, STAT_MAX), "h": clampi(int(arr[5]), 0, STAT_MAX),
+				"m": clampi(int(arr[6]), 0, 9999), "t": float(clampi(int(arr[7]), 0, STAT_MAX * 10))}
+	if app is Dictionary:
+		var l = app.get("launches")
+		if l is float or l is int:
+			app_stats["launches"] = clampi(int(l), 0, STAT_MAX)
+		var sc = app.get("secs")
+		if sc is float or sc is int:
+			app_stats["secs"] = float(clampi(int(sc), 0, STAT_MAX * 10))
+		var dy = app.get("days")
+		if dy is Array:
+			var days: Array = []
+			for x in dy:
+				if x is String and (x as String).length() == 10:
+					days.append(x)
+			app_stats["days"] = days.slice(maxi(0, days.size() - 120))
 
 
 func to_dict() -> Dictionary:
@@ -307,6 +414,8 @@ func to_dict() -> Dictionary:
 		"language": language,
 		"struggle": _struggle_for_save(),
 		"daily": {"last": daily_last, "streak": daily_streak, "best": daily_best, "stars": daily_stars},
+		"stats": _stats_for_save(),
+		"app": {"launches": int(app_stats["launches"]), "secs": int(float(app_stats["secs"])), "days": (app_stats["days"] as Array).duplicate()},
 		"session": session,
 	}
 
@@ -351,6 +460,7 @@ func apply_dict(d: Variant) -> bool:
 		for x in ss:
 			if (x is float or x is int) and int(x) >= 1 and int(x) <= 99:
 				seen_stages[int(x)] = true
+	_apply_stats(d.get("stats"), d.get("app"))
 	var st = d.get("settings")
 	if st is Dictionary:
 		for k in settings.keys():

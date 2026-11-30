@@ -141,31 +141,38 @@ func _hints(L) -> void:
 	var times_off: Array = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	var unavailable := 0
+	var kinds := {"authored": 0, "found": 0, "dead_end": 0, "timeout": 0}
 	for i in range(1, L.count() + 1):
 		var lv: Dictionary = L.get_level(i)
 		var s := GameSession.new(lv)
 		var t := Time.get_ticks_msec()
-		var h := HintService.get_hint(s)
+		HintService.get_hint(s)
 		times_first.append(Time.get_ticks_msec() - t)
-		for j in 3:  # wander off the authored path
+		for j in 3:  # wander off the authored path with random moves
 			var lm: Array = s.board.legal_moves()
 			if lm.is_empty() or s.status != GameSession.Status.PLAYING:
 				break
 			var mv: Array = lm[rng.randi() % lm.size()]
 			s.try_move(mv[0], mv[1])
 		if s.status == GameSession.Status.PLAYING:
+			var sol: Array = lv.get("solution", [])
+			var on_path: bool = s.board.moves < sol.size() and HintService._on_authored_path(s, sol)
 			t = Time.get_ticks_msec()
 			var h2 := HintService.get_hint(s)
-			var dt := Time.get_ticks_msec() - t
-			times_off.append(dt)
-			if h2["kind"] != HintService.Kind.MOVE:
-				unavailable += 1
+			times_off.append(Time.get_ticks_msec() - t)
+			if on_path:
+				kinds["authored"] += 1
+			elif h2["kind"] == HintService.Kind.MOVE:
+				kinds["found"] += 1
+			elif h2["kind"] == HintService.Kind.UNSOLVABLE:
+				kinds["dead_end"] += 1  # proven unwinnable: the hint says so
+			else:
+				kinds["timeout"] += 1  # search ran out of time: the hint says how far to undo
 	times_first.sort()
 	times_off.sort()
-	print("STRESS hints: first hint p50=%d ms p95=%d ms max=%d ms (%d levels); off-path p50=%d ms p95=%d ms max=%d ms; %d of %d off-path states got a rewind message instead of a move" % [
+	print("STRESS hints: first hint p50=%d ms p95=%d ms max=%d ms (%d levels); off-path p50=%d ms p95=%d ms max=%d ms; off-path answers %s" % [
 		times_first[times_first.size() / 2], times_first[int(times_first.size() * 0.95)], times_first[-1], times_first.size(),
-		times_off[times_off.size() / 2], times_off[int(times_off.size() * 0.95)], times_off[-1], unavailable, times_off.size()])
+		times_off[times_off.size() / 2], times_off[int(times_off.size() * 0.95)], times_off[-1], str(kinds)])
 	if int(times_off[-1]) > 3000:
 		fails.append("hint latency: worst off-path hint %d ms" % int(times_off[-1]))
 

@@ -47,7 +47,7 @@ const SPECS := [
 	# ---- Stage 7: Mastery (mixed mechanics)
 	{"name": "Thaw and Unlock", "stage": 7, "counts": [4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4], "empties": 2, "lock": 2, "ice": 2, "ice_min": 3, "ice_max": 6, "lo": 16, "hi": 22, "limit": 4, "intro": "mix"},
 	{"name": "Triple Threat", "stage": 7, "counts": [4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4], "empties": 2, "lock": 2, "ice": 2, "accepts": 1, "ice_min": 3, "ice_max": 6, "lo": 16, "hi": 24, "limit": 4},
-	{"name": "Rush Hour", "stage": 7, "counts": [4, 4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4, 4], "empties": 2, "lock": 2, "ice": 2, "accepts": 1, "ice_min": 3, "ice_max": 8, "lo": 22, "hi": 30, "limit": 4},
+	{"name": "Gridlock", "stage": 7, "counts": [4, 4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4, 4], "empties": 2, "lock": 2, "ice": 2, "accepts": 1, "ice_min": 3, "ice_max": 8, "lo": 22, "hi": 30, "limit": 4},
 	{"name": "Fortress", "stage": 7, "counts": [5, 5, 5, 5], "caps": [5, 5, 5, 5, 5, 5], "empties": 2, "lock": 2, "ice": 2, "source_only": 1, "ice_min": 3, "ice_max": 8, "lo": 24, "hi": 32, "limit": 4},
 	{"name": "Needle's Eye", "stage": 7, "counts": [4, 4, 4, 4, 4], "caps": [4, 4, 4, 4, 4, 4, 4], "empties": 2, "lock": 3, "ice": 3, "ice_min": 3, "ice_max": 8, "lo": 22, "hi": 32, "limit": 4, "budget": 200000},
 	{"name": "Grand Puzzle", "stage": 7, "counts": [5, 5, 5, 5], "caps": [5, 5, 5, 5, 5, 5], "empties": 2, "lock": 3, "ice": 2, "accepts": 1, "ice_min": 3, "ice_max": 8, "lo": 24, "hi": 40, "limit": 5, "budget": 200000},

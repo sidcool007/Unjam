@@ -29,6 +29,12 @@ var _reward_done := false
 var _tutorial := false
 
 
+## Play time for the local play report: counted only while the board is on screen, unpaused and not covered by a dialog.
+func _process(delta: float) -> void:
+	if _modal_open == 0 and session != null and session.status == GameSession.Status.PLAYING:
+		Progress.note_time(0 if is_daily() else level_id, minf(delta, 1.0))
+
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var lv: Dictionary = DailyLibrary.level_for(daily_date) if is_daily() else Levels.get_level(level_id)
@@ -70,6 +76,8 @@ func _after_enter() -> void:
 	if session.status != GameSession.Status.PLAYING:
 		_check_terminal()  # restored into a finished state: show its dialog
 		return
+	if not session.has_progress():
+		Progress.note_start(0 if is_daily() else level_id)
 	var stage := int(session.level.get("stage", 1))
 	var announce := not is_daily() and stage >= 2 and not Progress.seen_stages.has(stage) and not session.has_progress()
 	if announce:
@@ -300,6 +308,7 @@ func _handle_win() -> void:
 	if _reward_done:
 		return
 	_reward_done = true
+	Progress.note_win(0 if is_daily() else level_id, session.board.moves)
 	var par := DailyLibrary.par_of(session.level) if is_daily() else Levels.par(level_id)
 	var res: Dictionary
 	if is_daily():
@@ -382,6 +391,7 @@ func daily_share_text(stars: int, moves: int, par: int, streak: int) -> String:
 
 func _handle_fail() -> void:
 	Audio.play("fail")
+	Progress.note_fail(0 if is_daily() else level_id)
 	if not is_daily():
 		Progress.note_struggle(level_id)
 	var out_of_moves := session.board.max_moves > 0 and session.board.moves >= session.board.max_moves
@@ -416,6 +426,7 @@ func _do_undo() -> void:
 	if board_view.busy:
 		return
 	if session.undo():
+		Progress.note_undo(0 if is_daily() else level_id)
 		Audio.play("undo")
 		_terminal_handled = false
 		board_view.clear_hint()
@@ -440,6 +451,8 @@ func _on_restart() -> void:
 
 
 func _do_restart() -> void:
+	if session.has_progress() and session.status == GameSession.Status.PLAYING:
+		Progress.note_restart(0 if is_daily() else level_id)
 	if (not is_daily()) and session.has_progress() and session.status == GameSession.Status.PLAYING:
 		Progress.note_struggle(level_id)  # restarting a level you were in the middle of counts as trouble
 	session.restart()
@@ -460,7 +473,7 @@ func _on_hint() -> void:
 		HintService.Kind.MOVE:
 			if (not is_daily()) and Progress.has_free_hint(level_id):
 				var mf := Modal.make("Free hint")
-				mf.add_text("You have had a tough time with this one. This hint is on us.", UI.INK_SOFT)
+				mf.add_text("Tricky one! This hint is on us.", UI.INK_SOFT)
 				mf.add_button("Show free hint", "primary", func(): _apply_hint(hint, true))
 				mf.add_button("Not now", "secondary")
 				_open_modal(mf)
@@ -503,6 +516,7 @@ func _apply_hint(hint: Dictionary, free: bool = false) -> void:
 	elif not Progress.spend_coins(Progress.HINT_COST):
 		_show_toast("Not enough coins.")
 		return
+	Progress.note_hint(0 if is_daily() else level_id)
 	Audio.play("coin")
 	board_view.show_hint(hint["from"], hint["to"])
 	_update_hud()
@@ -563,7 +577,7 @@ func _update_coach() -> void:
 		return
 	_coach.visible = true
 	if board_view.selected_tray < 0:
-		_coach.text = "Tap the glowing tray to lift its top object."
+		_coach.text = "Tap the glowing tray to lift its top shape."
 		board_view.show_hint(hint["from"], -1)
 	elif board_view.selected_tray == hint["from"]:
 		_coach.text = "Now tap the highlighted tray to drop it there."
