@@ -48,8 +48,7 @@ func _ready() -> void:
 		var stage := int(lv.get("stage", 1))
 		if stage != current_stage:
 			current_stage = stage
-			var head := UI.label(tr("Stage %d · %s") % [stage, tr(CampaignText.STAGES.get(stage, ""))], UI.FONT_BODY, UI.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT)
-			list.add_child(head)
+			list.add_child(StageBanner.make(stage, "%d / %d" % [_cleared_in(stage), _count_in(stage)]))
 			grid = GridContainer.new()
 			grid.columns = 4
 			grid.add_theme_constant_override("h_separation", 14)
@@ -79,6 +78,22 @@ func _ready() -> void:
 	_scroll_to.call_deferred(scroll, cur)
 
 
+func _count_in(stage: int) -> int:
+	var n := 0
+	for id in range(1, Levels.count() + 1):
+		if int(Levels.get_level(id).get("stage", 1)) == stage:
+			n += 1
+	return n
+
+
+func _cleared_in(stage: int) -> int:
+	var n := 0
+	for id in range(1, Levels.count() + 1):
+		if int(Levels.get_level(id).get("stage", 1)) == stage and Progress.is_completed(id):
+			n += 1
+	return n
+
+
 func _scroll_to(scroll: ScrollContainer, id: int) -> void:
 	var row := (id - 1) / 4
 	scroll.scroll_vertical = maxi(0, row * 160 - 200)
@@ -104,6 +119,8 @@ func _tile(id: int) -> Control:
 		var fs := 44
 		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var col := UI.INK if unlocked else Color("7d7863")
+		if unlocked:
+			b.draw_rect(Rect2(34, 14, b.size.x - 68, 7), Color(StageTheme.accent(int(Levels.get_level(id).get("stage", 1))), 0.85))
 		b.draw_string(f, Vector2((b.size.x - w) / 2.0, 70), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 		if unlocked:
 			var st := Progress.stars_of(id)

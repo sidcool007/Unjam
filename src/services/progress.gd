@@ -24,6 +24,7 @@ var current_level := 1
 var completed := {}  # level id (int) -> best stars (1..3)
 var tutorial_done := false
 var seen_intros := {}  # level id (int) -> true
+var seen_stages := {}  # stage id (int) -> true (stage announcement shown)
 var settings := {"sound": true, "music": true, "reduce_motion": false, "colorblind": false}
 ## Trouble counter per campaign level (fails + restarts with progress). At FREE_HINT_AFTER the next hint on that level is free.
 const FREE_HINT_AFTER := 3
@@ -186,6 +187,11 @@ func set_current_level(id: int) -> void:
 		_dirty = true
 
 
+func mark_stage_seen(stage: int) -> void:
+	seen_stages[stage] = true
+	_dirty = true
+
+
 func mark_intro_seen(id: int) -> void:
 	seen_intros[id] = true
 	_dirty = true
@@ -262,6 +268,7 @@ func _set_defaults() -> void:
 	completed = {}
 	tutorial_done = false
 	seen_intros = {}
+	seen_stages = {}
 	settings = {"sound": true, "music": true, "reduce_motion": false, "colorblind": false}
 	language = "auto"
 	daily_last = ""
@@ -295,6 +302,7 @@ func to_dict() -> Dictionary:
 		"completed": comp,
 		"tutorial_done": tutorial_done,
 		"seen_intros": intros,
+		"seen_stages": seen_stages.keys(),
 		"settings": settings.duplicate(),
 		"language": language,
 		"struggle": _struggle_for_save(),
@@ -338,6 +346,11 @@ func apply_dict(d: Variant) -> bool:
 		for x in si:
 			if x is float or x is int:
 				seen_intros[int(x)] = true
+	var ss = d.get("seen_stages")
+	if ss is Array:
+		for x in ss:
+			if (x is float or x is int) and int(x) >= 1 and int(x) <= 99:
+				seen_stages[int(x)] = true
 	var st = d.get("settings")
 	if st is Dictionary:
 		for k in settings.keys():

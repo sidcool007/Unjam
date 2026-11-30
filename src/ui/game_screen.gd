@@ -70,9 +70,19 @@ func _after_enter() -> void:
 	if session.status != GameSession.Status.PLAYING:
 		_check_terminal()  # restored into a finished state: show its dialog
 		return
+	var stage := int(session.level.get("stage", 1))
+	var announce := not is_daily() and stage >= 2 and not Progress.seen_stages.has(stage) and not session.has_progress()
+	if announce:
+		Progress.mark_stage_seen(stage)
 	var intro: String = str(session.level.get("intro", ""))
-	if intro != "" and not is_daily() and not Progress.seen_intros.has(level_id) and not session.has_progress():
+	var show_intro := intro != "" and not is_daily() and not Progress.seen_intros.has(level_id) and not session.has_progress()
+	if show_intro:
 		Progress.mark_intro_seen(level_id)
+	if announce:
+		var sm := _show_stage_card(stage)
+		if show_intro:
+			sm.closed.connect(func(): _show_intro(intro))
+	elif show_intro:
 		_show_intro(intro)
 	_update_coach()
 
@@ -97,6 +107,8 @@ func _build_ui(lv: Dictionary) -> void:
 	var pause := IconButton.make("pause", "", Vector2(UI.MIN_TOUCH, UI.MIN_TOUCH))
 	pause.pressed.connect(_on_pause)
 	top.add_child(pause)
+	if not is_daily():
+		top.add_child(StageGlyph.make(int(lv.get("stage", 1)), 64.0))
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", 0)
@@ -517,6 +529,14 @@ func _show_rules() -> void:
 	m.add_text(CampaignText.RULES_TEXT, UI.INK, UI.FONT_SMALL + 2)
 	m.add_button("Got it", "primary")
 	_open_modal(m)
+
+
+func _show_stage_card(stage: int) -> Modal:
+	var m := Modal.make("", false)
+	m.add_content(StageBanner.make(stage))
+	m.add_button("Let's go", "primary")
+	_open_modal(m)
+	return m
 
 
 func _show_intro(key: String) -> void:

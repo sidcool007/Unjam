@@ -22,6 +22,8 @@ func test_every_campaign_and_ui_string_has_hindi() -> void:
 	keys.append(CampaignText.RULES_TEXT)
 	for v in CampaignText.STAGES.values():
 		keys.append(v)
+	for st in StageTheme.THEMES:
+		keys.append(StageTheme.tagline(st))
 	for k in keys:
 		check(I18n.HI.has(k), "missing Hindi for: " + str(k).substr(0, 60))
 
