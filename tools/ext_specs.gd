@@ -80,7 +80,7 @@ static func specs2() -> Array:
 ## Third extension (spec ids 316..347): replacement levels for the stages that lost levels to the loophole audit
 ## and generation failures (Eternity 18, Citadel 10, Zenith 4). Same strict filters as STAGES2 - nothing is loosened.
 ## Seeds are new (spaced 10 000 apart, from 4 000 000), so a failed seed is not simply retried.
-const EXTRA := [[21, 18], [19, 10], [20, 4]]
+const EXTRA := [[21, 18], [19, 10], [20, 4], [21, 16]]
 
 
 static func specs3() -> Array:
