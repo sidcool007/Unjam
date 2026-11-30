@@ -5,10 +5,10 @@ possible to check (play.google.com is blocked in the build environment and requi
 Requirements below that I could not verify from an official page in this environment are marked **[CONFIRM]**.
 
 ## 1. Application identity (OWNER DECISION — made 2026-11-28; irreversible once published)
-The owner chose the application id **`com.mossfold.traywise`**. It is set in both export presets (APK and AAB). The package name is permanent after the first upload to Play Console.
+The application id is **`com.mossfold.traywise`** (chosen with the name *Traywise* and the studio *Mossfold Games* on 2026-11-30, replacing the earlier placeholder). It is set in both export presets (APK and AAB). The package name is permanent after the first upload to Play Console.
 Before the first upload, check in Play Console that the id is not already taken (Play rejects a duplicate at upload time).
 Alternatives that were considered and not chosen: `io.github.sidcool007.traywise` (tied to the GitHub account), `com.<owned-domain>.traywise`.
-Display name: *Traywise: The Last Slot* (title ≤ 30 chars ✔ 21).
+Display name: *Traywise: The Last Slot* (title ≤ 30 chars ✔ 23).
 
 ## 2. Version
 Proposed first release: **versionName `1.0.0`, versionCode `1`**. Every later upload needs a strictly higher versionCode
@@ -53,9 +53,7 @@ Proposed first release: **versionName `1.0.0`, versionCode `1`**. Every later up
 7. Countries/regions · 8. Developer account type (personal vs organisation — drives §7) · 9. Pricing (free) · 10. Approve screenshots/graphics.
 
 ## 6. Privacy-policy URL
-Policy text: `store/PRIVACY_POLICY.md` (needs owner fields). A stable public URL is mandatory. Free option: enable GitHub Pages on the
-repository and publish the policy at e.g. `https://sidcool007.github.io/traywise/privacy` — **not done** (requires owner action/repo settings;
-repository `sidcool007/unjam` visibility and Pages settings are the owner's). Link the same URL in Play Console and, if desired, in-app.
+Policy text: `store/PRIVACY_POLICY.md` (needs owner fields). A stable public URL is mandatory. The static site in `site/` (privacy.html, support.html) can be hosted free on Netlify or Cloudflare Pages (these work with a private repo; GitHub Pages on a private repo needs a paid plan). **Not published** (owner action). Link the same URL in Play Console and, if desired, in-app.
 The app already has a Privacy & credits screen (offline text).
 
 ## 7. Closed testing / production access (account-specific) **[CONFIRM in Play Console]**
