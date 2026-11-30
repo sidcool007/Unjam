@@ -14,6 +14,20 @@ const STAGES := {
 	21: "Eternity",
 }
 
+## Player-facing level name: "<Stage> 3" style names translate their stage part, custom names translate whole.
+static func level_name(lv: Dictionary) -> String:
+	var n := str(lv.get("name", ""))
+	var re := RegEx.new()
+	re.compile("^(.+) (\\d+)$")
+	var m := re.search(n)
+	if m != null:
+		var stage_part := m.get_string(1)
+		for st in STAGES.values():
+			if st == stage_part:
+				return "%s %s" % [TranslationServer.translate(stage_part), m.get_string(2)]
+	return TranslationServer.translate(n)
+
+
 const REASONS := {
 	BoardState.Reason.GAME_OVER: "This level is already finished.",
 	BoardState.Reason.NO_MOVES_LEFT: "No moves left.",

@@ -113,7 +113,7 @@ func _build_ui(lv: Dictionary) -> void:
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", 0)
 	_level_label = UI.label(tr("Daily puzzle") if is_daily() else tr("Level %d") % level_id, UI.FONT_H1)
-	_sub_label = UI.label(daily_date if is_daily() else str(lv.get("name", "")), UI.FONT_SMALL, UI.INK_SOFT)
+	_sub_label = UI.label(daily_date if is_daily() else CampaignText.level_name(lv), UI.FONT_SMALL, UI.INK_SOFT)
 	titles.add_child(_level_label)
 	titles.add_child(_sub_label)
 	top.add_child(titles)

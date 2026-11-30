@@ -18,7 +18,7 @@ const Bots = preload("res://tools/strategy_bots.gd")
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() >= 3 and args[0] == "ids":
-		_regenerate(args[1], args[2])  # -- ids 11,12,13 out.json : replacement levels that pass the loophole filter
+		_regenerate(args[1], args[2], int(args[3]) if args.size() > 3 else 0, args.size() > 4 and args[4] == "strict")  # -- ids 11,12 out.json [salt [strict]]
 		return
 	var daily := args.size() > 0 and args[0] == "daily"
 	if daily:
@@ -72,7 +72,8 @@ func _init() -> void:
 
 
 ## Replacement mode: rebuild the given campaign level ids (same stage and mechanic mix) so that no strategy bot wins them.
-func _regenerate(id_list: String, out_path: String) -> void:
+## salt shifts every seed (new layouts instead of reproducing the old ones); strict = never relax the strategy-bot limit.
+func _regenerate(id_list: String, out_path: String, salt: int = 0, strict: bool = false) -> void:
 	var f := FileAccess.open("res://levels/campaign.json", FileAccess.READ)
 	var data = JSON.parse_string(f.get_as_text())
 	var by_id := {}
@@ -91,7 +92,7 @@ func _regenerate(id_list: String, out_path: String) -> void:
 			spec = (base[id - 1] as Dictionary).duplicate(true)
 		else:
 			var st := int(old["stage"])
-			spec = (ExtSpecs.STAGES[st - 11] as Dictionary).duplicate(true)
+			spec = ((ExtSpecs.STAGES2[st - 17] if st >= 17 else ExtSpecs.STAGES[st - 11]) as Dictionary).duplicate(true)
 			spec["name"] = old["name"]
 			spec["ice_min"] = 3
 			spec["ice_max"] = 8
@@ -102,7 +103,7 @@ func _regenerate(id_list: String, out_path: String) -> void:
 			if not spec.has("time_limit_s"):
 				spec["time_limit_s"] = 150
 		spec["max_bot"] = 55.0 if id in intro_ids else 20.0
-		spec["seed0"] = 700000 + id * 10000
+		spec["seed0"] = 700000 + id * 10000 + salt * 1000000
 		spec["time_limit_s"] = maxi(int(spec.get("time_limit_s", 90)), 200)
 		spec["hi"] = int(spec["hi"]) + 4
 		var t0 := Time.get_ticks_msec()
@@ -115,7 +116,8 @@ func _regenerate(id_list: String, out_path: String) -> void:
 		while lv.is_empty() and widen < 2:
 			widen += 1
 			var relaxed: Dictionary = spec.duplicate()
-			relaxed["max_bot"] = float(spec["max_bot"]) + 15.0 * widen
+			if not strict:
+				relaxed["max_bot"] = float(spec["max_bot"]) + 15.0 * widen
 			relaxed["lo"] = maxi(4, int(spec["lo"]) - 2 * widen)
 			relaxed["hi"] = int(spec["hi"]) + 3 * widen
 			lv = _make_level(id, relaxed)

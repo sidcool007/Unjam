@@ -60,14 +60,14 @@ func _shots() -> void:
 	P.save_path = "user://store_save.json"
 	P.level_count = L.count()
 	P.reset_all()
-	P.highest_unlocked = 16
-	for i in range(1, 15):
+	P.highest_unlocked = L.count()
+	for i in range(1, 60):
 		P.completed[i] = 3 if i % 3 else 2
-	P.current_level = 15
+	P.current_level = 60
 	P.coins = 120
 	P.tutorial_done = true
-	P.seen_intros = {1: true, 15: true, 23: true, 29: true}
-	P.save()
+	P.seen_stages = {}
+	P.seen_intros = {}
 	var m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await create_timer(0.4).timeout
@@ -78,7 +78,6 @@ func _shots() -> void:
 	await create_timer(1.0).timeout
 	_save("02_levels")
 	P.tutorial_done = false
-	P.highest_unlocked = 40
 	m.open_game(1)
 	await create_timer(1.0).timeout
 	var g = m.get_child(0)
@@ -87,8 +86,13 @@ func _shots() -> void:
 	await create_timer(0.5).timeout
 	_save("03_tutorial_level1")
 	P.tutorial_done = true
-	P.highest_unlocked = 40
-	for spec in [[15, "04_padlocks", true], [23, "05_reserved_trays", false], [29, "06_ice", true]]:
+	for spec in [[15, "04_padlocks", true], [21, "05_reserved_trays", false], [27, "06_ice", true], [208, "07_permafrost", true], [253, "08_zenith", true]]:
+		P.seen_stages = {}
+		for st in range(1, 30):
+			P.seen_stages[st] = true
+		P.seen_intros = {}
+		for i in range(1, L.count() + 1):
+			P.seen_intros[i] = true
 		m.open_game(spec[0])
 		await create_timer(1.0).timeout
 		g = m.get_child(0)
@@ -97,6 +101,14 @@ func _shots() -> void:
 			g._on_tray_tapped(mv2[0])
 			await create_timer(0.5).timeout
 		_save(spec[1])
+	# stage announcement card (first entry into Permafrost)
+	P.seen_stages = {}
+	P.seen_intros = {}
+	for i in range(1, L.count() + 1):
+		P.seen_intros[i] = true
+	m.open_game(208)
+	await create_timer(1.0).timeout
+	_save("09_stage_card")
 
 
 func _save(name: String) -> void:

@@ -24,6 +24,16 @@ func test_every_campaign_and_ui_string_has_hindi() -> void:
 		keys.append(v)
 	for st in StageTheme.THEMES:
 		keys.append(StageTheme.tagline(st))
+	for t in [CreditsScreen.PRIVACY_TEXT, CreditsScreen.CREDITS_TEXT, CreditsScreen.OPEN_SOURCE_TEXT, "PRIVACY", "CREDITS", "OPEN SOURCE", "VERSION", "Open-source licences", "Hide licences"]:
+		keys.append(t)
+	for i in range(1, Levels.count() + 1):
+		var nm := str(Levels.get_level(i).get("name", ""))
+		var is_stage_name := false
+		for sn in CampaignText.STAGES.values():
+			if nm.begins_with(sn + " "):
+				is_stage_name = true
+		if not is_stage_name:
+			keys.append(nm)
 	for k in keys:
 		check(I18n.HI.has(k), "missing Hindi for: " + str(k).substr(0, 60))
 
@@ -84,3 +94,15 @@ func test_language_setting_persists_and_bad_value_is_ignored() -> void:
 	check(r.apply_dict(bad))
 	eq(r.language, "auto")
 	I18n.apply("auto")
+
+
+func test_level_names_are_translated_in_hindi() -> void:
+	I18n.apply("hi")
+	var lv: Dictionary = Levels.get_level(1)
+	eq(CampaignText.level_name(lv), "पहले कदम")
+	var last: Dictionary = Levels.get_level(Levels.count())
+	var shown := CampaignText.level_name(last)
+	check(not shown.begins_with("Eternity"), "stage part of the name is translated: " + shown)
+	check(shown.ends_with(str(last["name"]).split(" ")[-1]), "number kept")
+	I18n.apply("en")
+	eq(CampaignText.level_name(lv), "First Steps")
