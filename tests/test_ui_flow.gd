@@ -25,9 +25,11 @@ func _open(level: int, dismiss_dialogs: bool = true) -> void:
 	await tree.process_frame
 	# dismiss any intro card so taps reach the board
 	if dismiss_dialogs:
-		for ch in _screen.get_children():
-			if ch is Modal:
-				ch.close()
+		for _round in 3:  # stage card -> mechanic intro card are chained: close until none is left
+			for ch in _screen.get_children():
+				if ch is Modal:
+					ch.close()
+			await tree.process_frame
 	await tree.process_frame
 
 
@@ -302,8 +304,51 @@ func _modal_count() -> int:
 	return n
 
 
+func _all_stages_seen() -> Dictionary:
+	var d := {}
+	for st in range(1, 30):
+		d[st] = true
+	return d
+
+
+func test_stage_card_then_intro_card_are_shown_once_each() -> void:
+	Progress.seen_intros = {}
+	Progress.seen_stages = {}
+	Progress.highest_unlocked = Levels.count()
+	var stage := int(Levels.get_level(15).get("stage", 1))
+	check(stage >= 2, "level 15 is past the first stage")
+	await _open(15, false)
+	await tree.process_frame
+	eq(_modal_count(), 1, "stage announcement first")
+	check(Progress.seen_stages.has(stage), "stage remembered immediately")
+	for ch in _screen.get_children():
+		if ch is Modal:
+			ch.close()
+	await tree.process_frame
+	eq(_modal_count(), 1, "then the mechanic intro card")
+	for ch in _screen.get_children():
+		if ch is Modal:
+			ch.close()
+	await _close()
+	await _open(15, false)
+	await tree.process_frame
+	eq(_modal_count(), 0, "neither card again")
+	await _close()
+	# the first stage never gets an announcement (the how-to-play card is its welcome)
+	Progress.seen_stages = {}
+	Progress.seen_intros = {}
+	await _open(1, false)
+	await tree.process_frame
+	for ch in _screen.get_children():
+		if ch is Modal:
+			ch.close()
+	await _close()
+	check(not Progress.seen_stages.has(1), "stage 1 has no announcement")
+
+
 func test_intro_card_shows_once_then_never_interrupts_again() -> void:
 	Progress.seen_intros = {}
+	Progress.seen_stages = _all_stages_seen()
 	Progress.highest_unlocked = Levels.count()
 	await _open(15, false)
 	await tree.process_frame
