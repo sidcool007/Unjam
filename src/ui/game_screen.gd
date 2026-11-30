@@ -12,6 +12,8 @@ var daily_date := ""  # non-empty = daily puzzle mode (no coins, no campaign pro
 var session: GameSession
 var board_view: BoardView
 
+var _try_counted := false  # play statistics: has the current attempt been counted yet
+var _restored_terminal := false  # entered with a saved finished board
 var _level_label: Label
 var _sub_label: Label
 var _coins_label: Label
@@ -73,11 +75,11 @@ func _restore_saved_session() -> void:
 
 
 func _after_enter() -> void:
+	_try_counted = session.has_progress()  # a restored in-progress board was already counted when it began
 	if session.status != GameSession.Status.PLAYING:
+		_restored_terminal = true  # shown again, but its win/fail was already counted
 		_check_terminal()  # restored into a finished state: show its dialog
 		return
-	if not session.has_progress():
-		Progress.note_start(0 if is_daily() else level_id)
 	var stage := int(session.level.get("stage", 1))
 	var announce := not is_daily() and stage >= 2 and not Progress.seen_stages.has(stage) and not session.has_progress()
 	if announce:
@@ -280,6 +282,9 @@ func _on_tray_tapped(i: int) -> void:
 
 
 func _after_move() -> void:
+	if not _try_counted and session.board.moves >= 1:
+		_try_counted = true  # a "try" starts with the first move on a fresh board (not when a level is merely opened)
+		Progress.note_start(0 if is_daily() else level_id)
 	_update_hud()
 	if session.status == GameSession.Status.PLAYING and not is_daily():
 		Progress.save_session(session.to_dict())
@@ -308,7 +313,8 @@ func _handle_win() -> void:
 	if _reward_done:
 		return
 	_reward_done = true
-	Progress.note_win(0 if is_daily() else level_id, session.board.moves)
+	if not _restored_terminal:
+		Progress.note_win(0 if is_daily() else level_id, session.board.moves)
 	var par := DailyLibrary.par_of(session.level) if is_daily() else Levels.par(level_id)
 	var res: Dictionary
 	if is_daily():
@@ -391,7 +397,8 @@ func daily_share_text(stars: int, moves: int, par: int, streak: int) -> String:
 
 func _handle_fail() -> void:
 	Audio.play("fail")
-	Progress.note_fail(0 if is_daily() else level_id)
+	if not _restored_terminal:
+		Progress.note_fail(0 if is_daily() else level_id)
 	if not is_daily():
 		Progress.note_struggle(level_id)
 	var out_of_moves := session.board.max_moves > 0 and session.board.moves >= session.board.max_moves
@@ -451,6 +458,7 @@ func _on_restart() -> void:
 
 
 func _do_restart() -> void:
+	_try_counted = false
 	if session.has_progress() and session.status == GameSession.Status.PLAYING:
 		Progress.note_restart(0 if is_daily() else level_id)
 	if (not is_daily()) and session.has_progress() and session.status == GameSession.Status.PLAYING:

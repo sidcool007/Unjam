@@ -216,6 +216,8 @@ func test_restored_failed_session_shows_failure_dialog() -> void:
 		if ch is Modal:
 			found = true
 	check(found, "failure dialog offered after restoring a failed session")
+	var stats11: Dictionary = Progress.stats.get(11, {})
+	eq(int(stats11.get("f", 0)), 0, "a restored finished board is not counted as another fail")
 	await _close()
 
 
@@ -638,3 +640,30 @@ func test_struggle_counts_persist_and_other_levels_are_unaffected() -> void:
 	check(r.struggle.is_empty(), "bad entries ignored")
 	p.consume_free_hint(7)
 	check(not p.has_free_hint(7))
+
+
+func test_play_statistics_count_tries_correctly() -> void:
+	Progress.stats = {}
+	Progress.seen_intros = {2: true}
+	Progress.seen_stages = {2: true}
+	Progress.highest_unlocked = Levels.count()
+	await _open(2)
+	eq(int(Progress.stats.get(2, {}).get("s", 0)), 0, "opening a level is not a try")
+	var sol: Array = Levels.get_level(2)["solution"]
+	_screen._on_tray_tapped(sol[0][0])
+	_screen._on_tray_tapped(sol[0][1])
+	await _wait_idle()
+	eq(int(Progress.stats[2]["s"]), 1, "the first move starts the try")
+	_screen._on_tray_tapped(sol[1][0])
+	_screen._on_tray_tapped(sol[1][1])
+	await _wait_idle()
+	eq(int(Progress.stats[2]["s"]), 1, "later moves do not add tries")
+	_screen._do_restart()
+	await tree.process_frame
+	await _wait_idle()
+	eq(int(Progress.stats[2]["r"]), 1, "restart counted")
+	_screen._on_tray_tapped(sol[0][0])
+	_screen._on_tray_tapped(sol[0][1])
+	await _wait_idle()
+	eq(int(Progress.stats[2]["s"]), 2, "a retry after a restart is a second try")
+	await _close()

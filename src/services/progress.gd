@@ -355,11 +355,13 @@ func _stats_for_save() -> Dictionary:
 	var out := {}
 	for id in stats:
 		var d: Dictionary = stats[id]
-		out[str(id)] = [int(d["s"]), int(d["w"]), int(d["f"]), int(d["r"]), int(d["u"]), int(d["h"]), int(d["m"]), int(float(d["t"]))]
+		out[str(id)] = [int(d["s"]), int(d["w"]), int(d["f"]), int(d["r"]), int(d["u"]), int(d["h"]), int(d["m"]), snappedf(float(d["t"]), 0.1)]
 	return out
 
 
 func _apply_stats(raw: Variant, app: Variant) -> void:
+	stats = {}
+	app_stats = {"launches": 0, "secs": 0.0, "days": []}
 	if raw is Dictionary:
 		for k in raw:
 			var ks := str(k)
@@ -377,14 +379,14 @@ func _apply_stats(raw: Variant, app: Variant) -> void:
 				continue
 			stats[id] = {"s": clampi(int(arr[0]), 0, STAT_MAX), "w": clampi(int(arr[1]), 0, STAT_MAX), "f": clampi(int(arr[2]), 0, STAT_MAX),
 				"r": clampi(int(arr[3]), 0, STAT_MAX), "u": clampi(int(arr[4]), 0, STAT_MAX), "h": clampi(int(arr[5]), 0, STAT_MAX),
-				"m": clampi(int(arr[6]), 0, 9999), "t": float(clampi(int(arr[7]), 0, STAT_MAX * 10))}
+				"m": clampi(int(arr[6]), 0, 9999), "t": clampf(float(arr[7]), 0.0, float(STAT_MAX * 10))}
 	if app is Dictionary:
 		var l = app.get("launches")
 		if l is float or l is int:
 			app_stats["launches"] = clampi(int(l), 0, STAT_MAX)
 		var sc = app.get("secs")
 		if sc is float or sc is int:
-			app_stats["secs"] = float(clampi(int(sc), 0, STAT_MAX * 10))
+			app_stats["secs"] = clampf(float(sc), 0.0, float(STAT_MAX * 10))
 		var dy = app.get("days")
 		if dy is Array:
 			var days: Array = []
@@ -415,7 +417,7 @@ func to_dict() -> Dictionary:
 		"struggle": _struggle_for_save(),
 		"daily": {"last": daily_last, "streak": daily_streak, "best": daily_best, "stars": daily_stars},
 		"stats": _stats_for_save(),
-		"app": {"launches": int(app_stats["launches"]), "secs": int(float(app_stats["secs"])), "days": (app_stats["days"] as Array).duplicate()},
+		"app": {"launches": int(app_stats["launches"]), "secs": snappedf(float(app_stats["secs"]), 0.1), "days": (app_stats["days"] as Array).duplicate()},
 		"session": session,
 	}
 
