@@ -667,3 +667,47 @@ func test_play_statistics_count_tries_correctly() -> void:
 	await _wait_idle()
 	eq(int(Progress.stats[2]["s"]), 2, "a retry after a restart is a second try")
 	await _close()
+
+
+func test_hint_on_a_dead_end_goes_back_for_free_and_charges_the_ladder_price() -> void:
+	Progress.hint_runs = {}
+	Progress.stats = {}
+	Progress.coins = 500
+	Progress.seen_intros = {12: true}
+	Progress.seen_stages = {3: true, 4: true}
+	Progress.highest_unlocked = Levels.count()
+	await _open(12)
+	# wander with a fixed seed until the position can no longer be finished (the hint must then ask for a rewind)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var hint: Dictionary = {}
+	for attempt in 40:
+		_screen.session.restart()
+		for j in 10:
+			var lm: Array = _screen.session.board.legal_moves()
+			if lm.is_empty() or _screen.session.status != GameSession.Status.PLAYING:
+				break
+			var mv: Array = lm[rng.randi() % lm.size()]
+			_screen.session.try_move(mv[0], mv[1])
+		if _screen.session.status != GameSession.Status.PLAYING:
+			continue
+		hint = HintService.get_hint(_screen.session)
+		if int(hint.get("rewind", 0)) != 0:
+			break
+	check(int(hint.get("rewind", 0)) != 0, "found a position that needed a rewind (the seed is fixed)")
+	if int(hint.get("rewind", 0)) == 0:
+		await _close()
+		return
+	var moves_before: int = _screen.session.board.moves
+	var undos_before: int = _screen.session.undo_count
+	var coins_before: int = Progress.coins
+	var cost: int = Progress.hint_cost(12)
+	_screen._confirm_hint(hint, false)
+	await tree.process_frame
+	await _wait_idle()
+	eq(Progress.coins, coins_before - cost, "charged the first ladder price once")
+	eq(Progress.hint_cost(12), 30, "the next hint on this level costs more")
+	eq(_screen.session.undo_count, undos_before, "the rewind is not an undo")
+	check(_screen.session.board.moves < moves_before or int(hint["rewind"]) < 0, "the board went back")
+	check(_screen.session.board.check_move(hint["from"], hint["to"]) == BoardState.Reason.OK, "the shown move is legal where the player now is")
+	await _close()

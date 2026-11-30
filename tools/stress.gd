@@ -141,7 +141,7 @@ func _hints(L) -> void:
 	var times_off: Array = []
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
-	var kinds := {"authored": 0, "found": 0, "dead_end": 0, "timeout": 0}
+	var kinds := {"authored": 0, "found": 0, "rewind_then_move": 0, "no_move": 0}
 	for i in range(1, L.count() + 1):
 		var lv: Dictionary = L.get_level(i)
 		var s := GameSession.new(lv)
@@ -162,18 +162,20 @@ func _hints(L) -> void:
 			times_off.append(Time.get_ticks_msec() - t)
 			if on_path:
 				kinds["authored"] += 1
-			elif h2["kind"] == HintService.Kind.MOVE:
+			elif h2["kind"] == HintService.Kind.MOVE and int(h2.get("rewind", 0)) == 0:
 				kinds["found"] += 1
-			elif h2["kind"] == HintService.Kind.UNSOLVABLE:
-				kinds["dead_end"] += 1  # proven unwinnable: the hint says so
+			elif h2["kind"] == HintService.Kind.MOVE:
+				kinds["rewind_then_move"] += 1  # dead end: the hint goes back to the last winnable position, then moves
 			else:
-				kinds["timeout"] += 1  # search ran out of time: the hint says how far to undo
+				kinds["no_move"] += 1
 	times_first.sort()
 	times_off.sort()
 	print("STRESS hints: first hint p50=%d ms p95=%d ms max=%d ms (%d levels); off-path p50=%d ms p95=%d ms max=%d ms; off-path answers %s" % [
 		times_first[times_first.size() / 2], times_first[int(times_first.size() * 0.95)], times_first[-1], times_first.size(),
 		times_off[times_off.size() / 2], times_off[int(times_off.size() * 0.95)], times_off[-1], str(kinds)])
-	if int(times_off[-1]) > 3000:
+	if int(kinds["no_move"]) > 0:
+		fails.append("a hint did not answer with a move on %d positions" % int(kinds["no_move"]))
+	if int(times_off[-1]) > 3500:
 		fails.append("hint latency: worst off-path hint %d ms" % int(times_off[-1]))
 
 

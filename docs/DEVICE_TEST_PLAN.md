@@ -36,7 +36,7 @@ Columns: ID · Test · Expected · Device · Actual · Pass/Fail · Defect ref.
 | G3 | Level 15 padlock, 27 ice, 21 reserved, 24 one-way | Each behaves per intro card; toasts explain refusals | – | – | NOT RUN | – |
 | G4 | Win / fail (level 11 move limit) | Win dialog with stars; fail dialog offers Undo/Restart; single reward | – | – | NOT RUN | – |
 | G5 | Undo / restart | Exact previous state; restart asks confirmation after ≥1 move | – | – | NOT RUN | – |
-| G6 | Hint & coins | Hint highlights legal move, −50 coins; refused with <50; dead-end hint free | – | – | NOT RUN | – |
+| G6 | Hint & coins | Hint highlights a legal move; price 20 then 30, 45, 60 on the same level; refused if too poor; dead-end: offers a free rewind then the move; free hint after 3 fails shows "free" on the button | – | – | NOT RUN | – |
 | G7 | Rapid repeated touches during animation | Exactly one move; no stuck state | – | – | NOT RUN | – |
 | G8 | Complete levels 1–4 | Each reward paid once; replay pays 0 | – | – | NOT RUN | – |
 | P1 | Save/load | Progress, coins, settings survive relaunch | – | – | NOT RUN | – |

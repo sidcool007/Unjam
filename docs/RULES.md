@@ -63,8 +63,9 @@ Illegal moves never modify any state. There is exactly one object moved per move
 * Undo is always allowed after a failure; it returns the game to `PLAYING`.
 * A position that still has legal moves but can never be finished is **not**
   detected as failure by the game (that would need a full search every move);
-  the Hint button runs the solver and tells the player honestly if the position
-  is a dead end ("This can't be finished") without charging coins.
+  the Hint button runs the solver; if the position is a dead end it offers to go back
+  (free, not an undo for the star count) to the closest earlier position that can still be
+  won and shows the move from there.
 
 ## Undo and restart
 
@@ -98,4 +99,8 @@ the final free position before space is made for the rest.
   `5 + 2 × stars` coins; **replays pay nothing** (they may only improve stars).
 * Stars: ≤ 125 % of par → 3, ≤ 175 % → 2, otherwise 1 (par = length of the
   validated shortest solution).
-* A hint costs 50 coins and is charged only when a legal hint is produced.
+* A hint **always answers with a legal move** and is charged only when that move is shown. Price per level: 20, then 30, then 45, then 60 coins
+  for every further hint; the ladder is saved and starts over when that level is cleared (leaving and re-entering does not reset it).
+  The free hint (after 3 fails/restarts on a level) is not counted on the ladder. If the current position can't be finished, the hint
+  first goes back to the closest earlier position that can (a free rewind that is not counted as an undo; the level may restart if
+  nothing earlier works) and then shows the move from there.

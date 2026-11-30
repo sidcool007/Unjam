@@ -82,6 +82,19 @@ func undo() -> bool:
 	return true
 
 
+## Goes back `n` moves in one step without counting as undos (used by hints that rescue a position that can't be finished).
+func rewind(n: int) -> bool:
+	if status == Status.WON or n <= 0 or n > history.size():
+		return false
+	for i in n - 1:
+		history.pop_back()
+	board.restore(history.pop_back())
+	status = Status.PLAYING
+	_terminal_emitted = false
+	undone.emit()
+	return true
+
+
 ## Moves counted for stars: net moves plus every undo beyond the free ones.
 func effort() -> int:
 	return board.moves + extra_for_undos()

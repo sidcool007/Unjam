@@ -94,3 +94,36 @@ func test_report_text_has_the_facts_a_developer_needs() -> void:
 	check(txt.contains("Used 2+ hints: L15"))
 	check(not txt.contains("L0 "), "the daily bucket is not listed as a level")
 	check(txt.length() < 4000, "short enough to paste into a message")
+
+
+func test_hint_price_rises_per_level_and_resets_when_the_level_is_cleared() -> void:
+	var p := _new()
+	p.reset_all()
+	eq(p.hint_cost(7), 20, "first hint")
+	p.note_hint_bought(7)
+	eq(p.hint_cost(7), 30, "second")
+	p.note_hint_bought(7)
+	eq(p.hint_cost(7), 45, "third")
+	p.note_hint_bought(7)
+	eq(p.hint_cost(7), 60, "fourth")
+	p.note_hint_bought(7)
+	p.note_hint_bought(7)
+	eq(p.hint_cost(7), 60, "the price stops rising at the top step")
+	eq(p.hint_cost(8), 20, "another level is unaffected")
+	p.save()
+	var q := _new()
+	q.load_data()
+	eq(q.hint_cost(7), 60, "the ladder survives a restart (leaving and re-entering is no loophole)")
+	q.complete_level(7, 10, 8)
+	eq(q.hint_cost(7), 20, "clearing the level starts the prices over")
+	p.free()
+	q.free()
+
+
+func test_bad_hint_run_data_is_ignored() -> void:
+	var p := _new()
+	p.apply_dict({"version": 1, "hint_runs": {"3": 2, "x": 1, "9999": 4, "5": "many", "6": -3}})
+	eq(p.hint_cost(3), 45)
+	eq(p.hint_cost(6), 20, "negative clamps to zero")
+	eq(p.hint_cost(5), 20, "non-numbers dropped")
+	p.free()

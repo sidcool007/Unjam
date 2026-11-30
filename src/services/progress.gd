@@ -8,7 +8,9 @@ signal settings_changed
 
 const SAVE_VERSION := 1
 const STARTING_COINS := 50
-const HINT_COST := 50
+## Hint prices rise with every hint bought on the same level (reset when that level is cleared). The free hint is not counted.
+const HINT_LADDER := [20, 30, 45, 60]
+const HINT_COST := 20  # the first hint on a level
 const REWARD_BASE := 5
 const REWARD_PER_STAR := 2
 const MAX_COINS := 1000000
@@ -38,6 +40,7 @@ var language := "auto"  # auto | en | hi
 var session: Variant = null  # saved in-progress session dict or null
 ## Local play statistics (never sent anywhere; the player can copy a text report from Settings). Key 0 = daily puzzle.
 ## Per level: [starts, wins, fails, restarts, undos, hints, best_moves, seconds]
+var hint_runs := {}  # level id (0 = daily) -> hints bought since that level was last cleared
 var stats := {}
 var app_stats := {"launches": 0, "secs": 0.0, "days": []}
 var load_status := "new"  # new | ok | recovered_backup | reset_corrupt
@@ -88,6 +91,7 @@ func complete_level(id: int, moves: int, par: int) -> Dictionary:
 		highest_unlocked = id + 1
 		res["unlocked_next"] = true
 	session = null
+	hint_runs.erase(id)  # a cleared level starts its hint prices over
 	current_level = mini(id + 1, level_count)
 	save()
 	coins_changed.emit(coins)
@@ -110,6 +114,7 @@ func complete_daily(date_key: String, moves: int, par: int) -> Dictionary:
 		daily_stars = stars
 	else:
 		daily_stars = maxi(daily_stars, stars)
+	hint_runs.erase(0)
 	save()
 	progress_changed.emit()
 	return {"first_today": first, "streak": daily_streak, "stars": daily_stars}
@@ -190,6 +195,16 @@ func set_current_level(id: int) -> void:
 	if is_unlocked(id):
 		current_level = id
 		_dirty = true
+
+
+## Price of the next hint on this level (0 = the daily puzzle).
+func hint_cost(id: int) -> int:
+	return HINT_LADDER[mini(int(hint_runs.get(id, 0)), HINT_LADDER.size() - 1)]
+
+
+func note_hint_bought(id: int) -> void:
+	hint_runs[id] = mini(int(hint_runs.get(id, 0)) + 1, 99)
+	_dirty = true
 
 
 func _st(id: int) -> Dictionary:
@@ -332,6 +347,7 @@ func _set_defaults() -> void:
 	seen_intros = {}
 	seen_stages = {}
 	stats = {}
+	hint_runs = {}
 	app_stats = {"launches": 0, "secs": 0.0, "days": []}
 	settings = {"sound": true, "music": true, "reduce_motion": false, "colorblind": false}
 	language = "auto"
@@ -348,6 +364,13 @@ func _struggle_for_save() -> Dictionary:
 	var out := {}
 	for k in struggle:
 		out[str(k)] = struggle[k]
+	return out
+
+
+func _hint_runs_for_save() -> Dictionary:
+	var out := {}
+	for k in hint_runs:
+		out[str(k)] = int(hint_runs[k])
 	return out
 
 
@@ -416,6 +439,7 @@ func to_dict() -> Dictionary:
 		"language": language,
 		"struggle": _struggle_for_save(),
 		"daily": {"last": daily_last, "streak": daily_streak, "best": daily_best, "stars": daily_stars},
+		"hint_runs": _hint_runs_for_save(),
 		"stats": _stats_for_save(),
 		"app": {"launches": int(app_stats["launches"]), "secs": snappedf(float(app_stats["secs"]), 0.1), "days": (app_stats["days"] as Array).duplicate()},
 		"session": session,
@@ -462,6 +486,12 @@ func apply_dict(d: Variant) -> bool:
 		for x in ss:
 			if (x is float or x is int) and int(x) >= 1 and int(x) <= 99:
 				seen_stages[int(x)] = true
+	var hr = d.get("hint_runs")
+	if hr is Dictionary:
+		for k in hr:
+			var ks := str(k)
+			if ks.is_valid_int() and (hr[k] is float or hr[k] is int) and int(ks) >= 0 and int(ks) <= level_count:
+				hint_runs[int(ks)] = clampi(int(hr[k]), 0, 99)
 	_apply_stats(d.get("stats"), d.get("app"))
 	var st = d.get("settings")
 	if st is Dictionary:

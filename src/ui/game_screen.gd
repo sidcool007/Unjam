@@ -76,6 +76,8 @@ func _restore_saved_session() -> void:
 
 func _after_enter() -> void:
 	_try_counted = session.has_progress()  # a restored in-progress board was already counted when it began
+	if is_daily() and not session.has_progress():
+		Progress.hint_runs.erase(0)
 	if session.status != GameSession.Status.PLAYING:
 		_restored_terminal = true  # shown again, but its win/fail was already counted
 		_check_terminal()  # restored into a finished state: show its dialog
@@ -230,7 +232,7 @@ func _update_hud() -> void:
 	_undo_btn.disabled = not (session.can_undo() and not board_view.busy)
 	_hint_btn.disabled = not idle
 	_restart_btn.disabled = board_view.busy
-	_hint_btn.refresh("%d" % Progress.HINT_COST)
+	_hint_btn.refresh(tr("free") if ((not is_daily()) and Progress.has_free_hint(level_id)) else "%d" % Progress.hint_cost(_hint_id()))
 	_undo_btn.queue_redraw()
 	_restart_btn.queue_redraw()
 
@@ -477,39 +479,67 @@ func _on_hint() -> void:
 	if board_view.busy or _modal_open > 0 or session.status != GameSession.Status.PLAYING:
 		return
 	var hint := HintService.get_hint(session)
-	match hint["kind"]:
-		HintService.Kind.MOVE:
-			if (not is_daily()) and Progress.has_free_hint(level_id):
-				var mf := Modal.make("Free hint")
-				mf.add_text("Tricky one! This hint is on us.", UI.INK_SOFT)
-				mf.add_button("Show free hint", "primary", func(): _apply_hint(hint, true))
-				mf.add_button("Not now", "secondary")
-				_open_modal(mf)
-				return
-			if not Progress.can_afford(Progress.HINT_COST):
-				var m := Modal.make("Not enough coins")
-				m.add_text(tr("A hint costs %d coins and you have %d. Complete levels to earn more.") % [Progress.HINT_COST, Progress.coins], UI.INK_SOFT)
-				m.add_button("OK", "primary")
-				_open_modal(m)
-				return
-			var m2 := Modal.make("Need a hint?")
-			m2.add_text(tr("Show a good next move for %d coins? You have %d.") % [Progress.HINT_COST, Progress.coins], UI.INK_SOFT)
-			m2.add_button(tr("Show hint (%d)") % Progress.HINT_COST, "primary", func(): _apply_hint(hint))
-			m2.add_button("Not now", "secondary")
-			_open_modal(m2)
-		HintService.Kind.UNSOLVABLE:
-			var m3 := Modal.make("This can't be finished")
-			m3.add_text(tr(str(hint["message"])) + tr("\n\nNo coins were charged."), UI.INK_SOFT)
-			if session.can_undo():
-				m3.add_button("Undo last move", "primary", func(): _do_undo())
-			m3.add_button("Restart level", "secondary", func(): _do_restart())
-			m3.add_button("Close", "ghost")
-			_open_modal(m3)
-		_:
-			var m4 := Modal.make("No hint right now")
-			m4.add_text(str(hint["message"]), UI.INK_SOFT)
-			m4.add_button("OK", "primary")
-			_open_modal(m4)
+	if hint["kind"] != HintService.Kind.MOVE:
+		var m4 := Modal.make("No hint right now")
+		m4.add_text(tr(str(hint["message"])), UI.INK_SOFT)
+		m4.add_button("OK", "primary")
+		_open_modal(m4)
+		return
+	var hid := _hint_id()
+	var free := (not is_daily()) and Progress.has_free_hint(level_id)
+	var cost := Progress.hint_cost(hid)
+	var rewind := int(hint.get("rewind", 0))
+	if not free and not Progress.can_afford(cost):
+		var m := Modal.make("Not enough coins")
+		m.add_text(tr("A hint costs %d coins and you have %d. Complete levels to earn more.") % [cost, Progress.coins], UI.INK_SOFT)
+		m.add_button("OK", "primary")
+		_open_modal(m)
+		return
+	var md := Modal.make("Free hint" if free else "Need a hint?")
+	if rewind != 0:
+		md.add_text(tr("This position can't be finished."), UI.INK)
+		if rewind > 1:
+			md.add_text(tr("The hint goes back %d moves first (free, not counted against your stars), then shows the next move.") % rewind, UI.INK_SOFT)
+		elif rewind == 1:
+			md.add_text(tr("The hint goes back 1 move first (free, not counted against your stars), then shows the next move."), UI.INK_SOFT)
+		else:
+			md.add_text(tr("The hint restarts the level first (free, not counted against your stars), then shows the next move."), UI.INK_SOFT)
+	elif free:
+		md.add_text("Tricky one! This hint is on us.", UI.INK_SOFT)
+	if not free:
+		md.add_text(tr("Show a good next move for %d coins? You have %d.") % [cost, Progress.coins], UI.INK_SOFT)
+		if int(Progress.hint_runs.get(hid, 0)) > 0:
+			md.add_text(tr("Each hint on the same level costs more. The price starts over when you clear the level."), UI.INK_SOFT)
+		md.add_button((tr("Go back and show hint (%d)") if rewind != 0 else tr("Show hint (%d)")) % cost, "primary", func(): _confirm_hint(hint, false))
+	else:
+		md.add_button("Go back and show free hint" if rewind != 0 else "Show free hint", "primary", func(): _confirm_hint(hint, true))
+	md.add_button("Not now", "secondary")
+	_open_modal(md)
+
+
+func _hint_id() -> int:
+	return 0 if is_daily() else level_id
+
+
+## Goes back first when the hint says so (free, not an "undo" for the star count), then shows the move.
+func _confirm_hint(hint: Dictionary, free: bool) -> void:
+	var rewind := int(hint.get("rewind", 0))
+	if rewind != 0:
+		if rewind < 0:
+			session.restart()
+			_try_counted = false
+			if not is_daily():
+				Progress.clear_session()
+		elif not session.rewind(rewind):
+			_show_toast("That hint is no longer valid. You weren't charged.")
+			return
+		_terminal_handled = false
+		board_view.clear_hint()
+		board_view.rebuild(true)
+		if rewind > 0 and not is_daily():
+			Progress.save_session(session.to_dict())
+		_update_hud()
+	_apply_hint(hint, free)
 
 
 func _apply_hint(hint: Dictionary, free: bool = false) -> void:
@@ -521,10 +551,12 @@ func _apply_hint(hint: Dictionary, free: bool = false) -> void:
 		if is_daily() or not Progress.has_free_hint(level_id):
 			return
 		Progress.consume_free_hint(level_id)
-	elif not Progress.spend_coins(Progress.HINT_COST):
+	elif not Progress.spend_coins(Progress.hint_cost(_hint_id())):
 		_show_toast("Not enough coins.")
 		return
-	Progress.note_hint(0 if is_daily() else level_id)
+	else:
+		Progress.note_hint_bought(_hint_id())
+	Progress.note_hint(_hint_id())
 	Audio.play("coin")
 	board_view.show_hint(hint["from"], hint["to"])
 	_update_hud()
