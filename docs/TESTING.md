@@ -79,3 +79,11 @@ See **`docs/DEVICE_TEST_PLAN.md`** (full matrix, adb commands, results table —
 9. Back button: closes dialogs, game → pause menu, level select → menu, menu → exits.
 10. Check a notched/cutout device: top bar and bottom buttons not obscured.
 11. `adb logcat -s godot` for errors during the above.
+
+
+## Stress, performance and compatibility (2026-11-30)
+* `tools/stress.gd -- 240`: 3,195,907 random engine actions over all 301 levels, invariants held (about 13,000 actions/s); 4,000 corrupted or garbage save files, 0 invalid states; first hint <= 1 ms on every level; worst off-path hint 1.25 s (search capped at 1.2 s); `campaign.json` (143 KB) parses in 7 ms.
+* `tests/test_leaks.gd` (every CI run): 150 open/play/close cycles of the real game screen, nodes 13 -> 13, orphan nodes 6 -> 6, static memory +0.3 MB.
+* CI emulators (`ci/emulator_smoke.sh`, Android 10 low-end, 14, 15, 16): install, launch, scripted play, process-restart persistence, background/foreground, a 3,000-event random-touch storm without crash/ANR; cold start 0.8-1.8 s; memory 175-210 MB PSS before and 180-211 MB after the storm. Software-rendered emulator numbers, not a phone.
+* Screen sizes rendered on desktop GL: 1280x800, 800x1280, 720x1600, 480x800: centred, nothing clipped.
+* Not covered: physical-device frame rate, battery, thermal, long-session (hours) soak on a device, Android 15/16 pixel inspection.
