@@ -58,7 +58,7 @@ jobs:
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/upload.keystore"
           godot --headless --path . --import
-          godot --headless --path . --export-release "Android Release (AAB)" build/unjam-release.aab
+          godot --headless --path . --export-release "Android Release (AAB)" build/traywise-release.aab
           rm -f "$RUNNER_TEMP/upload.keystore"
       - name: Verify the bundle (structure, manifest, signature)
         env:
@@ -66,16 +66,16 @@ jobs:
         run: |
           curl -sSL --fail -o "$RUNNER_TEMP/bundletool.jar" "https://github.com/google/bundletool/releases/download/${BUNDLETOOL_VERSION}/bundletool-all-${BUNDLETOOL_VERSION}.jar"
           BT="java -jar $RUNNER_TEMP/bundletool.jar"
-          $BT validate --bundle=build/unjam-release.aab
-          $BT dump manifest --bundle=build/unjam-release.aab | tee "$RUNNER_TEMP/manifest.xml"
+          $BT validate --bundle=build/traywise-release.aab
+          $BT dump manifest --bundle=build/traywise-release.aab | tee "$RUNNER_TEMP/manifest.xml"
           grep -q 'targetSdkVersion.*36' "$RUNNER_TEMP/manifest.xml" || { echo "::error::target SDK is not 36"; exit 1; }
           ! grep -q 'uses-permission' "$RUNNER_TEMP/manifest.xml" || { echo "::error::unexpected permissions"; exit 1; }
-          jarsigner -verify -certs build/unjam-release.aab | head -5
-          sha256sum build/unjam-release.aab | tee build/unjam-release.aab.sha256
+          jarsigner -verify -certs build/traywise-release.aab | head -5
+          sha256sum build/traywise-release.aab | tee build/traywise-release.aab.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: unjam-release-aab
+          name: traywise-release-aab
           path: |
-            build/unjam-release.aab
-            build/unjam-release.aab.sha256
+            build/traywise-release.aab
+            build/traywise-release.aab.sha256
           retention-days: 30

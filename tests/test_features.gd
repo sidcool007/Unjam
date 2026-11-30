@@ -62,7 +62,7 @@ func test_daily_share_line_is_one_readable_line() -> void:
 	var screen := GameScreen.new()
 	screen.daily_date = "2026-11-29"
 	var t := screen.daily_share_text(2, 14, 12, 5)
-	check(t.begins_with("Unjam daily 2026-11-29"), t)
+	check(t.begins_with("Traywise daily 2026-11-29"), t)
 	check(t.contains("14 moves (par 12)") and t.contains("streak 5"), t)
 	check(not t.contains("\n"), "single line")
 	eq(t.count("★"), 2)

@@ -16,7 +16,7 @@
 Official page <https://developer.android.com/google/play/requirements/target-sdk> (read 2026-10-16): from **31 Aug 2026**
 new apps and app updates must target **Android 16 (API 36)** or higher. The earlier API-35 APK therefore did **not** meet it.
 Fix applied: toolchain moved from Godot 4.6 (template target 35) to **4.7.1** (template target 36), no other upgrade.
-**Evidence:** `aapt dump badging build/unjam-debug.apk` → `targetSdkVersion:'36'`, `compileSdkVersion='36'`, `sdkVersion:'24'`,
+**Evidence:** `aapt dump badging build/traywise-debug.apk` → `targetSdkVersion:'36'`, `compileSdkVersion='36'`, `sdkVersion:'24'`,
 `uses-permission` count 0, native-code `arm64-v8a x86_64`, APK Signature Scheme v2 and v3 verify.
 API-36 behaviour to remember: on screens ≥600 dp (tablets/foldables) Android ignores the portrait lock, so the UI uses a
 centred, resize-aware column (`src/ui/column_margin.gd`) — covered by `tests/test_layout.gd`, **not yet seen on a real tablet**.
@@ -24,14 +24,14 @@ centred, resize-aware column (`src/ui/column_margin.gd`) — covered by `tests/t
 ## Debug APK (what exists today)
 ```bash
 godot --headless --path . --import
-godot --headless --path . --export-debug "Android Debug" build/unjam-debug.apk
-aapt dump badging build/unjam-debug.apk | grep -E "package:|targetSdk|uses-permission"
-apksigner verify --verbose build/unjam-debug.apk
+godot --headless --path . --export-debug "Android Debug" build/traywise-debug.apk
+aapt dump badging build/traywise-debug.apk | grep -E "package:|targetSdk|uses-permission"
+apksigner verify --verbose build/traywise-debug.apk
 ```
 Preset "Android Debug": no gradle, ABIs arm64-v8a + x86_64, all permissions off, backup off, version `0.1.0` / code `1`,
-application id `com.sidcool.unjam` (**placeholder**, see `store/PLAY_CONSOLE_PREP.md`). Signed with the standard
+application id `com.mossfold.traywise` (**placeholder**, see `store/PLAY_CONSOLE_PREP.md`). Signed with the standard
 **Android debug key** (a throw-away key outside the repo, `CN=Android Debug`) — for testing only, never for release.
-Latest artifact: `build/unjam-debug.apk`, 57 133 192 bytes (git-ignored; regenerate with the command above).
+Latest artifact: `build/traywise-debug.apk`, 57 133 192 bytes (git-ignored; regenerate with the command above).
 `docs/`, `tests/`, `tools/`, `store/`, `*.md` are excluded from the export.
 
 ## Release AAB — status: BLOCKED (not built)

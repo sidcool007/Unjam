@@ -1,7 +1,7 @@
 # Save format
 
-File: `user://unjam_save.json` (Android: app-private storage). A previous good copy
-is kept as `unjam_save.json.bak`; writes go to `.tmp` and are renamed into place.
+File: `user://traywise_save.json` (Android: app-private storage). A previous good copy
+is kept as `traywise_save.json.bak`; writes go to `.tmp` and are renamed into place.
 
 ```json
 {

@@ -377,7 +377,7 @@ func daily_share_text(stars: int, moves: int, par: int, streak: int) -> String:
 	var star_str := ""
 	for i in 3:
 		star_str += "\u2605" if i < stars else "\u2606"
-	return "Unjam daily %s %s | %d moves (par %d) | streak %d" % [daily_date, star_str, moves, par, streak]
+	return "Traywise daily %s %s | %d moves (par %d) | streak %d" % [daily_date, star_str, moves, par, streak]
 
 
 func _handle_fail() -> void:

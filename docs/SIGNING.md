@@ -22,7 +22,7 @@ Back up the keystore file and passphrase in **two** separate secure places (pass
 export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$HOME/secure/unjam-upload.keystore
 export GODOT_ANDROID_KEYSTORE_RELEASE_USER=unjam-upload
 export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD='…'          # typed into the shell / CI secret store, not a file in git
-godot --headless --path . --export-release "Android Release (AAB)" build/unjam-release.aab
+godot --headless --path . --export-release "Android Release (AAB)" build/traywise-release.aab
 ```
 Pre-requisites for that command (see `docs/ANDROID.md`): Android Build Template installed (`android/build`, created by
 *Project → Install Android Build Template* or by unzipping `android_source.zip`), a full Android SDK with
@@ -31,9 +31,9 @@ platform 36 and build-tools 36.1.0, and network access to Google's Maven.
 
 ## Verify the result
 ```bash
-bundletool validate --bundle=build/unjam-release.aab                          # structure
-bundletool dump manifest --bundle=build/unjam-release.aab | grep -E "package|versionCode|targetSdk|uses-permission"
-jarsigner -verify -verbose -certs build/unjam-release.aab | head              # signed by the upload key
-keytool -printcert -jarfile build/unjam-release.aab                           # compare SHA-256 with the keystore listing
+bundletool validate --bundle=build/traywise-release.aab                          # structure
+bundletool dump manifest --bundle=build/traywise-release.aab | grep -E "package|versionCode|targetSdk|uses-permission"
+jarsigner -verify -verbose -certs build/traywise-release.aab | head              # signed by the upload key
+keytool -printcert -jarfile build/traywise-release.aab                           # compare SHA-256 with the keystore listing
 ```
 Then upload to Play Console → enrol in Play App Signing when prompted. Keep the debug APK for testing; never ship it.

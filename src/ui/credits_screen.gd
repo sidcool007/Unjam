@@ -3,7 +3,7 @@ extends Control
 
 var main
 
-const PRIVACY_TEXT := "Unjam keeps everything on your device. There is no account, no analytics, no advertising and no network access. The game asks for no Android permissions. Your progress, coins and settings are stored in a small local file that you can erase at any time from Settings > Reset all progress."
+const PRIVACY_TEXT := "Traywise keeps everything on your device. There is no account, no analytics, no advertising and no network access. The game asks for no Android permissions. Your progress, coins and settings are stored in a small local file that you can erase at any time from Settings > Reset all progress."
 const CREDITS_TEXT := "Game design, code, artwork and sound: original work created for this project. All shapes are drawn in code and all sounds are synthesised in code, so no third-party artwork, music or sound files are used."
 const OPEN_SOURCE_TEXT := "Made with the Godot Engine (MIT licence, © Juan Linietsky, Ariel Manzur and contributors). The full licence texts are below."
 
@@ -62,7 +62,7 @@ func _ready() -> void:
 		else:
 			holder[0].visible = not holder[0].visible
 		toggle.text = tr("Hide licences") if holder[0].visible else tr("Open-source licences"))
-	_section(body, tr("VERSION"), "Unjam: The Last Slot " + ver)
+	_section(body, tr("VERSION"), "Traywise: The Last Slot " + ver)
 
 
 func _section(box: VBoxContainer, heading: String, text: String) -> void:

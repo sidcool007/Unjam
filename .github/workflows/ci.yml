@@ -53,13 +53,13 @@ jobs:
         run: |
           mkdir -p build
           godot --headless --path . --import
-          godot --headless --path . --export-debug "Android Debug" build/unjam-debug.apk
+          godot --headless --path . --export-debug "Android Debug" build/traywise-debug.apk
       - name: Verify APK (target SDK 36, zero permissions)
-        run: ./ci/check_apk.sh build/unjam-debug.apk "$ANDROID_HOME/build-tools/36.1.0/aapt"
+        run: ./ci/check_apk.sh build/traywise-debug.apk "$ANDROID_HOME/build-tools/36.1.0/aapt"
       - uses: actions/upload-artifact@v4
         with:
-          name: unjam-debug-apk
-          path: build/unjam-debug.apk
+          name: traywise-debug-apk
+          path: build/traywise-debug.apk
           retention-days: 14
 
   emulator:
@@ -77,6 +77,18 @@ jobs:
             profile: pixel_6
             ram: 3072M
             cutout: ""
+          - name: Android 15, Pixel 6 (current)
+            api: 35
+            target: google_apis
+            profile: pixel_6
+            ram: 3072M
+            cutout: ""
+          - name: Android 16, Pixel 6 (latest)
+            api: 36
+            target: google_apis
+            profile: pixel_6
+            ram: 3072M
+            cutout: ""
           - name: Android 10, Nexus 5 (low-end, 1.5 GB RAM, cutout overlay)
             api: 29
             target: default
@@ -87,7 +99,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: unjam-debug-apk
+          name: traywise-debug-apk
           path: build
       - name: Enable KVM
         run: |
@@ -106,7 +118,7 @@ jobs:
           ram-size: ${{ matrix.ram }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: ./ci/emulator_smoke.sh build/unjam-debug.apk ci-out
+          script: ./ci/emulator_smoke.sh build/traywise-debug.apk ci-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:

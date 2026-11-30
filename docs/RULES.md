@@ -1,4 +1,4 @@
-# Unjam: The Last Slot — Rules & Movement Specification
+# Traywise: The Last Slot — Rules & Movement Specification
 
 This is the single canonical rule set. It is implemented **only** in
 `src/core/board_state.gd` (`BoardState`); the UI, hint system, solver and level

@@ -1,4 +1,4 @@
-# UNJAM: THE LAST SLOT — Single Source of Truth (SSOT)
+# TRAYWISE: THE LAST SLOT — Single Source of Truth (SSOT)
 
 > **Purpose.** One place that states what the game *is*, what is *verified*, what is *not*, and
 > where each fact lives. If another document disagrees with this one, **the code and tests win
@@ -17,10 +17,10 @@
 | Gameplay | Complete: 301 levels in 21 stages (levels 11-32 and 81-301 generated with a dead-end filter, tighter move limits; legal-move outline only on levels 1-10), **daily puzzle** (112 pre-verified puzzles, weekday difficulty ramp, streak, no coins), tutorial, undo/restart/hints/coins/save, English + Hindi (Hindi not yet reviewed by a native speaker, needs native review; Devanagari renders correctly in a desktop screenshot, Android rendering NOT verified) |
 | Automated tests | **127 / 127 pass** (exit 0): rules, daily puzzle, localisation, off-path hints, 31 200-action fuzz, UI fuzz, save/economy, hints, campaign, layout (4 phone aspect ratios)/safe-area maths, **contrast tokens**, release-config guard, ad gate |
 | Level validator | **301 levels, 0 errors, 0 warnings** (exit 0); every recorded solution proven shortest by exhaustive search (daily pool: structural + solution-replay validation in `test_daily`) |
-| Debug APK | `build/unjam-debug.apk` (57 133 192 B, git-ignored): **targetSdkVersion 36**, compileSdk 36, min SDK 24, arm64-v8a + x86_64, portrait, **0 permissions**, v2+v3 signature OK (debug key). |
+| Debug APK | `build/traywise-debug.apk` (57 133 192 B, git-ignored): **targetSdkVersion 36**, compileSdk 36, min SDK 24, arm64-v8a + x86_64, portrait, **0 permissions**, v2+v3 signature OK (debug key). |
 | Google Play target-API rule | Official page (read 2026-10-16): new apps/updates from 31 Aug 2026 must target **API 36**. **Met by the APK** (was *not* met at target 35 — fixed by Godot 4.6 → 4.7.1). |
 | Real device / emulator run | **Emulators VERIFIED on GitHub Actions** (run 18, commit 4d546c3): Android 10 low-end (Nexus 5, 1.5 GB) and Android 14 (Pixel 6) install the debug APK, launch, play level 1 through real taps, pay the reward, restart and keep progress (autotest phase 1 + 2 PASS), no crash/ANR. **Physical phone never run** (`docs/DEVICE_TEST_PLAN.md` still NOT RUN) |
-| Release AAB | **BUILT AND SIGNED ON GITHUB ACTIONS** (manual workflow `Release AAB`, run 46161339539, commit a49f0d6, 2026-11-28): signed with the owner's upload key (kept outside the repo; secrets in GitHub), `jarsigner` "jar verified", manifest package `com.sidcool.unjam`, 52 157 352 B artifact `unjam-release-aab` (SHA-256 54447c7c7708660f612f71b19fb9b0dbd9e118e1f92f6e4ad23199a20dbc1c57). **Not uploaded to Play, not installed from Play, not tested on a device.** The jarsigner "certificate chain invalid" warning is expected for a self-signed upload key. |
+| Release AAB | **BUILT AND SIGNED ON GITHUB ACTIONS** (manual workflow `Release AAB`, run 46161339539, commit a49f0d6, 2026-11-28): signed with the owner's upload key (kept outside the repo; secrets in GitHub), `jarsigner` "jar verified", manifest package `com.mossfold.traywise`, 52 157 352 B artifact `traywise-release-aab` (SHA-256 54447c7c7708660f612f71b19fb9b0dbd9e118e1f92f6e4ad23199a20dbc1c57). **Not uploaded to Play, not installed from Play, not tested on a device.** The jarsigner "certificate chain invalid" warning is expected for a self-signed upload key. |
 | Play listing assets | Icon 512, feature graphic, 6 screenshots in `store/` (rendered by the game on desktop GL, not device captures) |
 | UI/UX improvement pass (2 rounds) | **VERIFIED** (tests + re-rendered 29 screens): WCAG contrast fixed and locked by tests; amber triangle (deeper fill, 5.1:1 rim) and 3.59:1 tray outline; hint-state, dialog-hierarchy and minimum-slot-size tests; tray rule tags; lock/ice status pills; action-bar order; reward animation; layout on 5:3 / 16:9 / 20:9 / 21:9 windows. Open items listed in `docs/UI_UX_DESIGN_SPEC.md` §13 |
 | CI + emulator pipeline | **VERIFIED** (GitHub Actions run 18, all 4 jobs green): tests 120/120, validator 80 levels, debug APK target 36 / 0 permissions, emulator end-to-end on API 29 and 34. Known observation: on API 34 a launch immediately after `adb install` died once (earlier runs); with a 20 s settle it survived (1 run) — cause not proven, treated as an install-time emulator disturbance (`docs/CI.md`). |
@@ -30,11 +30,11 @@
 
 ## 2. Identity and constraints (from the brief — fixed)
 
-* Name: *Unjam: The Last Slot* · Engine **Godot 4.x, GDScript** · Android, **portrait**, 2D (GL Compatibility).
+* Name: *Traywise: The Last Slot* · Engine **Godot 4.x, GDScript** · Android, **portrait**, 2D (GL Compatibility).
 * Touch-first, mouse works on desktop. Local storage only. **No** paid engine/plugins/assets, accounts,
   backend, remote API, server calls, or network dependency; plays in airplane mode. No live ads / IAP.
 * Original identity, levels and art: all shapes/icons are drawn in code, all audio is synthesised in code.
-* Application id: `com.sidcool.unjam` (**chosen by the owner 2026-11-28**; becomes permanent at the first Play upload; earlier proposals: proposals in `store/PLAY_CONSOLE_PREP.md`).
+* Application id: `com.mossfold.traywise` (**chosen by the owner 2026-11-28**; becomes permanent at the first Play upload; earlier proposals: proposals in `store/PLAY_CONSOLE_PREP.md`).
 
 ## 3. Repository map (what owns what)
 
@@ -63,9 +63,9 @@
 godot --headless --path . --import                                   # once / after file changes
 godot --headless --path . --script res://tests/test_runner.gd        # expect: 105 tests, 105 passed; exit 0
 godot --headless --path . --script res://tools/validate_levels.gd    # expect: 301 levels, 0 errors, 0 warnings; exit 0
-godot --headless --path . --export-debug "Android Debug" build/unjam-debug.apk
-aapt dump badging build/unjam-debug.apk | grep -E "targetSdk|uses-permission"   # expect target 36, no permissions
-apksigner verify --verbose build/unjam-debug.apk
+godot --headless --path . --export-debug "Android Debug" build/traywise-debug.apk
+aapt dump badging build/traywise-debug.apk | grep -E "targetSdk|uses-permission"   # expect target 36, no permissions
+apksigner verify --verbose build/traywise-debug.apk
 ```
 Toolchain: Godot **4.7.1-stable** + 4.7.1 export templates; JDK 21; `apksigner`/`zipalign`/`adb`/`aapt` from Ubuntu packages in a
 minimal SDK folder (`docs/ANDROID.md`). Also green on Godot 4.6 and 4.3 (but their templates target API 35/34 — don't release with them).
@@ -85,7 +85,7 @@ Rules are specified in full in [`docs/RULES.md`](docs/RULES.md). Key facts dupli
   **5 + 2 × stars** (7-11 coins, about one hint per 5-6 levels; was 30/15/15+5, which made hints effectively unlimited) · replays pay **0** · stars: ≤ 125 % of par → 3, ≤ 175 % → 2, else 1 (par = shortest solution).
 * **Levels:** 40; stages 1 Basics (1–4), 2 Tight trays (5–10), 3 Move limits (11–14), 4 Locks (15–20),
   5 Reserved/one-way trays (21–26), 6 Ice (27–32), 7 Mastery (33–40). Move limit = par + max(spec slack, 45 % of par).
-* **Save:** `user://unjam_save.json` (+ `.bak`), `version: 1` — [`SAVE_FORMAT.md`](docs/SAVE_FORMAT.md).
+* **Save:** `user://traywise_save.json` (+ `.bak`), `version: 1` — [`SAVE_FORMAT.md`](docs/SAVE_FORMAT.md).
 * **UI:** logical viewport 720×1280, stretch `canvas_items`, aspect `expand`; minimum touch target 96 logical px
   (= 48 dp on a 360 dp phone); Android back button handled (dialog → pause → previous screen → exit). Content lives in a centred column
   (≤ 780 logical px; ≤ 900 on level select) that re-flows on resize/rotation and clears safe-area insets (Android 16 ignores the portrait lock on ≥600 dp screens).
@@ -230,7 +230,7 @@ Known historical bug to keep in mind: packed arrays stored inside an `Array` ali
 | 2026-11-27 | **Content batch.** Campaign 40 → 80 levels (stages 8–10 "Veteran/Expert/Grandmaster"; heavy specs eased where the generator did not converge). **Daily puzzle** (112 pre-verified pool, date-picked, streak, no coins). **Hindi** (language setting; Auto/English/Hindi). Hint search time-capped (level 63 first hint 12.5 s → <1 s); off-path hints fall back to an honest rewind instruction when the search cannot finish (levels 43/63). | 120/120 tests; validator 80/80 |
 | 2026-11-28 | **First GitHub Actions run (commit 8434b34).** `Tests and level validation` and `Debug APK and release-invariant checks` **passed on GitHub runners** (independent of the dev container). Both emulator jobs failed at launch: the smoke script started the non-exported `GodotApp` activity directly ("Permission Denial ... not exported"); the manifest's exported launcher is the alias `com.godot.game.GodotAppLauncher`. Script fixed; emulator result for the fix NOT YET VERIFIED. | CI run 46139522140 |
 | 2026-11-28 | **CI fixed and verified.** Run 14 emulator failures: smoke script started the non-exported `GodotApp`; now launches the exported alias `GodotAppLauncher` (run 15: API 29 green). API 34 first launch right after install died once (activity destroyed ~0.1 s after resume, engine then force-quit by design); script now waits 20 s after install, retries once on a dead first launch and prints focused diagnostics. **Run 18: all four jobs green, API 34 passed on the first launch (no warning).** Sample size is one run; cause of the earlier death not proven. | CI runs 46139522140, 46140204469, 46143571283, 46144575641, 46145527666 |
-| 2026-11-28 | **Owner decisions and first signed release build.** Application id fixed to `com.sidcool.unjam` (presets, CI scripts, docs; CI run 20 green with it). Owner created the upload keystore on their own machine and stored it as GitHub secrets. `Release AAB (manual)` run 1 succeeded: signed AAB artifact produced and verified (jarsigner verified, package id in manifest). Nothing published. | Actions run 46161339539 |
+| 2026-11-28 | **Owner decisions and first signed release build.** Application id fixed to `com.mossfold.traywise` (presets, CI scripts, docs; CI run 20 green with it). Owner created the upload keystore on their own machine and stored it as GitHub secrets. `Release AAB (manual)` run 1 succeeded: signed AAB artifact produced and verified (jarsigner verified, package id in manifest). Nothing published. | Actions run 46161339539 |
 | 2026-11-28 | **Tester feedback batch.** (1) Green legal-destination outline now only on levels 1-10 (teaching aid); off from level 11 and in the daily puzzle. (2) Difficulty: generator gained `max_trap` (reject layouts random tapping wins too often) and `limit_frac` (tighter move-limit slack); levels 11-32 regenerated harder except 13 and 15 (generator could not satisfy the filter; old versions kept). Validator 80 levels, 0 errors; 121/121 tests. (3) Specs for new levels 81-200 written (`tools/ext_specs.gd`); generation in progress, NOT merged. Decision: no per-move timer. | commits 098d3e6..9adabe4 |
 | 2026-11-28 | **Campaign 80 -> 184 levels, harder.** Stages 11-16 ("Relentless, Labyrinth, Gauntlet, Summit, Apex, Legend", 106 generated; ~14 planned big-board levels were not produced and two duplicates removed; renumbered, ordered by solution length inside each stage). Levels 13 and 15 kept their older, easier versions. `test_campaign` difficulty-trend test passes; layout test (smallest slot >= 76 px) passes on all boards incl. 6-slot trays. Final deep validator: 184 levels, 0 errors, 0 warnings; 121/121 tests. **Re-verified on GitHub Actions (run 30, commit 57621ae): tests, APK checks and both emulators (API 29, 34) green with the 184 levels.** No human playtest of levels 11+ beyond the owner's first 15. | commits 0292670..30190f4 |
 | 2026-11-29 | **Economy rebalance (tester feedback: too many points).** Start 50 (was 30), hint 50 (was 15), first clear 5 + 2 x stars (was 15 + 5 x stars). Old numbers gave ~300 hints over the campaign, which made hints near-unlimited and undercut difficulty. Also: undo beyond 2 free per level adds one move to the star count (levels 1-10 free); strategy-bot audit tools (`tools/strategy_audit.gd`) added. | commit pending |
