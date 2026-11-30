@@ -210,10 +210,11 @@ func _w(sec: float) -> void:
 
 
 func _close_modals() -> void:
-	for c in m.get_child(0).get_children():
-		if c.has_method("add_content") and c.has_method("close"):
-			c.close()
-	await _w(0.2)
+	for k in 3:  # a stage card is followed by the level's intro card: close until none is left
+		for c in m.get_child(0).get_children():
+			if c.has_method("add_content") and c.has_method("close"):
+				c.close()
+		await _w(0.25)
 
 
 func _shot(name: String) -> void:

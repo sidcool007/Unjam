@@ -18,8 +18,9 @@ func _ready() -> void:
 	_fade.z_index = 100
 	_fade.modulate.a = 0.0
 	add_child(_fade)
-	# Debug self-test builds skip the studio card so the scripted run starts at once.
-	_show(_make_title_splash() if Autotest.should_run() else _make_studio_splash())
+	# Debug self-test builds skip the studio card so the scripted run starts at once; the plain title splash also
+	# reports a level-loading failure on screen.
+	_show(_make_title_splash() if (Autotest.should_run() or Levels.count() == 0) else _make_studio_splash())
 	if Autotest.should_run():  # debug builds only; see src/services/autotest.gd
 		Autotest.run.call_deferred(self)
 
@@ -62,10 +63,6 @@ func _make_title_splash() -> Control:
 
 func current_screen() -> Control:
 	return _current
-
-
-func open_title_splash() -> void:
-	_go(func(): return _make_title_splash())
 
 
 func open_menu() -> void:

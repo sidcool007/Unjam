@@ -1,5 +1,5 @@
 extends TestCase
-## Studio opening card: hands over to the title screen exactly once, can be skipped by a tap, and never
+## Studio opening card: goes to the menu exactly once, can be skipped by a tap, and never
 ## navigates if another screen has already taken over (a scripted run opens a level while the card is up).
 
 
@@ -32,7 +32,7 @@ func test_reduced_motion_shows_the_card_then_moves_on_once() -> void:
 	check(pair[0].calls.is_empty(), "not before the card has been seen")
 	await tree.create_timer(1.5).timeout
 	eq(pair[0].calls.size(), 1, "exactly one hand-over")
-	eq(pair[0].calls[0][0], "title_splash")
+	eq(pair[0].calls[0][0], "menu")
 	_cleanup(pair)
 
 

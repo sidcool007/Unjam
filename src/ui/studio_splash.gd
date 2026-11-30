@@ -1,7 +1,7 @@
 class_name StudioSplash
 extends Control
 ## Opening card: the studio's fox traces in as a glowing outline, fills with colour, then
-## "THE NERD FOX / GAMES STUDIO / presents", then hands over to the title screen. A tap skips it.
+## "THE NERD FOX / GAMES STUDIO / presents", then goes straight to the menu (which shows the game logo). A tap skips it.
 
 const NAVY := Color("0b1026")
 
@@ -43,15 +43,15 @@ func _ready() -> void:
 		_mark.fill = 1.0
 		for l in _texts:
 			l.modulate.a = 1.0
-		get_tree().create_timer(1.2).timeout.connect(_finish)
+		get_tree().create_timer(1.0).timeout.connect(_finish)
 		return
 	var tw := create_tween()
-	tw.tween_property(_mark, "outline", 1.0, 0.95).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tw.tween_property(_mark, "fill", 1.0, 0.5)
-	tw.tween_property(name_l, "modulate:a", 1.0, 0.35)
+	tw.tween_property(_mark, "outline", 1.0, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(_mark, "fill", 1.0, 0.4)
+	tw.tween_property(name_l, "modulate:a", 1.0, 0.3)
 	tw.parallel().tween_property(sub_l, "modulate:a", 1.0, 0.35).set_delay(0.12)
 	tw.parallel().tween_property(pres_l, "modulate:a", 1.0, 0.35).set_delay(0.3)
-	tw.tween_interval(0.75)
+	tw.tween_interval(0.6)
 	tw.tween_callback(_finish)
 
 
@@ -65,4 +65,4 @@ func _finish() -> void:
 		return
 	_finished = true
 	if main != null and main.has_method("current_screen") and main.current_screen() == self:
-		main.open_title_splash()
+		main.open_menu()
