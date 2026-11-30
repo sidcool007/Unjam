@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432"><rect width="432" height="432" fill="#2b2f4a"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+  <defs><radialGradient id="g" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#3d4377"/><stop offset="1" stop-color="#1c1f3a"/></radialGradient></defs>
+  <rect width="432" height="432" fill="url(#g)"/>
+</svg>

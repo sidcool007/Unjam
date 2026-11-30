@@ -75,3 +75,35 @@ static func specs2() -> Array:
 				d["lo"] = int(d["lo"]) + 2
 			out.append(d)
 	return out
+
+
+## Third extension (spec ids 316..347): replacement levels for the stages that lost levels to the loophole audit
+## and generation failures (Eternity 18, Citadel 10, Zenith 4). Same strict filters as STAGES2 - nothing is loosened.
+## Seeds are new (spaced 10 000 apart, from 4 000 000), so a failed seed is not simply retried.
+const EXTRA := [[21, 18], [19, 10], [20, 4]]
+
+
+static func specs3() -> Array:
+	var out: Array = []
+	for e in EXTRA:
+		var base: Dictionary = STAGES2[int(e[0]) - 17]
+		for k in int(e[1]):
+			var d: Dictionary = base.duplicate(true)
+			d["name"] = "%s x%d" % [base["name"], k + 1]
+			d["ice_min"] = 3
+			d["ice_max"] = 8
+			d["limit"] = 3
+			d["limit_frac"] = 0.2
+			if not d.has("budget"):
+				d["budget"] = 250000
+			if not d.has("time_limit_s"):
+				d["time_limit_s"] = 150
+			d["seed0"] = (400 + out.size() + 1) * 10000
+			if k % 4 == 1 and d.has("lock"):
+				d["lock"] = maxi(1, int(d["lock"]) - 1)
+			if k % 4 == 2 and d.has("ice"):
+				d["ice"] = int(d["ice"]) + 1
+			if k % 5 == 3:
+				d["lo"] = int(d["lo"]) + 2
+			out.append(d)
+	return out
