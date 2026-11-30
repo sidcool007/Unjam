@@ -7,7 +7,7 @@ B="$("$AAPT" dump badging "$APK")"
 echo "$B" | grep -E "^package:|targetSdkVersion|sdkVersion|native-code"
 echo "$B" | grep -q "targetSdkVersion:'36'" || { echo "FAIL: target SDK is not 36"; exit 1; }
 if echo "$B" | grep -q "^uses-permission"; then echo "FAIL: unexpected permissions:"; echo "$B" | grep "^uses-permission"; exit 1; fi
-grep -q "name='com.mossfold.traywise'" <<<"$B" || echo "FAIL-SOFT NOTE: package id is not com.mossfold.traywise (the id the owner chose)"
+grep -q "name='com.nerdfoxgames.traybound'" <<<"$B" || echo "FAIL-SOFT NOTE: package id is not com.nerdfoxgames.traybound (the id the owner chose)"
 # adaptive launcher icon: lets round / squircle / square launchers mask the icon themselves
 ADAPTIVE="$(unzip -l "$APK" | grep -E "res/.*anydpi.*\.xml" || true)"
 echo "adaptive icon resources: ${ADAPTIVE:-none}"

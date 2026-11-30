@@ -18,7 +18,8 @@ func _ready() -> void:
 	_fade.z_index = 100
 	_fade.modulate.a = 0.0
 	add_child(_fade)
-	_show(_make_splash())
+	# Debug self-test builds skip the studio card so the scripted run starts at once.
+	_show(_make_title_splash() if Autotest.should_run() else _make_studio_splash())
 	if Autotest.should_run():  # debug builds only; see src/services/autotest.gd
 		Autotest.run.call_deferred(self)
 
@@ -47,10 +48,24 @@ func _on_back() -> void:
 		get_tree().quit()
 
 
-func _make_splash() -> Control:
+func _make_studio_splash() -> Control:
+	var s := StudioSplash.new()
+	s.main = self
+	return s
+
+
+func _make_title_splash() -> Control:
 	var s := SplashScreen.new()
 	s.main = self
 	return s
+
+
+func current_screen() -> Control:
+	return _current
+
+
+func open_title_splash() -> void:
+	_go(func(): return _make_title_splash())
 
 
 func open_menu() -> void:

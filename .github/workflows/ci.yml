@@ -53,13 +53,13 @@ jobs:
         run: |
           mkdir -p build
           godot --headless --path . --import
-          godot --headless --path . --export-debug "Android Debug" build/traywise-debug.apk
+          godot --headless --path . --export-debug "Android Debug" build/traybound-debug.apk
       - name: Verify APK (target SDK 36, zero permissions)
-        run: ./ci/check_apk.sh build/traywise-debug.apk "$ANDROID_HOME/build-tools/36.1.0/aapt"
+        run: ./ci/check_apk.sh build/traybound-debug.apk "$ANDROID_HOME/build-tools/36.1.0/aapt"
       - uses: actions/upload-artifact@v4
         with:
-          name: traywise-debug-apk
-          path: build/traywise-debug.apk
+          name: traybound-debug-apk
+          path: build/traybound-debug.apk
           retention-days: 14
 
   emulator:
@@ -99,7 +99,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: traywise-debug-apk
+          name: traybound-debug-apk
           path: build
       - name: Enable KVM
         run: |
@@ -118,7 +118,7 @@ jobs:
           ram-size: ${{ matrix.ram }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: ./ci/emulator_smoke.sh build/traywise-debug.apk ci-out
+          script: ./ci/emulator_smoke.sh build/traybound-debug.apk ci-out
       - uses: actions/upload-artifact@v4
         if: always()
         with:

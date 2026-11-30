@@ -68,7 +68,7 @@ See **`docs/DEVICE_TEST_PLAN.md`** (full matrix, adb commands, results table —
 **`docs/PLAYTEST_PLAN.md`** (human playtest, levels 1–10, not run).
 
 ## Manual device test procedure (short form)
-1. `adb install -r build/traywise-debug.apk`; launch *Traywise*. Confirm portrait lock (rotate device).
+1. `adb install -r build/traybound-debug.apk`; launch *Traybound*. Confirm portrait lock (rotate device).
 2. Airplane mode ON; play level 1 with the tutorial coach; confirm win dialog, +30 coins.
 3. Tap rapidly during a move: no double moves, undo disabled while animating.
 4. Settings (pause menu): sound/music/reduce-motion toggles work immediately.

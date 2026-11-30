@@ -1,4 +1,4 @@
-# Google Play compliance checklist (Traywise: The Last Slot)
+# Google Play compliance checklist (Traybound: The Last Slot)
 
 Status words: **VERIFIED** (checked by a test/CI run, evidence named), **OWNER** (needs the owner's account/decision),
 **CONFIRM** (a Google rule that changes over time: re-read the official Play Console help page before submitting; I could not
@@ -34,10 +34,10 @@ open play.google.com from the build environment), **N/A**.
 | Export compliance | Standard (no custom cryptography) |
 
 ## C. Store listing
-Title 23 chars (limit 30). Short description <= 80, full description <= 4000: drafts in `store/PLAY_CONSOLE_PREP.md`.
+Title 24 chars (limit 30). Short description <= 80, full description <= 4000: drafts in `store/PLAY_CONSOLE_PREP.md`.
 Assets in `store/`: icon 512x512, feature graphic 1024x500, phone screenshots 1080x1920 (rendered by the real game on a
 desktop GL context, not device captures). Optional but useful: 7-inch and 10-inch tablet screenshots, a short video.
-Contact email **OWNER** (you said you will create it). Developer name = studio name (**OWNER**: chosen *Mossfold Games*, availability unconfirmed).
+Contact email **OWNER** (you said you will create it). Developer name = studio name (**OWNER**: chosen *The Nerd Fox Games Studio*, availability unconfirmed).
 
 ## D. Account and release process (OWNER)
 1. Developer account: identity verification (ID, address, phone) and fee (**CONFIRM** current amount). Personal accounts may need a closed test with a minimum tester count for a minimum number of days before production (**CONFIRM** both numbers in the console dashboard).

@@ -2,17 +2,19 @@
 
 Nothing here is published or registered. Every name below must be checked by the owner before use.
 
-## 1. Names (decided 2026-11-30, owner delegated the choice)
+## 1. Names (chosen by the owner, 2026-11-30)
 
 | Item | Choice | Basis |
 |---|---|---|
-| Game | **Traywise: The Last Slot** (title 23 chars) | Web searches found no app, game or company called Traywise. "Unjam" was dropped: an existing Rush-Hour-style game uses it. "Shapenest" (a browser puzzle game) and "Slotfold" (slot-machine association) were rejected |
-| Studio / publisher | **Mossfold Games** | No company, studio, game or trademark found by web search. "Paperkite" was rejected: a UK trademark application for PAPER KITE / PAPERKITE (filed 2025, classes 9, 41, 42 = software, games) is live |
-| Application id | `com.mossfold.traywise` | permanent after the first Play upload |
+| Game | **Traybound: The Last Slot** (title 24 chars, limit 30) | Owner's choice. Web searches (2026-11-30) found no game, app or trademark called Traybound; only tabletop game-tray accessories ("Game Trayz") appear |
+| Studio / publisher | **The Nerd Fox Games Studio** | Owner's choice. No studio of that name found by web search (similar: Nerd Games, Nerd Ninjas, Nerdhaus Games, Kitsune/fox-named indie studios) |
+| Contact email | thenerdfoxgamesstudio@gmail.com | provided by the owner; used on `site/` and for Play Console |
+| Application id | `com.nerdfoxgames.traybound` | permanent after the first Play upload |
+| Earlier names, rejected | Unjam (an existing Rush-Hour-style game and a "Snake Unjam" use it); Paperkite (live UK trademark application PAPER KITE in classes 9/41/42); Shapenest (browser puzzle game); Slotfold (slot-machine association) | |
 
 **Not confirmed.** I could not query domain registries, social handles, the Play developer-name field or the official trademark registers
 from the build environment. Before publishing, the owner must: (1) search the trademark register of the target countries (e.g. UK IPO, USPTO,
-EUIPO, India) for TRAYWISE and MOSSFOLD in classes 9, 41, 42; (2) check a domain (e.g. traywise.com/.app, mossfoldgames.com); (3) check the name is
+EUIPO, India) for TRAYBOUND and MOSSFOLD in classes 9, 41, 42; (2) check a domain (e.g. traybound.com/.app, mossfoldgames.com); (3) check the name is
 free in Play Console; (4) check social handles. If any check fails, rename before the first upload (strings, logo wordmark, `project.godot`, presets, `ci/`, `site/`, store text; the id too).
 
 Placeholders in `site/` are `{{STUDIO_NAME}}`, `{{CONTACT_EMAIL}}`, `{{SITE_URL}}`, `{{POLICY_DATE}}`; `site/fill.sh` replaces them. The owner creates the contact email.

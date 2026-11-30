@@ -1,10 +1,10 @@
-# Privacy Policy — Traywise: The Last Slot
+# Privacy Policy — Traybound: The Last Slot
 
-**DRAFT for the owner to review and publish. Replace the bracketed fields. Effective date: [DATE].**
-Developer / controller: **[OWNER NAME OR STUDIO]** · Contact: **[SUPPORT EMAIL]**
+**Review before publishing (the live copy is `site/privacy.html`; keep both in sync). Fill any remaining bracketed fields. Effective date: 30 November 2026.**
+Developer / controller: **The Nerd Fox Games Studio** · Contact: **thenerdfoxgamesstudio@gmail.com**
 
 ## Summary
-Traywise: The Last Slot ("the app") does not collect, transmit, sell or share personal data. It has no account, no
+Traybound: The Last Slot ("the app") does not collect, transmit, sell or share personal data. It has no account, no
 advertising, no analytics, no crash-reporting service, and no in-app purchases, and it works fully offline.
 
 ## What the app stores on your device
@@ -31,8 +31,8 @@ If a future version adds features that change this (for example advertising), th
 Play Store listing's Data safety section will be updated to match.
 
 ## Contact
-[SUPPORT EMAIL] · [OPTIONAL POSTAL ADDRESS]
+thenerdfoxgamesstudio@gmail.com · (none published)
 
-*Accuracy basis (internal, remove before publishing):* verified against build `traywise-debug.apk` (versionName 0.1.0):
+*Accuracy basis (internal, remove before publishing):* verified against build `traybound-debug.apk` (versionName 0.1.0):
 manifest has 0 `uses-permission`, `allowBackup=false`; dex contains only Android/AndroidX/Kotlin/Godot classes (no ad,
 analytics or networking libraries); no networking calls in `src/`. **Re-verify against the final release AAB before publishing.**

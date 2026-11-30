@@ -25,7 +25,7 @@ func _draw() -> void:
 				for k in 12:  # dashed ring: "the last slot"
 					draw_arc(ctr, cell * 0.3, k * TAU / 12.0, k * TAU / 12.0 + TAU / 20.0, 6, UI.GOOD_DARK, 7.0, true)
 	var f: Font = UI.bold()
-	_centered(f, "TRAYWISE", cx, 352, 98, UI.INK)
+	_centered(f, "TRAYBOUND", cx, 352, 98, UI.INK)
 	_centered(f, "THE LAST SLOT", cx, 430, 38, UI.ACCENT_DARK)
 
 

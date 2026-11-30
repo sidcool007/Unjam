@@ -33,4 +33,6 @@ func _ready() -> void:
 	var tw := create_tween()
 	tw.tween_property(logo, "modulate:a", 1.0, 0.35)
 	tw.tween_interval(0.5)
-	tw.tween_callback(func(): main.open_menu())
+	tw.tween_callback(func():
+		if main.has_method("current_screen") and main.current_screen() == self:  # a scripted test may already have moved on
+			main.open_menu())

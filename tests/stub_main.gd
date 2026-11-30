@@ -9,3 +9,8 @@ func open_menu() -> void:
 	calls.append(["menu"])
 func open_credits() -> void:
 	calls.append(["credits"])
+var screen: Control = null
+func current_screen() -> Control:
+	return screen
+func open_title_splash() -> void:
+	calls.append(["title_splash"])

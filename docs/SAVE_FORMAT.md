@@ -1,7 +1,7 @@
 # Save format
 
-File: `user://traywise_save.json` (Android: app-private storage). A previous good copy
-is kept as `traywise_save.json.bak`; writes go to `.tmp` and are renamed into place.
+File: `user://traybound_save.json` (Android: app-private storage). A previous good copy
+is kept as `traybound_save.json.bak`; writes go to `.tmp` and are renamed into place.
 
 ```json
 {

@@ -1,4 +1,4 @@
-# TRAYWISE: THE LAST SLOT — UI / UX / Design Specification (current state)
+# TRAYBOUND: THE LAST SLOT — UI / UX / Design Specification (current state)
 
 *Version of the game described: 0.1.0 (release candidate) · Godot 4.7.1 · **revision 3 (2026-10-17): after the second review pass** — amber triangle fill/rim, stronger tray outline, hint-state and dialog verification tests; revision 2 added contrast tokens, tray rule tags, status pills, action-bar order, reward animation. Screens in `docs/design/` were re-rendered from the updated game.*
 *Purpose: hand this file (plus the images in `docs/design/`) to a design reviewer and ask what should change.
@@ -17,8 +17,8 @@ Section 13 lists weaknesses I measured or noticed, and Section 14 is a ready-to-
 | `docs/design/sheets/sheet_3_mechanics_dialogs_results.png` | contact sheet: mechanics levels, pause, rules, win, fail (screens 21–29) |
 | `docs/design/sheets/sheet_4_amber_triangle_before_after.png` | all 8 shapes, and the amber triangle in every state (normal, selected, locked, frozen, on page background): **top = before, bottom = after** |
 | `docs/design/screens/NN_*.png` | the 29 individual screens, 1080×1920 (= the 720×1280 design canvas ×1.5) |
-| `docs/design/TRAYWISE_UI_UX_Design_Spec.pdf` | **single self-contained PDF (21 pages): this spec + all 29 screens embedded — easiest to hand to a reviewer** |
-| `docs/design/TRAYWISE_design_pack.zip` | all of the above in one file (not tracked in git; rebuild by zipping the spec + `docs/design/{sheets,screens}`) |
+| `docs/design/TRAYBOUND_UI_UX_Design_Spec.pdf` | **single self-contained PDF (21 pages): this spec + all 29 screens embedded — easiest to hand to a reviewer** |
+| `docs/design/TRAYBOUND_design_pack.zip` | all of the above in one file (not tracked in git; rebuild by zipping the spec + `docs/design/{sheets,screens}`) |
 
 All screenshots are rendered by the **real game screens** on a desktop OpenGL context (not photographed on a phone), so
 fonts/antialiasing may differ slightly from a device. Regenerate with `tools/make_design_screens.gd` (instructions in §15).
@@ -103,7 +103,7 @@ Levels use 2–5 types (level 1 uses 2; most later levels use 4–5), trays have
 
 | Role | Size | Weight | Used for |
 |------|------|--------|----------|
-| Logo wordmark "TRAYWISE" | 128 | bold | menu/splash |
+| Logo wordmark "TRAYBOUND" | 128 | bold | menu/splash |
 | Tagline "THE LAST SLOT" | 38 | bold, `ACCENT_DARK` | menu/splash |
 | H1 | 44 | bold | screen/dialog titles, "Level N", Play button text |
 | H2 | 34 | bold | buttons, coin balance, "+N coins" |
@@ -199,7 +199,7 @@ Depth is never more than 3 taps from any state; there is no bottom tab bar and n
 (Image names refer to `docs/design/screens/`.)
 
 ### 7.1 Splash — `01_splash.png`
-Background `BG`; the logo (tray with circle/square/triangle + dashed ring, "TRAYWISE", "THE LAST SLOT") centred and fading in over 0.35 s; small grey "Loading…" near the bottom.
+Background `BG`; the logo (tray with circle/square/triangle + dashed ring, "TRAYBOUND", "THE LAST SLOT") centred and fading in over 0.35 s; small grey "Loading…" near the bottom.
 Holds ≈ 0.5 s after the fade, then goes to the menu. If the level file cannot load, the text changes to an error message in `ACCENT_DARK` (never expected in release).
 
 ### 7.2 Main menu — `02_menu_new_player.png`, `03_menu_with_progress.png`
@@ -432,7 +432,7 @@ Reduce-motion setting · 48 dp touch targets · no time pressure, no hidden gest
 
 ## 14. Ready-to-paste review request
 
-> You are a senior mobile game UI/UX and visual designer. Attached: a design specification for a finished Android puzzle game ("Traywise: The Last Slot"), three contact sheets and 29 individual screens.
+> You are a senior mobile game UI/UX and visual designer. Attached: a design specification for a finished Android puzzle game ("Traybound: The Last Slot"), three contact sheets and 29 individual screens.
 > Please (1) review the visual design, information hierarchy, interaction model, copy and accessibility against current mobile-game best practice and WCAG 2.2 / Material touch-target guidance;
 > (2) challenge each open item in section 13 — agree, disagree or reprioritise; (3) list additional problems you see in the screenshots;
 > (4) propose **specific, minimal, implementable changes** (hex values, sizes, copy, animation timings) ranked by impact vs. effort, marking which are *must-fix before launch*, *should-fix*, and *nice-to-have*;

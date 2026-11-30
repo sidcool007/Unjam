@@ -5,10 +5,10 @@ possible to check (play.google.com is blocked in the build environment and requi
 Requirements below that I could not verify from an official page in this environment are marked **[CONFIRM]**.
 
 ## 1. Application identity (OWNER DECISION — made 2026-11-28; irreversible once published)
-The application id is **`com.mossfold.traywise`** (chosen with the name *Traywise* and the studio *Mossfold Games* on 2026-11-30, replacing the earlier placeholder). It is set in both export presets (APK and AAB). The package name is permanent after the first upload to Play Console.
+The application id is **`com.nerdfoxgames.traybound`** (chosen with the name *Traybound* and the studio *The Nerd Fox Games Studio* on 2026-11-30, replacing the earlier placeholder). It is set in both export presets (APK and AAB). The package name is permanent after the first upload to Play Console.
 Before the first upload, check in Play Console that the id is not already taken (Play rejects a duplicate at upload time).
-Alternatives that were considered and not chosen: `io.github.sidcool007.traywise` (tied to the GitHub account), `com.<owned-domain>.traywise`.
-Display name: *Traywise: The Last Slot* (title ≤ 30 chars ✔ 23).
+Alternatives that were considered and not chosen: `io.github.sidcool007.traybound` (tied to the GitHub account), `com.<owned-domain>.traybound`.
+Display name: *Traybound: The Last Slot* (title ≤ 30 chars ✔ 24).
 
 ## 2. Version
 Proposed first release: **versionName `1.0.0`, versionCode `1`**. Every later upload needs a strictly higher versionCode
@@ -17,7 +17,7 @@ Proposed first release: **versionName `1.0.0`, versionCode `1`**. Every later up
 ## 3. Store listing (draft)
 * **Short description (≤80):** "A calm sorting puzzle about who gets the last free slot." (57)
 * **Full description (≤4000):**
-  Sort shapes into trays — but space is limited, and only the top object can move. Traywise is a relaxing-to-tricky puzzle
+  Sort shapes into trays — but space is limited, and only the top object can move. Traybound is a relaxing-to-tricky puzzle
   built around one question: who gets the last slot?
   • 301 levels across 21 stages, every one solved by a computer check to guarantee a solution exists
   • A fresh daily puzzle every day, with a streak counter
@@ -69,10 +69,10 @@ If it applies:
 Status: **not started** (needs a signed AAB, owner's account, and testers).
 
 ## 3b. Hindi store listing (draft, machine-written — needs a native speaker's review before use)
-* **Title (≤30):** Traywise: The Last Slot
+* **Title (≤30):** Traybound: The Last Slot
 * **Short description (≤80):** "आख़िरी खाली जगह किसे मिलेगी — एक शांत और दिमाग़ी पज़ल।"
 * **Full description:**
-  आकृतियों को ट्रे में सजाइए — पर जगह सीमित है और हर ट्रे की सिर्फ़ ऊपरी वस्तु ही हिल सकती है। Traywise एक ही सवाल के इर्द-गिर्द बना है: आख़िरी जगह किसे मिलेगी?
+  आकृतियों को ट्रे में सजाइए — पर जगह सीमित है और हर ट्रे की सिर्फ़ ऊपरी वस्तु ही हिल सकती है। Traybound एक ही सवाल के इर्द-गिर्द बना है: आख़िरी जगह किसे मिलेगी?
   • 301 स्तर, हर एक कंप्यूटर से जाँचा हुआ — हल हमेशा मौजूद है
   • हर दिन एक नई पहेली और लगातार दिनों की गिनती
   • सीखना आसान: ट्रे छूकर वस्तु उठाइए, दूसरी ट्रे छूकर रखिए

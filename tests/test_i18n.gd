@@ -24,7 +24,7 @@ func test_every_campaign_and_ui_string_has_hindi() -> void:
 		keys.append(v)
 	for st in StageTheme.THEMES:
 		keys.append(StageTheme.tagline(st))
-	for t in [CreditsScreen.PRIVACY_TEXT, CreditsScreen.CREDITS_TEXT, CreditsScreen.OPEN_SOURCE_TEXT, "PRIVACY", "CREDITS", "OPEN SOURCE", "VERSION", "Open-source licences", "Hide licences"]:
+	for t in [CreditsScreen.PRIVACY_TEXT, CreditsScreen.CREDITS_TEXT, CreditsScreen.OPEN_SOURCE_TEXT, CreditsScreen.STUDIO_TEXT, "STUDIO", "PRIVACY", "CREDITS", "OPEN SOURCE", "VERSION", "Open-source licences", "Hide licences"]:
 		keys.append(t)
 	for i in range(1, Levels.count() + 1):
 		var nm := str(Levels.get_level(i).get("name", ""))

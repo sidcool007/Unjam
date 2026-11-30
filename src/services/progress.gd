@@ -15,7 +15,7 @@ const MAX_COINS := 1000000
 ## Paid once, the first time every level of a stage has been cleared.
 const STAGE_BONUS := 25
 
-var save_path := "user://traywise_save.json"
+var save_path := "user://traybound_save.json"
 var level_count := 40  # set from the campaign by Main
 
 var coins := STARTING_COINS

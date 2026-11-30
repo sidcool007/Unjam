@@ -1,4 +1,4 @@
-# Traywise: The Last Slot
+# Traybound: The Last Slot
 
 A casual Android sorting puzzle built with **Godot 4.7.1 (GDScript)**. Move objects
 between limited-capacity trays; only the top object moves, and you must decide
@@ -21,7 +21,7 @@ godot --headless --path . --script res://tests/test_runner.gd
 godot --headless --path . --script res://tools/validate_levels.gd
 
 # debug APK  (see docs/ANDROID.md for toolchain setup)
-godot --headless --path . --export-debug "Android Debug" build/traywise-debug.apk
+godot --headless --path . --export-debug "Android Debug" build/traybound-debug.apk
 ```
 
 ## How to play
