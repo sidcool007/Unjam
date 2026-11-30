@@ -7,26 +7,7 @@ set -uo pipefail
 APK="${1:?apk}"; OUT="${2:-ci-out}"; PKG="com.mossfold.traywise"; ACT="$PKG/com.godot.game.GodotAppLauncher"  # exported launcher alias (GodotApp itself is not exported)
 mkdir -p "$OUT"
 fail() {
-  echo "SMOKE FAIL: $*"; # 5) performance + stress: cold-start timing, memory, then a monkey storm of random touches
-mem_pss() { adb shell dumpsys meminfo "$PKG" | awk '/TOTAL PSS:|TOTAL +[0-9]/ {for(i=1;i<=NF;i++) if ($i ~ /^[0-9]+$/) {print $i; exit}}'; }
-for i in 1 2 3; do
-  adb shell am force-stop "$PKG"; sleep 2
-  T=$(adb shell am start -W -n "$ACT" | tr -d '\r' | awk '/TotalTime/ {print $2}')
-  echo "PERF cold start $i: TotalTime=${T:-?} ms"
-  sleep 6
-done
-PSS0=$(mem_pss); echo "PERF memory before monkey: PSS=${PSS0:-?} KB"
-echo "---- monkey storm (3000 random touch/motion events, seed 4242) ----"
-adb shell monkey -p "$PKG" -s 4242 --throttle 30 --pct-touch 75 --pct-motion 25 --pct-syskeys 0 --pct-appswitch 0 --pct-nav 0 --pct-majornav 0 --pct-trackball 0 --pct-anyevent 0 -v 3000 > "$OUT/monkey.txt" 2>&1 || true
-tail -4 "$OUT/monkey.txt"
-if grep -E "// CRASH|// NOT RESPONDING|ANR" "$OUT/monkey.txt" | grep -q .; then grep -E "// CRASH|// NOT RESPONDING" "$OUT/monkey.txt" | head -5; fail "monkey stress found a crash or ANR"; fi
-[ -n "$(adb shell pidof "$PKG" | tr -d '\r')" ] || fail "app is not running after the monkey storm"
-PSS1=$(mem_pss); echo "PERF memory after monkey: PSS=${PSS1:-?} KB"
-if [ -n "${PSS1:-}" ] && [ "$PSS1" -gt 700000 ]; then fail "memory after monkey storm is above 700 MB PSS ($PSS1 KB)"; fi
-adb shell dumpsys meminfo "$PKG" | grep -E "Native Heap|Dalvik Heap|Graphics|TOTAL" | head -6 | sed 's/^/PERF /'
-shot "05_after_monkey"
-
-adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
+  echo "SMOKE FAIL: $*"; adb logcat -d > "$OUT/logcat.txt" 2>&1 || true
   # Put the evidence in the job log itself so it can be read without downloading the artifact.
   echo "---- logcat: crashes, Godot and app lines (last 120) ----"
   grep -E "FATAL EXCEPTION|AndroidRuntime|Fatal signal|ANR in|DEBUG +:|libc +:|godot|Godot|GodotApp|traywise|am_crash|am_proc_died|Process .* has died|ActivityManager.*(traywise|Start proc|Displayed|Killing)" "$OUT/logcat.txt" | tail -120
@@ -88,6 +69,25 @@ adb shell am start -n "$ACT" >/dev/null; sleep 4
 [ -n "$(adb shell pidof "$PKG" | tr -d '\r')" ] || fail "app died across background/foreground"
 shot "04_after_resume"
 adb shell dumpsys meminfo "$PKG" | grep -E "TOTAL|Graphics" | head -3 >> "$OUT/device.txt" 2>&1
+
+# 5) performance + stress: cold-start timing, memory, then a monkey storm of random touches
+mem_pss() { adb shell dumpsys meminfo "$PKG" | awk '/TOTAL PSS:|TOTAL +[0-9]/ {for(i=1;i<=NF;i++) if ($i ~ /^[0-9]+$/) {print $i; exit}}'; }
+for i in 1 2 3; do
+  adb shell am force-stop "$PKG"; sleep 2
+  T=$(adb shell am start -W -n "$ACT" | tr -d '\r' | awk '/TotalTime/ {print $2}')
+  echo "PERF cold start $i: TotalTime=${T:-?} ms"
+  sleep 6
+done
+PSS0=$(mem_pss); echo "PERF memory before monkey: PSS=${PSS0:-?} KB"
+echo "---- monkey storm (3000 random touch/motion events, seed 4242) ----"
+adb shell monkey -p "$PKG" -s 4242 --throttle 30 --pct-touch 75 --pct-motion 25 --pct-syskeys 0 --pct-appswitch 0 --pct-nav 0 --pct-majornav 0 --pct-trackball 0 --pct-anyevent 0 -v 3000 > "$OUT/monkey.txt" 2>&1 || true
+tail -4 "$OUT/monkey.txt"
+if grep -E "// CRASH|// NOT RESPONDING|ANR" "$OUT/monkey.txt" | grep -q .; then grep -E "// CRASH|// NOT RESPONDING" "$OUT/monkey.txt" | head -5; fail "monkey stress found a crash or ANR"; fi
+[ -n "$(adb shell pidof "$PKG" | tr -d '\r')" ] || fail "app is not running after the monkey storm"
+PSS1=$(mem_pss); echo "PERF memory after monkey: PSS=${PSS1:-?} KB"
+if [ -n "${PSS1:-}" ] && [ "$PSS1" -gt 700000 ]; then fail "memory after monkey storm is above 700 MB PSS ($PSS1 KB)"; fi
+adb shell dumpsys meminfo "$PKG" | grep -E "Native Heap|Dalvik Heap|Graphics|TOTAL" | head -6 | sed 's/^/PERF /'
+shot "05_after_monkey"
 
 adb logcat -d > "$OUT/logcat.txt" 2>&1
 if grep -E "FATAL EXCEPTION|ANR in $PKG|Fatal signal" "$OUT/logcat.txt" | grep -v "^--" | head -5 | grep -q .; then
