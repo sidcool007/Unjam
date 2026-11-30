@@ -42,7 +42,7 @@ Attempted in a scratch copy with the real gradle export preset ("Android Release
    `Plugin [id: 'com.android.application', version: '8.6.1'] was not found` — Google's Maven (`dl.google.com`) answers
    **403 (egress policy denial)**. The same host serves the Android SDK platforms/build-tools, so **no gradle/AAB build can
    succeed in this environment**.
-Remedy (owner): in the Claude Code environment settings add `dl.google.com` to *Allowed domains* (keep "Allow package managers"
+Remedy (owner): in the build environment settings add `dl.google.com` to *Allowed domains* (keep "Allow package managers"
 ticked), or build the AAB on a normal workstation / CI with Android Studio's SDK. Then install `platforms;android-36`,
 `build-tools;36.1.0`, NDK not needed for non-custom builds, accept licences, run the command in `docs/SIGNING.md`, and verify with
 `bundletool`/`jarsigner`. Do **not** call any unsigned bundle or the debug APK a production release.

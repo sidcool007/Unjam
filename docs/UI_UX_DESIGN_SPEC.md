@@ -1,7 +1,7 @@
 # UNJAM: THE LAST SLOT — UI / UX / Design Specification (current state)
 
 *Version of the game described: 0.1.0 (release candidate) · Godot 4.7.1 · **revision 3 (2026-10-17): after the second review pass** — amber triangle fill/rim, stronger tray outline, hint-state and dialog verification tests; revision 2 added contrast tokens, tray rule tags, status pills, action-bar order, reward animation. Screens in `docs/design/` were re-rendered from the updated game.*
-*Purpose: hand this file (plus the images in `docs/design/`) to a design reviewer — human or AI — and ask what should change.
+*Purpose: hand this file (plus the images in `docs/design/`) to a design reviewer and ask what should change.
 Everything here describes **what exists today**, with exact values taken from the source; nothing is aspirational.
 Section 13 lists weaknesses I measured or noticed, and Section 14 is a ready-to-paste review request.*
 

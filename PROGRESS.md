@@ -58,7 +58,7 @@ Okabe-Ito based palette tuned by CVD simulation (min dE >= 28 for the 5 level ty
 Setting `colorblind` (persisted, validated), live redraw, 4 new tests (105/105). Evidence sheet_5. Settings dialog gained one row.
 
 ## Content batch (2026-11-27)
-Campaign 80 levels (validator: 0 errors), daily puzzle (112 verified pool, streak, no coins), Hindi setting (machine-drafted; renders on desktop, NOT verified on device; needs native review; Hindi store text drafted in store/PLAY_CONSOLE_PREP.md §3b), hint time cap + rewind fallback. 120/120 tests.
+Campaign 80 levels (validator: 0 errors), daily puzzle (112 verified pool, streak, no coins), Hindi setting (needs native review; renders on desktop, NOT verified on device; needs native review; Hindi store text drafted in store/PLAY_CONSOLE_PREP.md §3b), hint time cap + rewind fallback. 120/120 tests.
 Debug APK rebuilt with the new content (target 36, 0 permissions, signature OK); desktop autotest phase1+2 PASS.
 Not done: device/emulator run, Hindi glyph check on Android, signed AAB.
 
@@ -81,4 +81,4 @@ Strategy-bot audit found 73 of 174 levels too easy for a simple rule; 33 replace
 Free hint after repeated trouble; stage-completion bonus (+25); daily "Copy result". Tests 127/127. Rejected: timer, skip, haptics, pacing re-order, audio, stats screen (for now). Level 15 stays a gentle tutorial. Generating more levels (towards ~300) under the strategy filter.
 
 ## 2026-11-29 — Campaign extended to 273 levels
-Stages 17-21 added (89 levels after dropping 7 exploitable ones); real total is 273, not the 300 target. Eternity (stage 21) has 7 of 23 planned levels because the strict bot filter rejects most layouts. Validator 273/0/0, 127/127 tests. Hindi stage names machine-drafted. Not yet human-playtested; CI not yet checked for these commits.
+Stages 17-21 added (89 levels after dropping 7 exploitable ones); real total is 273, not the 300 target. Eternity (stage 21) has 7 of 23 planned levels because the strict bot filter rejects most layouts. Validator 273/0/0, 127/127 tests. Hindi stage names not yet reviewed by a native speaker. Not yet human-playtested; CI not yet checked for these commits.

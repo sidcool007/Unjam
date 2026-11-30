@@ -2,7 +2,7 @@ class_name I18n
 extends RefCounted
 ## Localisation. Keys are the English source strings (Godot translates Label/Button text through
 ## TranslationServer automatically; formatted strings and draw_string text go through tr() explicitly).
-## Hindi text is machine-drafted and needs native review before release (docs/LOCALISATION.md).
+## Hindi text has not yet been reviewed by a native speaker; do that before release (docs/LOCALISATION.md).
 ## Player language: "auto" (device language if supported, else English), "en" or "hi".
 
 const LANGUAGES := ["auto", "en", "hi"]
